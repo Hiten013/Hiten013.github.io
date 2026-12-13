@@ -1,0 +1,579 @@
+/* ============================================================
+   ANANTA — STANDALONE FICTIONAL UNIVERSE & MILL READER SYSTEM
+   ============================================================ */
+:root {
+  --an-bg: #0b0d12;
+  --an-panel: #11151e;
+  --an-scrim: rgba(11, 13, 18, 0.93);
+  --an-border: #252b3b;
+  --an-border-strong: #394259;
+  --an-text: #eceef4;
+  --an-soft: #cfd5e3;
+  --an-muted: #939db4;
+  --an-s1: #ff7c3a;
+  --an-s2: #68a8ff;
+  --an-s3: #7cc6ba;
+  --an-s4: #e4a853;
+}
+
+.ananta-body {
+  background-color: var(--an-bg);
+  color: var(--an-text);
+  min-height: 100vh;
+}
+
+.ananta-shell {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top Cinematic Bar (Inspired by Uploaded Mittaria Layout) */
+.ananta-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 95;
+  background-color: var(--an-scrim);
+  color: var(--an-text);
+  border-bottom: 1px solid var(--an-border);
+}
+
+.ananta-topbar .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 68px;
+}
+
+.an-top-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.an-nav-link {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--an-muted);
+  transition: color 0.16s var(--ease-quart);
+}
+
+.an-nav-link:hover,
+.an-nav-link.active {
+  color: var(--an-text);
+}
+
+.an-crest {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--an-text);
+}
+
+.an-top-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.an-calm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 8px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--an-border-strong);
+  background-color: var(--an-panel);
+  color: var(--an-soft);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+.an-calm-btn.on {
+  border-color: var(--an-s3);
+  color: var(--an-s3);
+}
+
+/* ============================================================
+   LANDING HERO + 4-COLUMN SEASON DIRECTORY
+   ============================================================ */
+.ananta-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 56px 0 40px;
+  border-bottom: 1px solid var(--an-border);
+  background-color: var(--an-bg);
+  color: var(--an-text);
+}
+
+.ananta-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.an-kicker {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--an-s1);
+  margin-bottom: 12px;
+}
+
+.an-main-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 3.8vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.04;
+  margin-bottom: 12px;
+}
+
+.an-subtagline {
+  font-size: 1.0625rem;
+  color: var(--an-s4);
+  margin-bottom: 20px;
+}
+
+.an-synopsis-text {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--an-soft);
+  max-width: 58ch;
+  margin-bottom: 16px;
+}
+
+.an-emblem-card {
+  border: 1px solid var(--an-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--an-panel);
+  color: var(--an-text);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.an-emblem-svg {
+  width: 100%;
+  height: 180px;
+  color: var(--an-s1);
+}
+
+.an-ring-spin {
+  transform-origin: center;
+  animation: anSpinSlow 42s linear infinite;
+}
+
+.an-ring-spin-rev {
+  transform-origin: center;
+  animation: anSpinSlow 64s linear infinite reverse;
+}
+
+/* 4 Vertical Season Columns (Inspired by Uploaded Seasons Reference) */
+.ananta-seasons-band {
+  padding: 40px 0 56px;
+  border-bottom: 1px solid var(--an-border);
+}
+
+.an-seasons-columns {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.an-season-pillar {
+  position: relative;
+  min-height: 360px;
+  border-radius: 0;
+  border: 1px solid var(--an-border);
+  background-color: var(--an-panel);
+  color: var(--an-text);
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  overflow: hidden;
+  transition: border-color 0.2s var(--ease-quart), transform 0.2s var(--ease-expo);
+}
+
+.an-season-pillar:hover {
+  border-color: var(--an-border-strong);
+  transform: translateY(-4px);
+}
+
+.an-season-pillar[data-season="season-1"] .an-pillar-num,
+.an-season-pillar[data-season="season-1"] .an-pillar-foot {
+  color: var(--an-s1);
+}
+.an-season-pillar[data-season="season-2"] .an-pillar-num,
+.an-season-pillar[data-season="season-2"] .an-pillar-foot {
+  color: var(--an-s2);
+}
+.an-season-pillar[data-season="season-3"] .an-pillar-num,
+.an-season-pillar[data-season="season-3"] .an-pillar-foot {
+  color: var(--an-s3);
+}
+.an-season-pillar[data-season="season-4"] .an-pillar-num,
+.an-season-pillar[data-season="season-4"] .an-pillar-foot {
+  color: var(--an-s4);
+}
+
+.an-pillar-bg-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+.an-pillar-top {
+  position: relative;
+  z-index: 2;
+}
+
+.an-pillar-num {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--an-muted);
+  margin-bottom: 12px;
+}
+
+.an-pillar-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.18;
+  margin-bottom: 8px;
+}
+
+.an-pillar-sub {
+  font-size: 0.9375rem;
+  color: var(--an-soft);
+  margin-bottom: 12px;
+}
+
+.an-pillar-setting {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--an-muted);
+}
+
+.an-pillar-foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px solid var(--an-border);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--an-s1);
+}
+
+.an-pillar-slot-strip {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* ============================================================
+   SEASON OVERVIEW & CHAPTER READING ATMOSPHERES
+   ============================================================ */
+.ananta-stage-wrap {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  padding: 40px 0 64px;
+}
+
+/* Ambient Season Backdrop Canvas */
+.an-ambient-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.an-ambient-svg {
+  width: 100%;
+  height: 100%;
+  opacity: 0.11;
+}
+
+.env-mill-wheel {
+  transform-origin: 240px 260px;
+  animation: anSpinSlow 85s linear infinite;
+}
+
+.env-mill-wheel-2 {
+  transform-origin: 1260px 620px;
+  animation: anSpinSlow 110s linear infinite reverse;
+}
+
+.env-mote {
+  animation: anMoteFloat 14s ease-in-out infinite alternate;
+}
+
+.env-loop-orbit {
+  transform-origin: 720px 440px;
+  animation: anSpinSlow 90s linear infinite;
+}
+
+.an-stage-content {
+  position: relative;
+  z-index: 2;
+}
+
+.an-season-overview-box {
+  background-color: var(--an-scrim);
+  color: var(--an-text);
+  border: 1px solid var(--an-border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  margin-bottom: 24px;
+}
+
+.an-chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.an-chapter-card {
+  background-color: var(--an-panel);
+  color: var(--an-text);
+  border: 1px solid var(--an-border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+  transition: border-color 0.16s var(--ease-quart), transform 0.16s var(--ease-quart);
+}
+
+.an-chapter-card:hover {
+  border-color: var(--an-s1);
+  transform: translateY(-2px);
+}
+
+.an-chapter-num {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--an-s1);
+}
+
+.an-chapter-title {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.an-chapter-excerpt {
+  font-size: 0.9375rem;
+  color: var(--an-muted);
+  line-height: 1.5;
+}
+
+/* ============================================================
+   FOCUSED CHAPTER READING INTERFACE
+   ============================================================ */
+.an-reader-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.an-reader-sidebar {
+  position: sticky;
+  top: 88px;
+  background-color: var(--an-scrim);
+  color: var(--an-text);
+  border: 1px solid var(--an-border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+}
+
+.an-dir-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.an-dir-btn {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  text-align: left;
+  font-size: 0.875rem;
+  color: var(--an-muted);
+  border: 1px solid transparent;
+  transition: background-color 0.16s var(--ease-quart), color 0.16s var(--ease-quart);
+}
+
+.an-dir-btn:hover {
+  background-color: var(--an-panel);
+  color: var(--an-text);
+}
+
+.an-dir-btn.active {
+  background-color: var(--an-panel);
+  border-color: var(--an-border-strong);
+  color: var(--an-s1);
+  font-weight: 600;
+}
+
+.an-reader-article {
+  background-color: var(--an-scrim);
+  color: var(--an-text);
+  border: 1px solid var(--an-border);
+  border-radius: var(--radius-lg);
+  padding: 36px 40px;
+}
+
+.an-progress-bar {
+  width: 100%;
+  height: 4px;
+  background-color: var(--an-border);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.an-progress-fill {
+  height: 100%;
+  width: 100%;
+  background-color: var(--an-s1);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.12s linear;
+}
+
+.an-reader-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.an-chapter-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 24px;
+}
+
+.an-prose-body p {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.76;
+  color: var(--an-soft);
+  max-width: 62ch;
+  margin-bottom: 20px;
+}
+
+.an-prose-body p:last-child {
+  margin-bottom: 0;
+}
+
+.an-epilogue-card {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--an-border-strong);
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  color: var(--an-s4);
+}
+
+.an-reader-nav {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--an-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Reduced motion & Calm Reader Mode */
+.ananta-body.calm-mode *,
+.ananta-body.calm-mode *::before,
+.ananta-body.calm-mode *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+.ananta-body.calm-mode .an-ambient-layer {
+  opacity: 0.25;
+}
+
+@keyframes anSpinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes anMoteFloat {
+  from { transform: translateY(0px); opacity: 0.25; }
+  to { transform: translateY(-24px); opacity: 0.65; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .an-ring-spin,
+  .an-ring-spin-rev,
+  .env-mill-wheel,
+  .env-mill-wheel-2,
+  .env-mote,
+  .env-loop-orbit {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  .ananta-hero-grid,
+  .an-reader-layout {
+    grid-template-columns: 1fr;
+  }
+  .an-reader-sidebar {
+    position: static;
+  }
+  .an-seasons-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .an-pillar-slot-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .an-top-links {
+    display: none;
+  }
+  .an-seasons-columns,
+  .an-chapter-grid {
+    grid-template-columns: 1fr;
+  }
+  .an-reader-article {
+    padding: 24px 20px;
+  }
+}
