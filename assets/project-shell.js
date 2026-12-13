@@ -9,43 +9,50 @@ window.ProjectShell = (() => {
       id: "godot-games",
       title: "Godot Game Development",
       route: "../godot-games/",
-      tag: "Game Dev · 2D & 3D"
+      tag: "Game Dev · 2D & 3D",
+      repo: "https://github.com/Hiten013/knight-platformer-godot"
     },
     {
       id: "keystroke-auth",
       title: "Keystroke Biometric Authentication",
       route: "../keystroke-auth/",
-      tag: "Cybersecurity · Unlock Auth"
+      tag: "Cybersecurity · Unlock Auth",
+      repo: "https://github.com/Hiten013/keystroke-dynamics-auth"
     },
     {
       id: "iot-automation",
       title: "Smart Security & Home Automation (IoT)",
       route: "../iot-automation/",
-      tag: "Embedded Hardware · Arduino Nano"
+      tag: "Embedded Hardware · Arduino Nano",
+      repo: "https://github.com/Hiten013/arduino-smart-security-iot"
     },
     {
       id: "smart-attendance",
       title: "Smart Attendance System",
       route: "../smart-attendance/",
-      tag: "Web Design · Analytics UI"
+      tag: "Web Design · Analytics UI",
+      repo: "https://github.com/Hiten013/smart-attendance-tracker"
     },
     {
       id: "hitu-champs",
       title: "Hitu Champs: YouTube Vlog Manager",
       route: "../hitu-champs/",
-      tag: "Python · Desktop GUI"
+      tag: "Python · Desktop GUI",
+      repo: "https://github.com/Hiten013/hitu-champs-vlog-manager"
     },
     {
       id: "wardrobe-ai",
       title: "Wardrobe AI",
       route: "../wardrobe-ai/",
-      tag: "AI · Mobile Concept"
+      tag: "AI · Mobile Concept",
+      repo: "https://github.com/Hiten013/wardrobe-ai-flutter"
     },
     {
       id: "ananta",
       title: "ANANTA — The Eternal of Love",
       route: "../ananta/",
-      tag: "Sci-Fi Universe · 4 Seasons"
+      tag: "Sci-Fi Universe · 4 Seasons",
+      repo: "https://github.com/Hiten013/Hiten013.github.io"
     }
   ];
 
@@ -103,8 +110,9 @@ window.ProjectShell = (() => {
     }, 650);
   }
 
-  function mountHeaderFooter(currentId, navItems = [], repoUrl = "https://github.com/hitensolanki") {
+  function mountHeaderFooter(currentId, navItems = [], repoUrl = "") {
     const idx = Math.max(0, PROJECTS_INDEX.findIndex((p) => p.id === currentId));
+    const resolvedRepoUrl = repoUrl || PROJECTS_INDEX[idx]?.repo || "https://github.com/Hiten013";
     const prevP = PROJECTS_INDEX[(idx - 1 + PROJECTS_INDEX.length) % PROJECTS_INDEX.length];
     const nextP = PROJECTS_INDEX[(idx + 1) % PROJECTS_INDEX.length];
 
@@ -132,7 +140,7 @@ window.ProjectShell = (() => {
             </nav>
 
             <div class="header-cta-group">
-              <a href="${repoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+              <a href="${resolvedRepoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
                 ${iconSvg("code", 15)}
                 <span>GitHub</span>
               </a>
