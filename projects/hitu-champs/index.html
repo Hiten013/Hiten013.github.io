@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#11121d" />
+    <title>Hitu Champs: YouTube Vlog Manager | HITEN // HITU</title>
+    <meta name="description" content="Hitu Champs Python CustomTkinter and SQLite desktop manager built to safely scan V*.mp4 and V*.txt Minecraft vlog directories, verify SHA-256 locks, and assist YouTube publishing." />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2311121d' stroke='%23262942' stroke-width='2'/><rect x='10' y='10' width='12' height='12' rx='3' fill='%2338bdf8'/></svg>" />
+    <link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../assets/style.css?v=11.0" />
+  </head>
+  <body class="theme-hituchamps">
+    <a class="skip-link" href="#hcMain">Skip to Hitu Champs console overview</a>
+    <div id="sharedProjectHeader"></div>
+
+    <main id="hcMain">
+      <section class="detail-hero-band" id="overview">
+        <div class="wrap">
+          <div class="detail-crumb-row">
+            <a href="../../#projects" class="detail-back-link">Back to Portfolio Grid</a>
+            <span class="status-tag-impl">Implemented desktop app &amp; planned automation</span>
+          </div>
+
+          <div class="detail-hero-grid">
+            <div class="detail-hero-copy">
+              <h1 class="detail-title">Hitu Champs: YouTube Vlog Manager</h1>
+              <p class="detail-hook">
+                Dark purple CustomTkinter desktop app indexing V*.mp4 and V*.txt vlog folders safely.
+              </p>
+
+              <div class="stack-row" style="margin-bottom: 24px;">
+                <span class="stack-chip">Python 3</span>
+                <span class="stack-chip">CustomTkinter</span>
+                <span class="stack-chip">SQLite</span>
+                <span class="stack-chip">Gemini REST + Fallback</span>
+                <span class="stack-chip">YouTube Data API v3</span>
+              </div>
+
+              <div class="hero-cta-row">
+                <a href="#desktop-interface" class="btn btn-primary">Inspect 4 Real Captures</a>
+                <a href="#status-matrix" class="btn btn-ghost">Implemented vs Planned</a>
+              </div>
+            </div>
+
+            <div class="detail-hero-media">
+              <img src="../../assets/images/projects/hitu-champs/screenshot-1.png" alt="Hitu Champs Channel Dashboard live Python GUI screenshot" />
+            </div>
+          </div>
+
+          <div class="detail-metrics-grid" style="margin-top: 32px;">
+            <div class="detail-metric-card">
+              <div class="detail-metric-val">Read-Only</div>
+              <div class="detail-metric-lbl">Original V*.mp4 source rule</div>
+            </div>
+            <div class="detail-metric-card">
+              <div class="detail-metric-val">10 Views</div>
+              <div class="detail-metric-lbl">CustomTkinter dark GUI</div>
+            </div>
+            <div class="detail-metric-card">
+              <div class="detail-metric-val">SQLite + SHA-256</div>
+              <div class="detail-metric-lbl">Persistence &amp; file integrity</div>
+            </div>
+            <div class="detail-metric-card">
+              <div class="detail-metric-val">45 Tests / 6 Suites</div>
+              <div class="detail-metric-lbl">Pytest verification suites</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CORE ARCHITECTURE & WORKFLOW SECTIONS -->
+      <section class="studio-section" id="workflow">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2>Architecture, Discovery &amp; Approval Pipeline</h2>
+              <p>Safety-first desktop workflow designed around raw Minecraft vlog footage on external drives.</p>
+            </div>
+          </div>
+
+          <div class="detail-four-grid" style="margin-bottom: 20px;">
+            <article class="detail-block-card">
+              <div class="drawer-block-label">Why I built it</div>
+              <p>
+                Managing raw Minecraft recordings and session notes across external drives gets messy fast. I wanted one local control center that indexes assets safely without renaming or altering original source videos.
+              </p>
+            </article>
+            <article class="detail-block-card">
+              <div class="drawer-block-label">Read-only media pair discovery</div>
+              <p>
+                A non-destructive scanner walks the chosen storage folder read-only, pairing recorded MP4 video clips cleanly with companion TXT notes and computing integrity fingerprints.
+              </p>
+            </article>
+            <article class="detail-block-card">
+              <div class="drawer-block-label">Metadata generation</div>
+              <p>
+                Pairs Google Gemini API synthesis (extracting title options, descriptions, and tags grounded in the <code class="inline-code">V*.txt</code> notes) with a deterministic rule-based offline fallback whenever an API key is absent.
+              </p>
+            </article>
+            <article class="detail-block-card">
+              <div class="drawer-block-label">Approval &amp; safety gate</div>
+              <p>
+                Nothing schedules or uploads unattended without explicit confirmation. Manual sign-off saves the file SHA-256 fingerprint and revokes queued authorization if source bytes ever change.
+              </p>
+            </article>
+            <article class="detail-block-card">
+              <div class="drawer-block-label">SQLite persistence layer</div>
+              <p>
+                A relational SQLite schema stores discovered vlog entries, metadata drafts, 48h IST target slots (6:00 PM IST), SHA-256 approval locks, and upload queue transitions locally.
+              </p>
+            </article>
+            <article class="detail-block-card">
+              <div class="drawer-block-label">Workflow automation &amp; cadence</div>
+              <p>
+                Implements background folder scanning and YouTube Data API v3 OAuth + 4 MB chunked streaming inside the uploader module, keeping unattended rollout staged until explicitly confirmed.
+              </p>
+            </article>
+          </div>
+
+          <div
+            data-media-slot
+            data-slot-tag="[Project Architecture Diagram]"
+            data-slot-title="Data Flow &amp; Security Gate Overview"
+            data-slot-desc="System architecture connecting media discovery, SQLite persistence, AI metadata drafting, SHA-256 approval gate, and scheduled publishing."
+            data-slot-kind="Architecture view"
+          ></div>
+        </div>
+      </section>
+
+      <!-- REAL DESKTOP INTERFACE CAPTURES -->
+      <section class="studio-section" id="desktop-interface">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2>Desktop Interface: 4 Real App Screenshots</h2>
+              <p>Authentic captures from the CustomTkinter dark purple (#6C5CE7) and cyan (#38BDF8) GUI.</p>
+            </div>
+          </div>
+
+          <div class="detail-gallery-shell">
+            <div class="detail-gallery-stage">
+              <img id="hcMainShot" src="../../assets/images/projects/hitu-champs/screenshot-1.png" alt="Hitu Champs live GUI screenshot" />
+            </div>
+            <div class="detail-gallery-caption" id="hcShotCaption">01 · Dashboard Overview &amp; Cadence Monitor</div>
+            <div class="detail-thumb-strip">
+              <button type="button" class="detail-thumb-btn active" data-hc-src="../../assets/images/projects/hitu-champs/screenshot-1.png" data-hc-cap="01 · Dashboard Overview &amp; Cadence Monitor">
+                <img src="../../assets/images/projects/hitu-champs/screenshot-1.png" alt="Dashboard capture" />
+                <span>Screen 01</span>
+              </button>
+              <button type="button" class="detail-thumb-btn" data-hc-src="../../assets/images/projects/hitu-champs/screenshot-2.png" data-hc-cap="02 · Video Library &amp; V*.mp4 / V*.txt File Pairing">
+                <img src="../../assets/images/projects/hitu-champs/screenshot-2.png" alt="Library capture" />
+                <span>Screen 02</span>
+              </button>
+              <button type="button" class="detail-thumb-btn" data-hc-src="../../assets/images/projects/hitu-champs/screenshot-3.png" alt="Approval lock screen capture" data-hc-cap="03 · Mandatory Approval &amp; SHA-256 Lock Gate">
+                <img src="../../assets/images/projects/hitu-champs/screenshot-3.png" alt="Approval screen capture" />
+                <span>Screen 03</span>
+              </button>
+              <button type="button" class="detail-thumb-btn" data-hc-src="../../assets/images/projects/hitu-champs/screenshot-4.png" alt="Scheduler screen capture" data-hc-cap="04 · Publication Queue &amp; Scheduler View">
+                <img src="../../assets/images/projects/hitu-champs/screenshot-4.png" alt="Scheduler screen capture" />
+                <span>Screen 04</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HONEST IMPLEMENTED VS PLANNED MATRIX + FUTURE DEVELOPMENT -->
+      <section class="studio-section" id="status-matrix">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2>Implemented vs Planned Scope</h2>
+              <p>Distinguishing modules built in Python today from future production automation milestones.</p>
+            </div>
+          </div>
+
+          <div class="status-matrix">
+            <article class="detail-block-card">
+              <div style="margin-bottom: 12px;"><span class="status-tag-impl">Implemented in codebase</span></div>
+              <ul class="journal-list">
+                <li>CustomTkinter dark GUI shell featuring 10 modular application views.</li>
+                <li>Non-destructive video + note pair scanner verified across test fixtures.</li>
+                <li>SQLite persistence database tracking hashes, draft metadata, and queue status.</li>
+                <li>SHA-256 manual approval verification and change-invalidation checks.</li>
+                <li>Gemini metadata integration with offline local rule-based fallback.</li>
+                <li>45 automated pytest checks across 6 active unit test suites.</li>
+              </ul>
+            </article>
+
+            <article class="detail-block-card">
+              <div style="margin-bottom: 12px;"><span class="status-tag-plan">Planned &amp; future development</span></div>
+              <ul class="journal-list">
+                <li>Continuous unattended Task Scheduler scan-and-upload cadence across external drives.</li>
+                <li>Automated UI test coverage expansion for Thumbnail Studio and Upload Wizard workflows.</li>
+                <li>Multi-channel profile switching and extended viewer analytics.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="sharedProjectFooter"></div>
+
+    <script src="../../assets/project-shell.js?v=11.0"></script>
+    <script>
+      window.ProjectShell.mountHeaderFooter("hitu-champs", [
+        { href: "#overview", label: "Overview" },
+        { href: "#workflow", label: "Architecture" },
+        { href: "#desktop-interface", label: "Screenshots" },
+        { href: "#status-matrix", label: "Scope Status" }
+      ]);
+      window.ProjectShell.hydratePlaceholders();
+
+      (() => {
+        const mainImg = document.getElementById("hcMainShot");
+        const capEl = document.getElementById("hcShotCaption");
+        document.querySelectorAll("[data-hc-src]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (mainImg) mainImg.src = btn.dataset.hcSrc || "";
+            if (capEl) capEl.textContent = btn.dataset.hcCap || "";
+            document.querySelectorAll("[data-hc-src]").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

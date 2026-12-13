@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111111" />
+    <title>Godot Game Development | HITEN // HITU</title>
+    <meta name="description" content="Ongoing Godot 2D and 3D game development journal covering gameplay systems, 3D town assembly, and Terrain3D exploration by Hiten Solanki." />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23111111' stroke='%232A2A2A' stroke-width='2'/><rect x='10' y='10' width='12' height='12' rx='3' fill='%23FF5500'/></svg>" />
+    <link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../assets/style.css?v=11.0" />
+  </head>
+  <body>
+    <a class="skip-link" href="#godotMain">Skip to game dev notes</a>
+    <div id="sharedProjectHeader"></div>
+
+    <main id="godotMain">
+      <section class="detail-hero-band" id="overview">
+        <div class="wrap">
+          <div class="detail-crumb-row">
+            <a href="../../#projects" class="detail-back-link">Back to Portfolio Grid</a>
+            <span class="status-tag-ok">Godot 4.7 · 2D Playable &amp; 3D</span>
+          </div>
+
+          <div class="detail-hero-grid">
+            <div class="detail-hero-copy">
+              <h1 class="detail-title">Godot Game Development</h1>
+              <p class="detail-hook">
+                Featuring my playable Godot 4.7 2D Knight Platformer (<code class="inline-code">New Game Project</code>) alongside modular 3D town buildings and Terrain3D studies.
+              </p>
+
+              <div class="stack-row" style="margin-bottom: 24px;">
+                <span class="stack-chip">Godot 4.7</span>
+                <span class="stack-chip">GDScript</span>
+                <span class="stack-chip">TileMap &amp; SunsetZoomZone</span>
+                <span class="stack-chip">Terrain3D</span>
+                <span class="stack-chip">3D Town Assembly</span>
+              </div>
+
+              <div class="hero-cta-row">
+                <a href="#gameplay-demo" class="btn btn-primary">Play New Game Project</a>
+                <a href="#journal" class="btn btn-ghost">Read Dev Notes</a>
+              </div>
+            </div>
+
+            <div class="detail-hero-media">
+              <img src="../../assets/images/projects/godot-games/hero.png" alt="Sunset vista and multi-island layout from Hiten Solanki's Godot 4.7 New Game Project" />
+            </div>
+          </div>
+
+          <div class="detail-metrics-grid" style="margin-top: 32px;">
+            <div class="detail-metric-card">
+              <div class="detail-metric-val">New Game Project</div>
+              <div class="detail-metric-lbl">Playable 2D Godot 4.7 build</div>
+            </div>
+            <div class="detail-metric-card">
+              <div class="detail-metric-val">30 Coins / 3 Slimes</div>
+              <div class="detail-metric-lbl">Collect >15 coins objective</div>
+            </div>
+            <div class="detail-metric-card">
+              <div class="detail-metric-val">4 Moving Platforms</div>
+              <div class="detail-metric-lbl">Keyframe + orbit paths</div>
+            </div>
+            <div class="detail-metric-card">
+              <div class="detail-metric-val">3D + Terrain3D</div>
+              <div class="detail-metric-lbl">Ongoing town experiments</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GAME DEVELOPMENT PHILOSOPHY -->
+      <section class="studio-section" id="philosophy">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2>Game Development Philosophy</h2>
+              <p>Studying how mechanics, level flow, and atmosphere guide player attention.</p>
+            </div>
+          </div>
+
+          <div class="detail-four-grid">
+            <article class="detail-block-card">
+              <div class="drawer-block-label">Player psychology &amp; systems</div>
+              <p>
+                I aim to become a Game Designer focused on how mechanics, tension curves, and spatial cues shape what players notice without forcing explicit text tutorials.
+              </p>
+            </article>
+            <article class="detail-block-card">
+              <div class="drawer-block-label">Character &amp; world interaction</div>
+              <p>
+                Whether tuning jump timing in 2D or placing doorways and proximity triggers in 3D, every layout teaches movement through clear visual sightlines.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIMENT LOGBOOK -->
+      <section class="studio-section" id="journal">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2>Development Experiments &amp; Focus Areas</h2>
+              <p>Transparent breakdown of active prototypes and 3D study notes.</p>
+            </div>
+          </div>
+
+          <div class="journal-timeline">
+            <article class="journal-entry">
+              <div class="journal-entry-copy">
+                <h3>1. 2D Knight Platformer Build</h3>
+                <p>
+                  Built in Godot 4.7 with a hand-tiled sunset ocean sky panorama, smooth CharacterBody2D movement (200 px/s run &amp; -300 px/s jump), 30 gold coins tied to a live win threshold (&gt;15 coins), raycast-patrolling green slimes, 4 animated/orbiting platforms, slow-motion fall respawn, and a dynamic zoom zone tweening camera scale from 2.3x to 1.35x.
+                </p>
+              </div>
+              <div class="detail-hero-media">
+                <img src="../../assets/images/projects/godot-games/2d-development.png" alt="Spawn cliff with Knight character, rope bridge, floating platforms, coins, and in-world PixelOperator8 prompt" />
+              </div>
+            </article>
+
+            <article class="journal-entry">
+              <div class="journal-entry-copy">
+                <h3>2. 3D Environment &amp; Spatial Atmosphere</h3>
+                <p>
+                  Moved into Godot 3D scenes to experiment with fluorescent corridor pacing (early Backrooms Escape concepts) alongside Astimost Mill Area3D trigger scenes.
+                </p>
+              </div>
+              <div
+                data-media-slot
+                data-slot-tag="[Project Screenshot 02]"
+                data-slot-title="3D Environment Capture Slot"
+                data-slot-desc="Reserved for Godot 3D corridor or environment viewport screenshots."
+                data-slot-kind="3D study"
+              ></div>
+            </article>
+
+            <article class="journal-entry">
+              <div class="journal-entry-copy">
+                <h3>3. Modular Town-Building Experiments</h3>
+                <p>
+                  Designing buildings separately with independent collision bounds before assembling them into a cohesive town map.
+                </p>
+              </div>
+              <div
+                data-media-slot
+                data-slot-tag="[Project Screenshot 03]"
+                data-slot-title="3D Town Assembly Experiment"
+                data-slot-desc="Reserved for town layout blockout and multi-building viewport captures."
+                data-slot-kind="Town workflow"
+              ></div>
+            </article>
+
+            <article class="journal-entry">
+              <div class="journal-entry-copy">
+                <h3>4. Terrain3D Landscapes &amp; Mountains</h3>
+                <p>
+                  Exploring Godot’s Terrain3D plugin to carve hills, ridgelines, mountains, and uneven paths ready to ground modular structures in natural outdoor environments.
+                </p>
+              </div>
+              <div
+                data-media-slot
+                data-slot-tag="[Project Development Video / Image]"
+                data-slot-title="Terrain3D Sculpting Capture Slot"
+                data-slot-desc="Reserved for Terrain3D heightmap screenshots or test walkthrough clips."
+                data-slot-kind="Terrain3D"
+              ></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PLAYABLE GODOT 2D GAME -->
+      <section class="studio-section" id="gameplay-demo">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2>Playable Build: Godot 4.7 · 2D Platformer</h2>
+              <p>Live web runtime adapted directly from my Godot level — collect more than 15 of 30 coins across floating islands, rope bridges, slimes, and the SunsetZoomZone.</p>
+            </div>
+          </div>
+
+          <div class="hero-cartridge detail-cartridge" id="godotPlayCartridge">
+            <div class="cartridge-topbar">
+              <span class="cartridge-label">NEW-GAME.GODOT · 2D</span>
+              <span id="godotCanvasState">IDLE · 0/30 COINS</span>
+            </div>
+            <canvas class="hero-canvas detail-canvas" id="godotPlayCanvas" width="760" height="360" aria-label="Playable Godot 4.7 Knight 2D Platformer canvas"></canvas>
+            <div class="cartridge-controls">
+              <div class="cartridge-pad">
+                <button type="button" class="pad-btn" id="gPadLeft">Left</button>
+                <button type="button" class="pad-btn" id="gPadRight">Right</button>
+                <button type="button" class="pad-btn" id="gPadJump">Jump</button>
+                <button type="button" class="pad-btn" id="gPadReset">Reset</button>
+                <button type="button" class="pad-btn" id="gPadSound" aria-pressed="false">SFX: OFF</button>
+                <button
+                  type="button"
+                  class="pad-btn"
+                  id="gPadFullscreen"
+                  aria-pressed="false"
+                  aria-label="Enter fullscreen mode"
+                >
+                  Fullscreen
+                </button>
+              </div>
+              <span class="cartridge-hint">A / D + W/Space or Arrows</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FUTURE CONCEPTS -->
+      <section class="studio-section" id="future">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2>Future Game Concepts</h2>
+              <p>Connecting mechanical prototypes with original worldbuilding.</p>
+            </div>
+          </div>
+          <div class="detail-four-grid">
+            <article class="detail-block-card">
+              <div class="drawer-block-label">Unified 3D town playground</div>
+              <p>
+                Assembling individual modeled houses and streets across sculpted Terrain3D hills for connected exterior exploration and interior transitions.
+              </p>
+            </article>
+            <article class="detail-block-card">
+              <div class="drawer-block-label">ANANTA world adaptation</div>
+              <p>
+                Building out atmospheric Godot 3D mystery environments linked to chapters from my ANANTA story universe.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="sharedProjectFooter"></div>
+
+    <script src="../../assets/project-shell.js?v=11.0"></script>
+    <script src="../../assets/godot-knight-game.js?v=11.0"></script>
+    <script>
+      window.ProjectShell.mountHeaderFooter("godot-games", [
+        { href: "#overview", label: "Overview" },
+        { href: "#philosophy", label: "Philosophy" },
+        { href: "#journal", label: "Experiments" },
+        { href: "#gameplay-demo", label: "Play Game" }
+      ]);
+      window.ProjectShell.hydratePlaceholders();
+
+      if (typeof window.mountGodotKnightGame === "function") {
+        window.mountGodotKnightGame({
+          cartridgeId: "godotPlayCartridge",
+          canvasId: "godotPlayCanvas",
+          stateLabelId: "godotCanvasState",
+          basePath: "../../",
+          zoomScale: 0.70,
+          controls: {
+            leftId: "gPadLeft",
+            rightId: "gPadRight",
+            jumpId: "gPadJump",
+            resetId: "gPadReset",
+            soundId: "gPadSound",
+            fullscreenId: "gPadFullscreen"
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

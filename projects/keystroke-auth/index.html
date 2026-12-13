@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111111" />
+    <title>Keystroke Biometric Authentication | HITEN // HITU</title>
+    <meta name="description" content="Behavioral biometrics lock verifying individual typing cadence (dwell holds and inter-key flight latency) to unlock protected profiles, built by Hiten Solanki." />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23111111' stroke='%232A2A2A' stroke-width='2'/><rect x='10' y='10' width='12' height='12' rx='3' fill='%237CC6BA'/></svg>" />
+    <link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../assets/style.css?v=11.0" />
+  </head>
+  <body class="theme-security">
+    <a class="skip-link" href="#securityMain">Skip to security specification</a>
+    <div id="sharedProjectHeader"></div>
+
+    <main id="securityMain">
+      <section class="detail-hero-band" id="overview">
+        <div class="wrap">
+          <div class="detail-crumb-row">
+            <a href="../../#projects" class="detail-back-link">Back to Portfolio Grid</a>
+            <span class="status-tag-impl">Python unlock prototype</span>
+          </div>
+
+          <div class="detail-hero-grid">
+            <div class="detail-hero-copy">
+              <h1 class="detail-title">Keystroke Biometric Authentication</h1>
+              <p class="detail-hook">
+                Behavioral lock authenticating and unlocking accounts by typing rhythm rather than static text alone.
+              </p>
+
+              <div class="stack-row" style="margin-bottom: 24px;">
+                <span class="stack-chip">Python</span>
+                <span class="stack-chip">Tkinter GUI</span>
+                <span class="stack-chip">Dwell &amp; Flight Timing</span>
+                <span class="stack-chip">Z-Score Gate</span>
+                <span class="stack-chip">SHA-256 Digest</span>
+              </div>
+
+              <div class="hero-cta-row">
+                <a href="#timing-lab" class="btn btn-primary">Try Biometric Unlock</a>
+                <a href="#architecture" class="btn btn-ghost">System Architecture</a>
+              </div>
+            </div>
+
+            <div class="diagram-wrap" aria-label="Keystroke dynamics timing diagram">
+              <div class="drawer-block-label" style="margin-bottom: 12px;">Keystroke cadence unlock signal</div>
+              <svg viewBox="0 0 560 220" fill="none">
+                <rect x="12" y="16" width="536" height="188" rx="8" fill="#161616" stroke="#2a2a2a" />
+                <text x="28" y="42" fill="#7cc6ba" font-family="monospace" font-size="15">KeyPress -> KeyRelease -> Next KeyPress</text>
+                <line x1="28" y1="138" x2="532" y2="138" stroke="#3c3c42" stroke-width="1" />
+                <polyline points="28,138 72,138 72,78 164,78 164,138 242,138 242,78 326,78 326,138 408,138 408,78 492,78 492,138 532,138" stroke="#7cc6ba" stroke-width="2.2" />
+                <text x="74" y="64" fill="#eaeaea" font-family="monospace" font-size="15">Dwell 1</text>
+                <text x="166" y="164" fill="#ff7c3a" font-family="monospace" font-size="15">Flight 1</text>
+                <text x="248" y="64" fill="#eaeaea" font-family="monospace" font-size="15">Dwell 2</text>
+                <text x="332" y="164" fill="#ff7c3a" font-family="monospace" font-size="15">Flight 2</text>
+                <text x="28" y="192" fill="#9c9ca6" font-family="monospace" font-size="15">avg_diff &lt; threshold -&gt; UNLOCK</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BALANCED RESEARCH ARCHITECTURE GRID -->
+      <section class="studio-section" id="architecture">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2>Unlock Architecture &amp; Engineering Notes</h2>
+              <p>How keystroke dwell holds, inter-key flight cadence, and threshold gating work together.</p>
+            </div>
+          </div>
+
+          <div class="detail-four-grid" style="margin-bottom: 24px;">
+            <article class="paper-block">
+              <h3>Introduction &amp; Problem Statement</h3>
+              <p>
+                Conventional passwords prove only “who knows the secret string?” If a passphrase is shoulder-surfed or shared, static string validation unlocks blindly without detecting an imposter.
+              </p>
+            </article>
+
+            <article class="paper-block">
+              <h3>Behavioral Biometrics &amp; Dynamics</h3>
+              <p>
+                Built to unlock software using ordinary keyboards with zero extra hardware: it captures millisecond key-hold durations (Dwell) and key-to-key release transitions (Flight).
+              </p>
+            </article>
+
+            <article class="paper-block">
+              <h3>Two-Stage Unlock Workflow</h3>
+              <ol class="journal-list">
+                <li>Select a user slot and enroll 3 to 5 consistent typing passes.</li>
+                <li>Record millisecond hold and transition vectors per key event.</li>
+                <li>Verify typed credential digest via SHA-256 checksum.</li>
+                <li>Unlock only if cadence drift stays within threshold bounds.</li>
+              </ol>
+            </article>
+
+            <article class="paper-block">
+              <h3>Dual Python Prototypes</h3>
+              <p>
+                The single-user Z-score gate checks SHA-256 equality and locks out after 3 failed rhythm attempts (<code class="inline-code">Z_SCORE_THRESHOLD = 25</code>), while the multi-user <strong>RhythmLock</strong> interface lets two customizable user slots compare live attempts against stored profile vectors.
+              </p>
+              <pre class="paper-code-box">total = len(holds) + len(flights)
+avg_diff = (diff_holds + diff_flights) / total
+return avg_diff &lt; threshold</pre>
+            </article>
+
+            <article class="paper-block">
+              <h3>Security Boundaries</h3>
+              <p>
+                Modeling typing rhythm raises friction against opportunistic credential sharing and shoulder-surfing, operating best as a continuous behavioral layer alongside primary secrets rather than an unbreakable wall.
+              </p>
+            </article>
+
+            <article class="paper-block">
+              <h3>Limitations &amp; Future Development</h3>
+              <ul class="journal-list">
+                <li><strong>Human variance:</strong> Fatigue, hand injury, or switching keyboards increases false rejections.</li>
+                <li><strong>Replay limits:</strong> Userspace listeners remain susceptible to automated synthetic keystroke injection without OS isolation.</li>
+                <li><strong>Next direction:</strong> Adaptive covariance weighting across multiple typing&nbsp;sessions.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="archive-split">
+            <div
+              data-media-slot
+              data-slot-tag="[System Diagram]"
+              data-slot-title="Enrollment &amp; Unlock Pipeline Overview"
+              data-slot-desc="Visual slot ready for timing comparison charts and architecture flow captures."
+              data-slot-kind="Diagram view"
+            ></div>
+
+            <div
+              data-media-slot
+              data-slot-tag="[Desktop Interface]"
+              data-slot-title="RhythmLock Python Unlock UI"
+              data-slot-desc="Visual slot reserved for live Python desktop lock screenshots."
+              data-slot-kind="UI capture"
+            ></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE KEYSTROKE UNLOCK & TIMING SIMULATOR -->
+      <section class="studio-section" id="timing-lab">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2>Interactive Browser Lab: Keystroke Unlock Simulator</h2>
+              <p>Enroll your typing cadence across 3 quick passes of a short passphrase, then test unlocking with your normal rhythm vs an intentionally rushed or slow spoof.</p>
+            </div>
+          </div>
+
+          <div class="detail-gallery-shell">
+            <div class="bio-lock-panel">
+              <div class="bio-lock-head">
+                <div>
+                  <div class="drawer-block-label" style="margin-bottom: 4px;">Live Lock Status</div>
+                  <div id="bioPhaseDesc" style="color: var(--ink-soft); font-size: 0.9375rem;">
+                    Step 1 of 3: Type "<strong id="bioTargetEcho">hiten</strong>" smoothly and press Enter (or click Submit Pass).
+                  </div>
+                </div>
+                <span class="bio-lock-badge" id="bioLockBadge">ENROLLMENT · 0 / 3</span>
+              </div>
+
+              <div class="detail-four-grid" style="margin-bottom: 14px;">
+                <div class="field-group">
+                  <label class="field-label" for="authPassphrase">Secret Word to Guard</label>
+                  <input id="authPassphrase" type="text" class="studio-input" value="hiten" autocomplete="off" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="authTestInput">Type Passphrase Rhythm Here (Press Enter)</label>
+                  <input id="authTestInput" type="text" class="studio-input" placeholder="Type passphrase steadily..." autocomplete="off" />
+                </div>
+              </div>
+
+              <div class="hero-cta-row">
+                <button type="button" class="btn btn-primary btn-sm" id="bioSubmitBtn">Submit Pass</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="authResetSamplesBtn">Reset Profile</button>
+              </div>
+            </div>
+
+            <div class="detail-flat-grid">
+              <div class="detail-flat-cell">
+                <div class="detail-metric-val" id="authKeysCount">0</div>
+                <div class="detail-metric-lbl">Key events in pass</div>
+              </div>
+              <div class="detail-flat-cell">
+                <div class="detail-metric-val" id="authMeanHold">0 ms</div>
+                <div class="detail-metric-lbl">Mean hold (dwell)</div>
+              </div>
+              <div class="detail-flat-cell">
+                <div class="detail-metric-val" id="authMeanFlight">0 ms</div>
+                <div class="detail-metric-lbl">Mean flight latency</div>
+              </div>
+              <div class="detail-flat-cell">
+                <div class="detail-metric-val" id="authDriftMetric">—</div>
+                <div class="detail-metric-lbl">Cadence diff (&lt; 95 ms unlock)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="sharedProjectFooter"></div>
+
+    <script src="../../assets/project-shell.js?v=11.0"></script>
+    <script>
+      window.ProjectShell.mountHeaderFooter("keystroke-auth", [
+        { href: "#overview", label: "Overview" },
+        { href: "#architecture", label: "Architecture" },
+        { href: "#timing-lab", label: "Unlock Lab" }
+      ]);
+      window.ProjectShell.hydratePlaceholders();
+
+      (() => {
+        const phraseInput = document.getElementById("authPassphrase");
+        const targetEcho = document.getElementById("bioTargetEcho");
+        const input = document.getElementById("authTestInput");
+        const countEl = document.getElementById("authKeysCount");
+        const holdEl = document.getElementById("authMeanHold");
+        const flightEl = document.getElementById("authMeanFlight");
+        const driftEl = document.getElementById("authDriftMetric");
+        const badgeEl = document.getElementById("bioLockBadge");
+        const phaseDesc = document.getElementById("bioPhaseDesc");
+
+        const ENROLL_GOAL = 3;
+        const THRESHOLD = 95;
+        let holds = [], flights = [], downMap = new Map(), lastUp = null;
+        let enrollPasses = [];
+
+        const mean = (arr) => arr.length ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : 0;
+
+        const updateMetrics = () => {
+          if (countEl) countEl.textContent = String(holds.length);
+          if (holdEl) holdEl.textContent = mean(holds) + " ms";
+          if (flightEl) flightEl.textContent = mean(flights) + " ms";
+        };
+
+        const clearPassEvents = () => {
+          holds = []; flights = []; downMap.clear(); lastUp = null;
+          if (input) input.value = "";
+        };
+
+        const computeBaseline = () => {
+          const len = enrollPasses[0].holds.length;
+          const avgHolds = [], avgFlights = [];
+          for (let i = 0; i < len; i++) {
+            avgHolds.push(enrollPasses.reduce((s, p) => s + (p.holds[i] || 0), 0) / enrollPasses.length);
+          }
+          const fLen = Math.min(...enrollPasses.map((p) => p.flights.length));
+          for (let i = 0; i < fLen; i++) {
+            avgFlights.push(enrollPasses.reduce((s, p) => s + (p.flights[i] || 0), 0) / enrollPasses.length);
+          }
+          return { avgHolds, avgFlights };
+        };
+
+        const submitPass = () => {
+          const secret = (phraseInput?.value || "hiten").trim();
+          const typed = (input?.value || "").trim();
+          if (typed !== secret) {
+            if (badgeEl) { badgeEl.className = "bio-lock-badge denied"; badgeEl.textContent = "WRONG TEXT"; }
+            if (phaseDesc) phaseDesc.textContent = `Passphrase mismatch — type "${secret}" exactly.`;
+            clearPassEvents();
+            return;
+          }
+
+          const passSnapshot = { holds: [...holds], flights: [...flights] };
+          clearPassEvents();
+
+          if (enrollPasses.length < ENROLL_GOAL) {
+            enrollPasses.push(passSnapshot);
+            if (enrollPasses.length < ENROLL_GOAL) {
+              if (badgeEl) { badgeEl.className = "bio-lock-badge"; badgeEl.textContent = `ENROLLMENT · ${enrollPasses.length} / ${ENROLL_GOAL}`; }
+              if (phaseDesc) phaseDesc.innerHTML = `Pass ${enrollPasses.length} saved. Type "<strong>${secret}</strong>" cleanly again (${ENROLL_GOAL - enrollPasses.length} left).`;
+            } else {
+              if (badgeEl) { badgeEl.className = "bio-lock-badge"; badgeEl.textContent = "LOCKED · READY TO TEST"; }
+              if (phaseDesc) phaseDesc.innerHTML = `Baseline calibrated across 3 passes. Type "<strong>${secret}</strong>" naturally to unlock—or type fast/slow to test imposter rejection.`;
+            }
+            return;
+          }
+
+          const profile = computeBaseline();
+          if (passSnapshot.holds.length !== profile.avgHolds.length) {
+            if (badgeEl) { badgeEl.className = "bio-lock-badge denied"; badgeEl.textContent = "DENIED · KEY COUNT"; }
+            if (phaseDesc) phaseDesc.textContent = "Avoid using backspace or modifier keys during verification.";
+            return;
+          }
+
+          let diff = 0;
+          profile.avgHolds.forEach((avg, i) => { diff += Math.abs((passSnapshot.holds[i] || 0) - avg); });
+          profile.avgFlights.forEach((avg, i) => { diff += Math.abs((passSnapshot.flights[i] || 0) - avg); });
+          const count = profile.avgHolds.length + profile.avgFlights.length || 1;
+          const avgDiff = Math.round(diff / count);
+          if (driftEl) driftEl.textContent = avgDiff + " ms";
+
+          if (avgDiff < THRESHOLD) {
+            if (badgeEl) { badgeEl.className = "bio-lock-badge unlocked"; badgeEl.textContent = "UNLOCKED · RHYTHM MATCH"; }
+            if (phaseDesc) phaseDesc.textContent = `Access granted! Average keystroke deviation was ${avgDiff} ms (< ${THRESHOLD} ms gate).`;
+          } else {
+            if (badgeEl) { badgeEl.className = "bio-lock-badge denied"; badgeEl.textContent = "DENIED · CADENCE MISMATCH"; }
+            if (phaseDesc) phaseDesc.textContent = `String matched, but typing rhythm drifted by ${avgDiff} ms (>= ${THRESHOLD} ms gate).`;
+          }
+        };
+
+        const resetAll = () => {
+          enrollPasses = [];
+          clearPassEvents();
+          updateMetrics();
+          const secret = (phraseInput?.value || "hiten").trim() || "hiten";
+          if (targetEcho) targetEcho.textContent = secret;
+          if (driftEl) driftEl.textContent = "—";
+          if (badgeEl) { badgeEl.className = "bio-lock-badge"; badgeEl.textContent = `ENROLLMENT · 0 / ${ENROLL_GOAL}`; }
+          if (phaseDesc) phaseDesc.innerHTML = `Step 1 of ${ENROLL_GOAL}: Type "<strong id="bioTargetEcho">${secret}</strong>" smoothly and press Enter.`;
+        };
+
+        phraseInput?.addEventListener("input", resetAll);
+
+        input?.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            submitPass();
+            return;
+          }
+          if (e.repeat || ["Backspace", "Shift", "Control", "Alt", "Tab"].includes(e.key)) return;
+          const now = performance.now();
+          if (!downMap.has(e.code)) {
+            downMap.set(e.code, now);
+            if (lastUp !== null) flights.push(Math.max(0, Math.round(now - lastUp)));
+          }
+        });
+        input?.addEventListener("keyup", (e) => {
+          const down = downMap.get(e.code);
+          if (down !== undefined) {
+            const now = performance.now();
+            holds.push(Math.max(10, Math.round(now - down)));
+            downMap.delete(e.code);
+            lastUp = now;
+            updateMetrics();
+          }
+        });
+
+        document.getElementById("bioSubmitBtn")?.addEventListener("click", submitPass);
+        document.getElementById("authResetSamplesBtn")?.addEventListener("click", resetAll);
+      })();
+    </script>
+  </body>
+</html>

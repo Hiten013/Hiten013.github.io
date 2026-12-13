@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111111" />
+    <title>Wardrobe AI | HITEN // HITU</title>
+    <meta name="description" content="Wardrobe AI application concept by Hiten Solanki: digital closet organization, outfit generation, custom naming, rating evaluation, and planned Android Studio + Gemini integration." />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23111111' stroke='%232A2A2A' stroke-width='2'/><rect x='10' y='10' width='12' height='12' rx='3' fill='%2368A8FF'/></svg>" />
+    <link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../assets/style.css?v=11.0" />
+  </head>
+  <body class="theme-wardrobe">
+    <a class="skip-link" href="#wardrobeMain">Skip to Wardrobe AI concept</a>
+    <div id="sharedProjectHeader"></div>
+
+    <main id="wardrobeMain">
+      <section class="detail-hero-band" id="overview">
+        <div class="wrap">
+          <div class="detail-crumb-row">
+            <a href="../../#projects" class="detail-back-link">Back to Portfolio Grid</a>
+            <span class="status-tag-plan">Concept &amp; prototype architecture</span>
+          </div>
+
+          <div class="detail-hero-grid">
+            <div class="detail-hero-copy">
+              <h1 class="detail-title">Wardrobe AI</h1>
+              <p class="detail-hook">
+                Digital closet concept for sorting clothes, generating pairings, and saving rated outfits.
+              </p>
+
+              <div class="stack-row" style="margin-bottom: 24px;">
+                <span class="stack-chip">Flutter Prototype</span>
+                <span class="stack-chip">Android Studio (Planned)</span>
+                <span class="stack-chip">Gemini API (Planned)</span>
+                <span class="stack-chip">Closet Organization</span>
+              </div>
+
+              <div class="hero-cta-row">
+                <a href="#outfit-concept-lab" class="btn btn-primary">Try Concept Composer</a>
+                <a href="#journey" class="btn btn-ghost">Development Journey</a>
+              </div>
+            </div>
+
+            <div
+              data-media-slot
+              data-slot-tag="[App Screenshots Coming]"
+              data-slot-title="Wardrobe AI Mobile Prototype"
+              data-slot-desc="Real app screenshots and tested Wardrobe AI project build captures will be added shortly."
+              data-slot-kind="App captures pending"
+            ></div>
+          </div>
+
+          <div class="detail-metrics-grid" style="margin-top: 32px;">
+            <div class="detail-metric-card">
+              <div class="detail-metric-val">Flutter -> Android</div>
+              <div class="detail-metric-lbl">Prototype origin &amp; target</div>
+            </div>
+            <div class="detail-metric-card">
+              <div class="detail-metric-val">5 Categories</div>
+              <div class="detail-metric-lbl">Pants, Shirts, Tees, Shoes, Accessories</div>
+            </div>
+            <div class="detail-metric-card">
+              <div class="detail-metric-val">Rate &amp; Name</div>
+              <div class="detail-metric-lbl">Saved outfit presets</div>
+            </div>
+            <div class="detail-metric-card">
+              <div class="detail-metric-val">Gemini API</div>
+              <div class="detail-metric-lbl">Planned styling integration</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROBLEM & CONCEPT -->
+      <section class="studio-section" id="problem-concept">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2>The Problem &amp; Concept</h2>
+              <p>Turning morning clothing choices into a structured digital closet tool.</p>
+            </div>
+          </div>
+
+          <div class="detail-four-grid">
+            <article class="detail-block-card">
+              <div class="drawer-block-label">The problem</div>
+              <p>
+                Scanning an unorganized closet each morning makes it slow to see which shirts, pants, or shoes pair cleanly together, causing neglected items to sit unworn.
+              </p>
+            </article>
+            <article class="detail-block-card">
+              <div class="drawer-block-label">The concept</div>
+              <p>
+                Upload personal clothing items once into a structured closet index, generate outfit options quickly, evaluate pairs with scores, and bookmark favorites under custom names.
+              </p>
+            </article>
+            <article class="detail-block-card">
+              <div class="drawer-block-label">Digital wardrobe organization</div>
+              <p>
+                Garments separate cleanly across five core slots: Shirts, T-Shirts, Pants, Shoes, and Accessories for rapid visual filtering before outfit assembly.
+              </p>
+            </article>
+            <article class="detail-block-card">
+              <div class="drawer-block-label">Outfit combinations</div>
+              <p>
+                Mixes uploaded tops, bottoms, footwear, and accessories into visual presets combining practical daily utility with personal taste.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE CONCEPT EXPLORER -->
+      <section class="studio-section" id="outfit-concept-lab">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2>Interactive Concept: Wardrobe Organizer &amp; Rating Flow</h2>
+              <p>Preview planned closet filtering, custom outfit naming, and score assignment.</p>
+            </div>
+          </div>
+
+          <div class="detail-gallery-shell">
+            <div class="drawer-block-label" style="margin-bottom: 12px;">Step 1: Select garment category filter</div>
+            <div class="wa-closet-tabs" id="waCategoryTabs">
+              <button type="button" class="filter-tab active" data-wa-cat="All">All Items</button>
+              <button type="button" class="filter-tab" data-wa-cat="Shirts">Shirts</button>
+              <button type="button" class="filter-tab" data-wa-cat="T-Shirts">T-Shirts</button>
+              <button type="button" class="filter-tab" data-wa-cat="Pants">Pants</button>
+              <button type="button" class="filter-tab" data-wa-cat="Shoes">Shoes</button>
+              <button type="button" class="filter-tab" data-wa-cat="Accessories">Accessories</button>
+            </div>
+
+            <div class="wa-garment-list" id="waGarmentGrid"></div>
+
+            <div class="detail-spec-grid">
+              <div class="detail-spec-cell">
+                <div class="drawer-block-label">Step 2: Rate &amp; name outfit concept</div>
+                <div class="field-group" style="margin-bottom: 12px;">
+                  <label class="field-label" for="waOutfitName">Custom Outfit Name</label>
+                  <input id="waOutfitName" type="text" class="studio-input" value="Daily Tech Casual" />
+                </div>
+                <div class="wa-rating-row" id="waRatingRow" aria-label="Rate outfit combination">
+                  <span class="wa-garment-meta">Rating:</span>
+                  <button type="button" class="wa-star-btn" data-rate="1">1 / 5</button>
+                  <button type="button" class="wa-star-btn" data-rate="2">2 / 5</button>
+                  <button type="button" class="wa-star-btn" data-rate="3">3 / 5</button>
+                  <button type="button" class="wa-star-btn active" data-rate="4">4 / 5</button>
+                  <button type="button" class="wa-star-btn" data-rate="5">5 / 5</button>
+                </div>
+              </div>
+              <div class="detail-spec-cell">
+                <div class="drawer-block-label">Saved concept preview</div>
+                <p id="waPreviewSummary" style="margin-bottom: 12px;">
+                  Look “Daily Tech Casual” rated 4 out of 5 and prepared for bookmarking.
+                </p>
+                <button type="button" class="btn btn-primary btn-sm" id="waSaveConceptBtn">Preview Saved Preset</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI INTEGRATION, RATING SYSTEM, JOURNEY & FUTURE -->
+      <section class="studio-section" id="journey">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2>AI Integration, Development Journey &amp; Future Roadmap</h2>
+              <p>Separating the original Flutter prototype from planned Android Studio and Gemini milestones.</p>
+            </div>
+          </div>
+
+          <div class="detail-four-grid" style="margin-bottom: 24px;">
+            <article class="detail-block-card">
+              <div class="drawer-block-label">AI integration (planned)</div>
+              <p>
+                Structured around future Gemini API pairing to examine uploaded clothing photos, suggest clean combinations, and tune recommendations using stored ratings.
+              </p>
+            </article>
+            <article class="detail-block-card">
+              <div class="drawer-block-label">Rating &amp; saving system</div>
+              <p>
+                Outfits can be scored, refined, and filed under memorable user labels like “Presentation Day” or “Weekend Rain” for rapid daily recall.
+              </p>
+            </article>
+            <article class="detail-block-card">
+              <div class="drawer-block-label">Development journey</div>
+              <p>
+                Originated as a Flutter prototype mapping digital closet screens; ongoing work is planned in Android Studio integrated directly with Gemini reasoning calls.
+              </p>
+            </article>
+            <article class="detail-block-card">
+              <div class="drawer-block-label">Future possibilities</div>
+              <p>
+                Weather-matched morning picks, travel packing lists built from saved items, and automated shade harmony checks across newly added garments.
+              </p>
+            </article>
+          </div>
+
+          <div class="archive-split">
+            <div
+              data-media-slot
+              data-slot-tag="[Project Screenshot 01]"
+              data-slot-title="Digital Closet Grid Preview"
+              data-slot-desc="Reserved for real UI captures from the Wardrobe AI mobile prototype."
+              data-slot-kind="Pending upload"
+            ></div>
+            <div
+              data-media-slot
+              data-slot-tag="[Project Screenshot 02]"
+              data-slot-title="Outfit Synthesis &amp; Rating Preview"
+              data-slot-desc="Reserved for real outfit generation and rating captures."
+              data-slot-kind="Pending upload"
+            ></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="sharedProjectFooter"></div>
+
+    <script src="../../assets/project-shell.js?v=11.0"></script>
+    <script>
+      window.ProjectShell.mountHeaderFooter("wardrobe-ai", [
+        { href: "#overview", label: "Overview" },
+        { href: "#problem-concept", label: "Concept" },
+        { href: "#outfit-concept-lab", label: "Wardrobe Flow" },
+        { href: "#journey", label: "Roadmap" }
+      ]);
+      window.ProjectShell.hydratePlaceholders();
+
+      (() => {
+        const items = [
+          { cat: "Shirts", name: "Textured Linen Overshirt", note: "Neutral Cream, breathable layer" },
+          { cat: "T-Shirts", name: "Heavyweight Matte Tee", note: "Charcoal, everyday base" },
+          { cat: "Pants", name: "Relaxed Tapered Trousers", note: "Olive Slate, smart-casual" },
+          { cat: "Shoes", name: "Leather Derby Boots", note: "Espresso Brown, clean silhouette" },
+          { cat: "Accessories", name: "Field Chrono Watch", note: "Brushed Steel, minimal strap" },
+          { cat: "T-Shirts", name: "Washed Graphite Henley", note: "Dark Ash, layered staple" }
+        ];
+        let activeCat = "All";
+        let activeRate = "4";
+
+        const grid = document.getElementById("waGarmentGrid");
+        const nameInput = document.getElementById("waOutfitName");
+        const summaryEl = document.getElementById("waPreviewSummary");
+
+        const renderGrid = () => {
+          const shown = activeCat === "All" ? items : items.filter((i) => i.cat === activeCat);
+          grid.innerHTML = shown
+            .map(
+              (item) => `
+              <div class="wa-garment-row">
+                <span class="wa-garment-meta">${item.cat}</span>
+                <span class="wa-garment-name">${item.name}</span>
+                <span class="wa-garment-meta">${item.note}</span>
+              </div>`
+            )
+            .join("");
+        };
+
+        const updateSummary = () => {
+          const label = (nameInput?.value || "Untitled Look").trim();
+          if (summaryEl) {
+            summaryEl.textContent = `Look “${label}” rated ${activeRate} out of 5 and prepared for bookmarking.`;
+          }
+        };
+
+        document.getElementById("waCategoryTabs")?.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-wa-cat]");
+          if (!btn) return;
+          activeCat = btn.dataset.waCat;
+          document.querySelectorAll("#waCategoryTabs .filter-tab").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderGrid();
+        });
+
+        document.getElementById("waRatingRow")?.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-rate]");
+          if (!btn) return;
+          activeRate = btn.dataset.rate;
+          document.querySelectorAll("#waRatingRow .wa-star-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          updateSummary();
+        });
+
+        nameInput?.addEventListener("input", updateSummary);
+        document.getElementById("waSaveConceptBtn")?.addEventListener("click", updateSummary);
+
+        renderGrid();
+        updateSummary();
+      })();
+    </script>
+  </body>
+</html>

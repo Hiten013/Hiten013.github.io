@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111111" />
+    <title>Smart Security &amp; Home Automation (IoT) | HITEN // HITU</title>
+    <meta name="description" content="Arduino Nano Smart Security & Home Automation IoT system combining ultrasonic distance, LDR lighting, IR intrusion alarm, clap relay, and touch-servo door lock." />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23111111' stroke='%232A2A2A' stroke-width='2'/><rect x='10' y='10' width='12' height='12' rx='3' fill='%2300E676'/></svg>" />
+    <link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../assets/style.css?v=11.0" />
+  </head>
+  <body class="theme-iot">
+    <a class="skip-link" href="#iotMain">Skip to IoT system architecture</a>
+    <div id="sharedProjectHeader"></div>
+
+    <main id="iotMain">
+      <section class="detail-hero-band" id="overview">
+        <div class="wrap">
+          <div class="detail-crumb-row">
+            <a href="../../#projects" class="detail-back-link">Back to Portfolio Grid</a>
+            <span class="status-tag-impl">Hardware build &amp; C++ firmware</span>
+          </div>
+
+          <div class="detail-hero-grid">
+            <div class="detail-hero-copy">
+              <h1 class="detail-title">Smart Security &amp; Home Automation</h1>
+              <p class="detail-hook">
+                Multi-sensor Arduino Nano system uniting ultrasonic visitor detection, LDR auto-lighting, IR intrusion alert, clap LED toggle, and capacitive touch-servo lock.
+              </p>
+
+              <div class="stack-row" style="margin-bottom: 24px;">
+                <span class="stack-chip">Arduino Nano</span>
+                <span class="stack-chip">Embedded C / C++</span>
+                <span class="stack-chip">HC-SR04 Ultrasonic</span>
+                <span class="stack-chip">TTP223 Touch + SG90 Servo</span>
+                <span class="stack-chip">IR + LDR + Sound</span>
+              </div>
+
+              <div class="hero-cta-row">
+                <a href="#sensor-sim" class="btn btn-primary">Test Sensor Logic Bench</a>
+                <a href="#hardware-gallery" class="btn btn-ghost">Inspect Physical Build</a>
+              </div>
+            </div>
+
+            <div class="detail-hero-media">
+              <img src="../../assets/images/projects/iot-automation/hardware-setup.jpg" alt="Physical Arduino Nano smart security and automation desk hardware build with active blue LED, servo, ultrasonic sensor, and buzzer" />
+            </div>
+          </div>
+
+          <div class="detail-metrics-grid" style="margin-top: 32px;">
+            <div class="detail-metric-card">
+              <div class="detail-metric-val">11 Experiments</div>
+              <div class="detail-metric-lbl">Progressive 5-day build</div>
+            </div>
+            <div class="detail-metric-card">
+              <div class="detail-metric-val">5 Sensors</div>
+              <div class="detail-metric-lbl">Ultrasonic, IR, LDR, Touch, Sound</div>
+            </div>
+            <div class="detail-metric-card">
+              <div class="detail-metric-val">SG90 Servo (90°)</div>
+              <div class="detail-metric-lbl">Capacitive door lock actuator</div>
+            </div>
+            <div class="detail-metric-card">
+              <div class="detail-metric-val">ESP8266 Plan</div>
+              <div class="detail-metric-lbl">Next-step Wi-Fi alerts</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE SENSOR & PIN LOGIC BENCH -->
+      <section class="studio-section" id="sensor-sim">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2>Interactive Bench: Arduino Nano Firmware Logic</h2>
+              <p>Stimulate connected sensor inputs below to test the physical actuator responses from Experiment 11.</p>
+            </div>
+          </div>
+
+          <div class="detail-gallery-shell iot-bench-grid">
+            <div class="paper-column">
+              <div class="field-group">
+                <label class="field-label" for="iotDistSlider">HC-SR04 Ultrasonic Distance: <strong id="iotDistVal">35 cm</strong> (&lt; 20 cm = Visitor)</label>
+                <input id="iotDistSlider" type="range" min="4" max="60" value="35" style="width: 100%;" />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="iotLdrSlider">LDR Ambient Light ADC: <strong id="iotLdrVal">620</strong> (&lt; 400 = Dark Room)</label>
+                <input id="iotLdrSlider" type="range" min="80" max="900" value="620" style="width: 100%;" />
+              </div>
+
+              <div class="hero-cta-row">
+                <button type="button" class="pad-btn" id="iotTouchBtn">Tap Touch Sensor (D5)</button>
+                <button type="button" class="pad-btn" id="iotClapBtn">Clap Sound Event (D6)</button>
+                <button type="button" class="pad-btn" id="iotIrBtn">Trigger IR Beam (D4)</button>
+                <button type="button" class="pad-btn" id="iotResetAlarmBtn">Push Alarm Reset (D7)</button>
+              </div>
+            </div>
+
+            <div class="iot-pin-matrix" aria-label="Live Arduino output pin telemetry">
+              <div class="iot-led-row">
+                <span>D10 · Visitor / Clap Green LED</span>
+                <span class="iot-led-dot green" id="ledGreen"></span>
+              </div>
+              <div class="iot-led-row">
+                <span>D11 · Night Auto Yellow LED</span>
+                <span class="iot-led-dot amber" id="ledYellow"></span>
+              </div>
+              <div class="iot-led-row">
+                <span>D12 / D8 · Intrusion Red + Buzzer</span>
+                <span class="iot-led-dot red" id="ledRed"></span>
+              </div>
+              <div class="iot-led-row">
+                <span>D9 · Servo Door: <strong id="servoStateText">0° LOCKED</strong></span>
+                <span class="iot-led-dot cyan" id="ledServo"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11-STAGE SYSTEM ARCHITECTURE & PROGRESSION -->
+      <section class="studio-section" id="experiments">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2>Hardware Build Progression &amp; Pin Mapping</h2>
+              <p>Step-by-step electronics foundations leading up to the unified automation controller.</p>
+            </div>
+          </div>
+
+          <div class="detail-four-grid" style="margin-bottom: 24px;">
+            <article class="detail-block-card">
+              <div class="drawer-block-label">01 · Digital &amp; PWM Basics</div>
+              <p>
+                Started with core Arduino Nano I/O control: LED timing, internal pull-up push-button switching, active buzzer gating on D8, and 10k-ohm potentiometer PWM dimming + tone frequency sweeps on A0/D9.
+              </p>
+            </article>
+            <article class="detail-block-card">
+              <div class="drawer-block-label">02 · Environment Sensing</div>
+              <p>
+                Calibrated IR obstacle proximity (D2), HC-SR04 ultrasonic time-of-flight echo distance calculation (<code class="inline-code">duration * 0.034 / 2</code>), and automatic LDR low-light switching below ADC threshold 400.
+              </p>
+            </article>
+            <article class="detail-block-card">
+              <div class="drawer-block-label">03 · Touch &amp; Clap Actuation</div>
+              <p>
+                Implemented debounced rising-edge detection on capacitive touch modules (TTP223) and falling/edge sound detection to toggle lights or smoothly sweep SG90 servo locks.
+              </p>
+            </article>
+            <article class="detail-block-card">
+              <div class="drawer-block-label">04 · Full Security Integration &amp; Roadmap</div>
+              <p>
+                Combined all five sensors into a synchronized real-time monitoring loop with manual latched alarm clearing—structured cleanly for upcoming ESP8266 Wi-Fi remote alerts.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PHYSICAL HARDWARE & BENCH GALLERY -->
+      <section class="studio-section" id="hardware-gallery">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2>Hardware Setup &amp; Circuit Modules</h2>
+              <p>Inspect the physical integrated kit alongside breadboard module test stages.</p>
+            </div>
+          </div>
+
+          <div class="detail-gallery-shell">
+            <div class="detail-gallery-stage">
+              <img id="iotMainShot" src="../../assets/images/projects/iot-automation/hardware-setup.jpg" alt="Arduino Nano hardware kit setup" />
+            </div>
+            <div class="detail-gallery-caption" id="iotShotCaption">01 · Integrated Arduino Nano Security &amp; Automation Kit Desk Build</div>
+            <div class="detail-thumb-strip">
+              <button type="button" class="detail-thumb-btn active" data-iot-src="../../assets/images/projects/iot-automation/hardware-setup.jpg" data-iot-cap="01 · Integrated Arduino Nano Security & Automation Kit Desk Build">
+                <img src="../../assets/images/projects/iot-automation/hardware-setup.jpg" alt="Full hardware kit photo" />
+                <span>Full Desk Kit</span>
+              </button>
+              <button type="button" class="detail-thumb-btn" data-iot-src="../../assets/images/projects/iot-automation/touch-servo.jpg" data-iot-cap="02 · Capacitive Touch Sensor Controlling SG90 Micro Servo">
+                <img src="../../assets/images/projects/iot-automation/touch-servo.jpg" alt="Touch sensor and servo module" />
+                <span>Touch + Servo</span>
+              </button>
+              <button type="button" class="detail-thumb-btn" data-iot-src="../../assets/images/projects/iot-automation/ir-sensor.jpg" data-iot-cap="03 · IR Obstacle Sensor & Intrusion Trigger Circuit">
+                <img src="../../assets/images/projects/iot-automation/ir-sensor.jpg" alt="IR sensor breadboard module" />
+                <span>IR Intrusion</span>
+              </button>
+              <button type="button" class="detail-thumb-btn" data-iot-src="../../assets/images/projects/iot-automation/ldr-auto.jpg" data-iot-cap="04 · LDR Photoresistor Automatic Ambient Lighting Stage">
+                <img src="../../assets/images/projects/iot-automation/ldr-auto.jpg" alt="LDR automatic lighting circuit" />
+                <span>LDR Night Auto</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="sharedProjectFooter"></div>
+
+    <script src="../../assets/project-shell.js?v=11.0"></script>
+    <script>
+      window.ProjectShell.mountHeaderFooter("iot-automation", [
+        { href: "#overview", label: "Overview" },
+        { href: "#sensor-sim", label: "Sensor Lab" },
+        { href: "#experiments", label: "Architecture" },
+        { href: "#hardware-gallery", label: "Hardware" }
+      ]);
+
+      (() => {
+        const distSlider = document.getElementById("iotDistSlider");
+        const distVal = document.getElementById("iotDistVal");
+        const ldrSlider = document.getElementById("iotLdrSlider");
+        const ldrVal = document.getElementById("iotLdrVal");
+
+        const ledGreen = document.getElementById("ledGreen");
+        const ledYellow = document.getElementById("ledYellow");
+        const ledRed = document.getElementById("ledRed");
+        const ledServo = document.getElementById("ledServo");
+        const servoText = document.getElementById("servoStateText");
+
+        let alarmLatched = false;
+        let doorOpen = false;
+        let clapLit = false;
+
+        const renderPins = () => {
+          const dist = Number(distSlider?.value || 35);
+          const ldr = Number(ldrSlider?.value || 620);
+          if (distVal) distVal.textContent = dist + " cm";
+          if (ldrVal) ldrVal.textContent = String(ldr);
+
+          const visitorGreen = dist < 20 || clapLit;
+          const darkYellow = ldr < 400;
+
+          ledGreen?.classList.toggle("lit", visitorGreen);
+          ledYellow?.classList.toggle("lit", darkYellow);
+          ledRed?.classList.toggle("lit", alarmLatched);
+          ledServo?.classList.toggle("lit", doorOpen);
+          if (servoText) servoText.textContent = doorOpen ? "90° OPEN" : "0° LOCKED";
+        };
+
+        distSlider?.addEventListener("input", renderPins);
+        ldrSlider?.addEventListener("input", renderPins);
+        document.getElementById("iotTouchBtn")?.addEventListener("click", () => { doorOpen = !doorOpen; renderPins(); });
+        document.getElementById("iotClapBtn")?.addEventListener("click", () => { clapLit = !clapLit; renderPins(); });
+        document.getElementById("iotIrBtn")?.addEventListener("click", () => { alarmLatched = true; renderPins(); });
+        document.getElementById("iotResetAlarmBtn")?.addEventListener("click", () => { alarmLatched = false; renderPins(); });
+
+        const mainImg = document.getElementById("iotMainShot");
+        const capEl = document.getElementById("iotShotCaption");
+        document.querySelectorAll("[data-iot-src]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (mainImg) mainImg.src = btn.dataset.iotSrc || "";
+            if (capEl) capEl.textContent = btn.dataset.iotCap || "";
+            document.querySelectorAll("[data-iot-src]").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+          });
+        });
+
+        renderPins();
+      })();
+    </script>
+  </body>
+</html>

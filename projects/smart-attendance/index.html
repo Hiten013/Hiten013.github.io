@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111111" />
+    <title>Smart Attendance System | HITEN // HITU</title>
+    <meta name="description" content="Web utility and UI architecture calculating subject-wise attendance percentage, exam eligibility, skip margins, and lectures needed to hit 75% by Hiten Solanki." />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23111111' stroke='%232A2A2A' stroke-width='2'/><rect x='10' y='10' width='12' height='12' rx='3' fill='%2338BDF8'/></svg>" />
+    <link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../assets/style.css?v=11.0" />
+  </head>
+  <body class="theme-attendance">
+    <a class="skip-link" href="#attMain">Skip to Smart Attendance System</a>
+    <div id="sharedProjectHeader"></div>
+
+    <main id="attMain">
+      <section class="detail-hero-band" id="overview">
+        <div class="wrap">
+          <div class="detail-crumb-row">
+            <a href="../../#projects" class="detail-back-link">Back to Portfolio Grid</a>
+            <span class="status-tag-impl">Web UI &amp; planner build</span>
+          </div>
+
+          <div class="detail-hero-grid">
+            <div class="detail-hero-copy">
+              <h1 class="detail-title">Smart Attendance System</h1>
+              <p class="detail-hook">
+                Subject-wise lecture tracking dashboard calculating current percentage, exam eligibility, safe skips, and exact sessions needed to reach 75%.
+              </p>
+
+              <div class="stack-row" style="margin-bottom: 24px;">
+                <span class="stack-chip">HTML &amp; CSS</span>
+                <span class="stack-chip">Information Architecture</span>
+                <span class="stack-chip">75% Projection Math</span>
+                <span class="stack-chip">Subject Analytics</span>
+              </div>
+
+              <div class="hero-cta-row">
+                <a href="#calculator-lab" class="btn btn-primary">Try Live 75% Calculator</a>
+                <a href="#ui-showcase" class="btn btn-ghost">Inspect Web Screens</a>
+              </div>
+            </div>
+
+            <div class="detail-hero-media">
+              <img src="../../assets/images/projects/smart-attendance/tracker-dashboard.jpg" alt="Smart Attendance System web tracker interface showing overall attendance percent and subject progress bars" />
+            </div>
+          </div>
+
+          <div class="detail-metrics-grid" style="margin-top: 32px;">
+            <div class="detail-metric-card">
+              <div class="detail-metric-val">75% Cutoff</div>
+              <div class="detail-metric-lbl">Target eligibility rule</div>
+            </div>
+            <div class="detail-metric-card">
+              <div class="detail-metric-val">5 Views</div>
+              <div class="detail-metric-lbl">Home, Subjects, Tracker, Stats, About</div>
+            </div>
+            <div class="detail-metric-card">
+              <div class="detail-metric-val">Theory + Lab</div>
+              <div class="detail-metric-lbl">Subject-level status cards</div>
+            </div>
+            <div class="detail-metric-card">
+              <div class="detail-metric-val">Skip vs Recover</div>
+              <div class="detail-metric-lbl">Dual margin calculation</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE 75% ATTENDANCE CALCULATOR -->
+      <section class="studio-section" id="calculator-lab">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2>Interactive Lab: 75% Lecture Margin Calculator</h2>
+              <p>Adjust held and attended counts to preview live eligibility alerts, safe skips, or consecutive classes needed.</p>
+            </div>
+          </div>
+
+          <div class="detail-gallery-shell">
+            <div class="detail-flat-grid" style="padding-top: 0; border-top: none; margin-bottom: 16px;">
+              <div class="detail-flat-cell">
+                <div class="detail-metric-val" id="attOverallPct">73%</div>
+                <div class="detail-metric-lbl">Overall attendance rate</div>
+              </div>
+              <div class="detail-flat-cell">
+                <div class="detail-metric-val" id="attTotals">207 / 284</div>
+                <div class="detail-metric-lbl">Attended / Total lectures</div>
+              </div>
+              <div class="detail-flat-cell">
+                <div class="detail-metric-val" id="attOverallAdvice">Attend 24 more</div>
+                <div class="detail-metric-lbl">Overall 75% target delta</div>
+              </div>
+            </div>
+
+            <div id="attSubjectRows"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SITEMAP, WIREFRAME & LEARNING OUTCOMES -->
+      <section class="studio-section" id="architecture">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2>Information Architecture &amp; UI Planning</h2>
+              <p>Structured navigation sitemap, wireframe separation, and design system learnings.</p>
+            </div>
+          </div>
+
+          <div class="detail-four-grid">
+            <article class="detail-block-card">
+              <div class="drawer-block-label">01 · Core Problem &amp; Goal</div>
+              <p>
+                Students routinely track multiple subjects and labs manually while trying to verify exam cutoff compliance. The interface surfaces exact numbers rather than raw counts alone.
+              </p>
+            </article>
+            <article class="detail-block-card">
+              <div class="drawer-block-label">02 · Planned 5-View Sitemap</div>
+              <p>
+                Organized across Home / Dashboard (global metrics), Subjects (add total &amp; attended sessions), Attendance Tracker (green/red alerts), Statistics (visual summary charts), and About.
+              </p>
+            </article>
+            <article class="detail-block-card">
+              <div class="drawer-block-label">03 · Wireframe &amp; Hierarchy</div>
+              <p>
+                Separates summary metrics cleanly at the top (<strong>Total Lectures</strong>, <strong>Attended</strong>, <strong>Overall %</strong>, <strong>Target Needed</strong>) above scannable subject cards color-coded by eligibility threshold.
+              </p>
+            </article>
+            <article class="detail-block-card">
+              <div class="drawer-block-label">04 · Design Learnings</div>
+              <p>
+                Practiced sitemap structuring before UI implementation, clear color contrast between safe vs warning states, and disciplined card typography over decorative visual clutter.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- WEB APPLICATION SCREENSHOTS -->
+      <section class="studio-section" id="ui-showcase">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2>Web Interface Captures</h2>
+              <p>Original HTML application views designed for quick exam-readiness scanning.</p>
+            </div>
+          </div>
+
+          <div class="detail-gallery-shell">
+            <div class="detail-gallery-stage">
+              <img id="attMainShot" src="../../assets/images/projects/smart-attendance/tracker-dashboard.jpg" alt="Smart Attendance System web dashboard capture" />
+            </div>
+            <div class="detail-gallery-caption" id="attShotCaption">01 · Attendance Tracker · Subject Progress &amp; 75% Eligibility Alerts</div>
+            <div class="detail-thumb-strip" style="grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 440px;">
+              <button type="button" class="detail-thumb-btn active" data-att-src="../../assets/images/projects/smart-attendance/tracker-dashboard.jpg" data-att-cap="01 · Attendance Tracker · Subject Progress & 75% Eligibility Alerts">
+                <img src="../../assets/images/projects/smart-attendance/tracker-dashboard.jpg" alt="Attendance Tracker view" />
+                <span>Tracker View</span>
+              </button>
+              <button type="button" class="detail-thumb-btn" data-att-src="../../assets/images/projects/smart-attendance/home-overview.jpg" data-att-cap="02 · Home / Navigation Overview · Quick Access Modules">
+                <img src="../../assets/images/projects/smart-attendance/home-overview.jpg" alt="Home overview navigation screen" />
+                <span>Home View</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="sharedProjectFooter"></div>
+
+    <script src="../../assets/project-shell.js?v=11.0"></script>
+    <script>
+      window.ProjectShell.mountHeaderFooter("smart-attendance", [
+        { href: "#overview", label: "Overview" },
+        { href: "#calculator-lab", label: "75% Calc" },
+        { href: "#architecture", label: "Architecture" },
+        { href: "#ui-showcase", label: "Screens" }
+      ]);
+
+      (() => {
+        const subjects = [
+          { name: "Mathematics (Theory)", held: 42, present: 32 },
+          { name: "Physics (Theory)", held: 40, present: 28 },
+          { name: "Computer Networks", held: 38, present: 30 }
+        ];
+
+        const wrap = document.getElementById("attSubjectRows");
+        const overallPctEl = document.getElementById("attOverallPct");
+        const totalsEl = document.getElementById("attTotals");
+        const adviceEl = document.getElementById("attOverallAdvice");
+
+        const render = () => {
+          let totH = 0, totP = 0;
+          subjects.forEach((s) => {
+            s.held = Math.max(1, Number(s.held) || 1);
+            s.present = Math.max(0, Math.min(s.held, Number(s.present) || 0));
+            totH += s.held;
+            totP += s.present;
+          });
+          const totPct = Math.round((totP / totH) * 100);
+          if (overallPctEl) overallPctEl.textContent = totPct + "%";
+          if (totalsEl) totalsEl.textContent = `${totP} / ${totH}`;
+          if (adviceEl) {
+            if (totP / totH >= 0.75) {
+              const sk = Math.floor(totP / 0.75 - totH);
+              adviceEl.textContent = `Safe skip: ${Math.max(0, sk)}`;
+            } else {
+              const need = Math.ceil((0.75 * totH - totP) / 0.25);
+              adviceEl.textContent = `Attend ${Math.max(1, need)} more`;
+            }
+          }
+
+          if (!wrap) return;
+          wrap.innerHTML = subjects
+            .map((s, idx) => {
+              const pct = Math.round((s.present / s.held) * 100);
+              const ok = s.present / s.held >= 0.75;
+              const statusTxt = ok
+                ? `Eligible · Can skip up to ${Math.max(0, Math.floor(s.present / 0.75 - s.held))} more lectures.`
+                : `Below 75% · Attend ${Math.max(1, Math.ceil((0.75 * s.held - s.present) / 0.25))} consecutive lectures.`;
+              return `
+                <div class="att-sim-row">
+                  <div>
+                    <div class="wa-garment-name">${s.name} — <strong>${pct}%</strong></div>
+                    <div class="wa-garment-meta">${statusTxt}</div>
+                    <div class="att-progress-track">
+                      <div class="att-progress-fill ${ok ? "" : "warn"}" style="width: ${pct}%;"></div>
+                    </div>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="attP_${idx}">Present</label>
+                    <input class="studio-input" id="attP_${idx}" data-att-idx="${idx}" data-att-field="present" type="number" min="0" value="${s.present}" />
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="attH_${idx}">Held</label>
+                    <input class="studio-input" id="attH_${idx}" data-att-idx="${idx}" data-att-field="held" type="number" min="1" value="${s.held}" />
+                  </div>
+                </div>
+              `;
+            })
+            .join("");
+
+          wrap.querySelectorAll("input").forEach((inp) => {
+            inp.addEventListener("input", () => {
+              const i = Number(inp.dataset.attIdx);
+              const field = inp.dataset.attField;
+              subjects[i][field] = Number(inp.value) || 0;
+              render();
+            });
+          });
+        };
+
+        const mainImg = document.getElementById("attMainShot");
+        const capEl = document.getElementById("attShotCaption");
+        document.querySelectorAll("[data-att-src]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (mainImg) mainImg.src = btn.dataset.attSrc || "";
+            if (capEl) capEl.textContent = btn.dataset.attCap || "";
+            document.querySelectorAll("[data-att-src]").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+          });
+        });
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
