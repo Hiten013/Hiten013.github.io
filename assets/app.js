@@ -1,12 +1,15 @@
 /**
  * Hiten Solanki — Dark Studio / Indie Cartridge Portfolio
- * Loads single source of truth from data/projects.json (+ optional Firestore / localStorage /admin draft),
- * runs playable 2D hero canvas, hover-animated showcase cards, links to dedicated project pages, and GitHub REST auto-freshness.
+ * Preserves the #111111 + #EAEAEA + #FF5500 palette while upgrading the homepage with:
+ * Blinking Eyes Preloader, Tilted Hero Collage + Dot-Matrix Dissolve, Vertical WORK Pill,
+ * 3D Curved Cylindrical Project Showcase, Kinetic Inline-Image Statement, Frosted Capabilities Deck,
+ * "LET'S COOK" Blurred Photo Contact Overlay, Playable Godot 2D Cartridge, Filter Grid & GitHub Feed.
  */
 
 const iconSvg = (name, size = 18) => {
   const paths = {
     arrowRight: `<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>`,
+    arrowLeft: `<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>`,
     close: `<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>`,
     copy: `<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>`,
     play: `<polygon points="6 4 20 12 6 20 6 4"/>`,
@@ -36,9 +39,10 @@ const CATEGORY_TABS = [
 
 let appState = null;
 let toastTimer = null;
+let cylinderIdx = 0;
 
 // ============================================================
-// DATA LOADER (Sync instant boot + background JSON / Firestore check)
+// DATA LOADER
 // ============================================================
 function getInitialPortfolioData() {
   try {
@@ -58,12 +62,12 @@ function getInitialPortfolioData() {
 async function fetchRemotePortfolioData() {
   let data = null;
   try {
-    const res = await fetch("./data/projects.json?v=11.0", { cache: "no-store" });
+    const res = await fetch("./data/projects.json?v=12.0", { cache: "no-store" });
     if (res.ok) {
       data = await res.json();
     }
   } catch {
-    /* offline or file:// fallback handled seamlessly */
+    /* offline fallback handled seamlessly */
   }
 
   const savedFb = (() => {
@@ -93,7 +97,7 @@ async function fetchRemotePortfolioData() {
         }
       }
     } catch {
-      /* gracefully keep JSON file data */
+      /* keep JSON data */
     }
   }
 
@@ -101,27 +105,62 @@ async function fetchRemotePortfolioData() {
 }
 
 // ============================================================
-// UI RENDERING
+// RENDER HOMEPAGE SHELL
 // ============================================================
 function renderPortfolioShell() {
   const root = document.getElementById("root");
   if (!root || !appState) return;
 
   const { profile, projects } = appState;
+  const shouldPlayIntro = (() => {
+    if (prefersReducedMotion()) return false;
+    try {
+      return window.sessionStorage.getItem("hiten_eyes_done") !== "1";
+    } catch {
+      return false;
+    }
+  })();
 
   root.innerHTML = `
     <div class="studio-shell">
+      ${
+        shouldPlayIntro
+          ? `
+      <div class="eyes-preloader" id="eyesPreloader" role="dialog" aria-label="Intro animation — click to skip">
+        <svg class="eyes-svg" viewBox="0 0 260 96" aria-hidden="true">
+          <g class="eye-lid">
+            <path d="M16 48 Q64 10 112 48 Q64 86 16 48 Z" fill="#EAEAEA" stroke="#EAEAEA" stroke-width="2"/>
+            <g class="eye-pupil">
+              <circle cx="64" cy="48" r="15" fill="#111111"/>
+              <circle cx="69" cy="43" r="4" fill="#EAEAEA"/>
+              <circle cx="57" cy="52" r="2.2" fill="#FF5500"/>
+            </g>
+          </g>
+          <g class="eye-lid">
+            <path d="M148 48 Q196 10 244 48 Q196 86 148 48 Z" fill="#EAEAEA" stroke="#EAEAEA" stroke-width="2"/>
+            <g class="eye-pupil">
+              <circle cx="196" cy="48" r="15" fill="#111111"/>
+              <circle cx="201" cy="43" r="4" fill="#EAEAEA"/>
+              <circle cx="189" cy="52" r="2.2" fill="#FF5500"/>
+            </g>
+          </g>
+        </svg>
+        <span class="preloader-skip-hint">Click anywhere to skip</span>
+      </div>`
+          : ""
+      }
+
       <header class="site-header">
         <div class="wrap">
           <a href="#top" class="brand-mark">${esc(profile.handle)}</a>
 
           <nav class="nav-pill-dock" id="mainNav" aria-label="Primary navigation">
-            <a href="#games-anchor" class="active" data-nav="games">
+            <a href="#cylinder-showcase" class="active" data-nav="work">
               <span class="nav-dot" aria-hidden="true"></span>
-              <span>Games</span>
+              <span>Work</span>
             </a>
             <a href="#projects" data-nav="projects">Projects</a>
-            <a href="#track-record" data-nav="track">Skills &amp; Channels</a>
+            <a href="#capabilities" data-nav="capabilities">Capabilities</a>
             <a href="#contact" data-nav="contact">Contact</a>
           </nav>
 
@@ -145,11 +184,11 @@ function renderPortfolioShell() {
       </header>
 
       <main id="main-content">
-        <!-- HERO: TIDEWELL-INSPIRED FLUTED BACKDROP + 60/40 PLAYABLE CARTRIDGE -->
-        <section class="hero-fluted-stage" id="top">
+        <!-- HERO: DARK STUDIO COLLAGE + INTERACTIVE DOT MESH + GODOT PLAYABLE CARTRIDGE -->
+        <section class="hero-fluted-stage hero-editorial-wrap" id="top">
           <canvas class="hero-flute-canvas" id="heroFluteCanvas" aria-hidden="true"></canvas>
           <div class="wrap">
-            <div class="hero-split">
+            <div class="hero-top-grid">
               <div class="hero-left">
                 <div class="status-badge">
                   <span class="status-dot" aria-hidden="true"></span>
@@ -157,14 +196,15 @@ function renderPortfolioShell() {
                 </div>
 
                 <h1 class="hero-headline">${esc(profile.fullName)}</h1>
-                <p class="hero-subline">
-                  ${esc(profile.headline)}
-                </p>
+                <p class="hero-subline">${esc(profile.headline)}</p>
 
                 <div class="hero-cta-row">
-                  <a href="#projects" class="btn btn-primary" id="playMyGamesBtn">
+                  <a href="#cylinder-showcase" class="btn btn-primary" id="playMyGamesBtn">
                     ${iconSvg("play", 16)}
-                    <span>Play My Games</span>
+                    <span>Explore Selected Work</span>
+                  </a>
+                  <a href="#heroPlayCartridge" class="btn btn-ghost">
+                    <span>Play Godot 2D</span>
                   </a>
                   <a href="${esc(profile.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
                     ${iconSvg("code", 16)}
@@ -173,10 +213,36 @@ function renderPortfolioShell() {
                 </div>
               </div>
 
-              <!-- Right 40%: Live Playable Godot 2D Mini-Canvas -->
+              <!-- Tilted Portrait Card + Hover Wireframe-Dot Dissolve -->
+              <div class="hero-portrait-stage">
+                <span class="hero-scroll-micro" aria-hidden="true">SCROLL TO EXPLORE THE FRAMES</span>
+                <div style="position: relative;">
+                  <svg class="portrait-bracket-layer" viewBox="0 0 360 360" fill="none" aria-hidden="true">
+                    <rect x="14" y="18" width="92" height="92" stroke="rgba(255,85,0,0.38)" stroke-width="1"/>
+                    <rect x="246" y="246" width="98" height="98" stroke="rgba(234,234,234,0.2)" stroke-width="1"/>
+                  </svg>
+                  <div class="hero-portrait-frame" id="heroPortraitBox">
+                    <img
+                      src="assets/images/profile/hero-portrait.jpg"
+                      alt="Hiten Solanki dark-studio double-exposure portrait"
+                      class="hero-portrait-img"
+                      id="heroPortraitImg"
+                      width="960"
+                      height="960"
+                    />
+                    <canvas class="hero-portrait-dots" id="heroPortraitDots" aria-hidden="true"></canvas>
+                    <span class="portrait-mesh-hint" id="meshHintBtn">HOVER · WIREFRAME MESH</span>
+                  </div>
+                </div>
+                <span class="hero-index-micro" aria-hidden="true">01 — 07</span>
+              </div>
+            </div>
+
+            <!-- Playable Godot 2D Mini-Cartridge Preserved Directly Inside Hero -->
+            <div class="hero-cartridge-dock" id="games-anchor">
               <div class="hero-cartridge" id="heroPlayCartridge">
                 <div class="cartridge-topbar">
-                  <span class="cartridge-label">NEW-GAME.GODOT · 2D</span>
+                  <span class="cartridge-label">NEW-GAME.GODOT · 2D PLAYABLE BUILD</span>
                   <span id="heroCanvasState">IDLE · 0/30 COINS</span>
                 </div>
                 <canvas
@@ -208,48 +274,142 @@ function renderPortfolioShell() {
               </div>
             </div>
 
-            <!-- Compact Bottom Hero Focus Strip -->
-            <div class="hero-horizon-strip" aria-label="Core studio focus">
-              <div class="horizon-item">
-                <span class="horizon-icon">${iconSvg("cpu", 18)}</span>
+            <!-- Giant Cropped Bottom Wordmark + Vertical Stacked WORK Pill -->
+            <div class="hero-wordmark-row">
+              <div class="hero-wordmark-bleed" id="heroWordmarkBleed" aria-hidden="true">HITEN</div>
+              <a href="#cylinder-showcase" class="work-pill-trigger" aria-label="Jump to 3D Selected Work Showcase">
+                <span>W</span>
+                <span>O</span>
+                <span>R</span>
+                <span>K</span>
+              </a>
+              <span class="work-pill-caption">A COLLECTION BY ${esc(profile.fullName.toUpperCase())}</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: 3D CURVED CYLINDRICAL PROJECT SHOWCASE -->
+        <section class="cyl-section" id="cylinder-showcase" aria-label="Selected builds curved 3D showcase">
+          <div class="wrap">
+            <div class="cyl-hud-bar">
+              <div class="cyl-echo-mark">
+                <div class="cyl-echo-stack" aria-hidden="true">
+                  <span>HITEN</span>
+                  <span>HITEN</span>
+                  <span>HITEN</span>
+                </div>
                 <div>
-                  <div class="horizon-title">AI Prompting &amp; Workflows</div>
-                  <div class="horizon-sub">Prompt Engineering &amp; LLM Tooling</div>
+                  <div class="drawer-block-label" style="margin-bottom: 2px;">3D BARREL ARCHIVE</div>
+                  <div class="repo-meta-line">Scroll inside frame, drag vertically, or step slides to rotate builds</div>
                 </div>
               </div>
-              <div class="horizon-item">
-                <span class="horizon-icon">${iconSvg("award", 18)}</span>
-                <div>
-                  <div class="horizon-title">Godot 2D &amp; 3D Game Dev</div>
-                  <div class="horizon-sub">Playable Levels &amp; Worldbuilding</div>
-                </div>
+
+              <div class="footer-actions">
+                <button type="button" class="btn btn-ghost btn-sm" id="cylPrevBtn" aria-label="Previous build">
+                  ${iconSvg("arrowLeft", 15)}
+                  <span>Prev</span>
+                </button>
+                <span class="stack-chip" id="cylCounter">01 / ${String(projects.length).padStart(2, "0")}</span>
+                <button type="button" class="btn btn-ghost btn-sm" id="cylNextBtn" aria-label="Next build">
+                  <span>Next</span>
+                  ${iconSvg("arrowRight", 15)}
+                </button>
               </div>
-              <div class="horizon-item">
-                <span class="horizon-icon">${iconSvg("terminal", 18)}</span>
-                <div>
-                  <div class="horizon-title">Python &amp; IoT Security</div>
-                  <div class="horizon-sub">Keystroke Biometrics &amp; Embedded Builds</div>
-                </div>
-              </div>
-              <div class="horizon-item">
-                <span class="horizon-icon">${iconSvg("youtube", 18)}</span>
-                <div>
-                  <div class="horizon-title">Hituchamps &amp; ANANTA</div>
-                  <div class="horizon-sub">Devlogs, Video Tools &amp; Sci-Fi Fiction</div>
-                </div>
+            </div>
+
+            <div class="cyl-viewport" id="cylViewport" tabindex="0" aria-roledescription="carousel">
+              <div class="cyl-track" id="cylTrack"></div>
+            </div>
+
+            <div class="cyl-controls-bar">
+              <div class="cyl-dots" id="cylDots"></div>
+              <a href="#projects" class="card-inspect-btn">
+                <span>Jump to Full Filter Grid</span>
+                ${iconSvg("arrowRight", 14)}
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: KINETIC INLINE-IMAGE STATEMENT BLOCK -->
+        <section class="kinetic-section" id="kinetic-statement">
+          <div class="wrap">
+            <div class="kinetic-statement" id="kineticWordsBlock">
+              <span class="k-word">I</span> <span class="k-word">DESIGN</span> <span class="k-word">AND</span> <span class="k-word">BUILD</span>
+              <span class="k-inline-pill"><img src="assets/images/projects/godot-games/hero.png" alt="Godot platformer snippet" /></span>
+              <span class="k-word k-accent">INTERACTIVE</span> <span class="k-word k-accent">WORLDS</span> <span class="k-word">FROM</span>
+              <span class="k-inline-pill"><img src="assets/images/projects/iot-automation/hardware-setup.jpg" alt="Arduino Nano hardware kit" /></span>
+              <span class="k-word">ARDUINO</span> <span class="k-word">CIRCUITS</span> <span class="k-word">TO</span>
+              <span class="k-word k-accent">KEYSTROKE</span> <span class="k-word k-accent">BIOMETRICS</span>
+              <span class="k-inline-pill"><img src="assets/images/projects/hitu-champs/screenshot-1.png" alt="Hitu Champs Python GUI" /></span>
+              <span class="k-word">WORKFLOW</span> <span class="k-word">TOOLS</span> <span class="k-word">&amp;</span>
+              <span class="k-word k-accent">AI</span> <span class="k-word k-accent">SYSTEMS</span>
+            </div>
+
+            <p class="kinetic-footnote">
+              Game developer, Python toolmaker &amp; AI workflow builder focused on practical interactive mechanics,
+              non-destructive desktop tools, embedded hardware prototypes, and the original multi-season ANANTA narrative.
+            </p>
+          </div>
+        </section>
+
+        <!-- SECTION 4: CAPABILITIES GIANT BACKDROP + SLIDING FROSTED CARDS -->
+        <section class="cap-stage" id="capabilities">
+          <div class="wrap">
+            <div class="cap-bg-word" id="capBgWord" aria-hidden="true">CAPABILITIES</div>
+            <div class="cap-track-outer">
+              <div class="cap-cards-row" id="capCardsRow">
+                <a href="projects/godot-games/" class="cap-card">
+                  <div>
+                    <div class="cap-card-num">( 01 — 04 )</div>
+                    <h3>Godot 2D &amp; 3D Dev</h3>
+                    <p>Platformer controllers, patrol raycasts, dynamic Camera2D zoom zones, modular 3D towns &amp; Terrain3D experiments.</p>
+                    <img src="assets/images/projects/godot-games/2d-development.png" alt="Godot 2D development frame" class="cap-thumb-mini" />
+                  </div>
+                  <span class="cap-read-more">Explore Godot ${iconSvg("arrowRight", 14)}</span>
+                </a>
+
+                <a href="projects/wardrobe-ai/" class="cap-card">
+                  <div>
+                    <div class="cap-card-num">( 02 — 04 )</div>
+                    <h3>AI Prompting &amp; Workflows</h3>
+                    <p>Designing structured system prompts, fallback LLM pipelines, and practical user tools like Wardrobe AI &amp; metadata drafting.</p>
+                    <img src="assets/images/projects/hitu-champs/screenshot-4.png" alt="Workflow automation calendar frame" class="cap-thumb-mini" />
+                  </div>
+                  <span class="cap-read-more">Open Wardrobe AI ${iconSvg("arrowRight", 14)}</span>
+                </a>
+
+                <a href="projects/keystroke-auth/" class="cap-card">
+                  <div>
+                    <div class="cap-card-num">( 03 — 04 )</div>
+                    <h3>Biometrics &amp; Python GUIs</h3>
+                    <p>Millisecond dwell/flight typing rhythm verification, Z-score thresholds, SQLite persistence, and read-only safety gates.</p>
+                    <img src="assets/images/projects/hitu-champs/screenshot-3.png" alt="Python approval lock interface" class="cap-thumb-mini" />
+                  </div>
+                  <span class="cap-read-more">Test Unlock Lab ${iconSvg("arrowRight", 14)}</span>
+                </a>
+
+                <a href="projects/iot-automation/" class="cap-card">
+                  <div>
+                    <div class="cap-card-num">( 04 — 04 )</div>
+                    <h3>IoT Hardware &amp; Web UI</h3>
+                    <p>Arduino Nano multi-sensor C++ builds (ultrasonic, IR, LDR, touch-servo) paired with crisp single-purpose web tools.</p>
+                    <img src="assets/images/projects/iot-automation/touch-servo.jpg" alt="Touch sensor and servo breadboard" class="cap-thumb-mini" />
+                  </div>
+                  <span class="cap-read-more">Test Sensor Bench ${iconSvg("arrowRight", 14)}</span>
+                </a>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- INTERACTIVE SHOWCASE GRID -->
+        <!-- SECTION 5: FILTERABLE ALL-PROJECTS ARCHIVE GRID -->
         <section class="section" id="projects">
-          <span id="games-anchor"></span>
           <div class="wrap">
             <div class="section-header-bar">
               <div>
-                <h2 class="section-title">Projects, Systems &amp; Worlds</h2>
-                <p class="section-sub">Each card links directly to a dedicated project experience; real captures appear where uploaded, and neutral slots mark upcoming media.</p>
+                <h2 class="section-title">All Projects &amp; Worlds</h2>
+                <p class="section-sub">Filter by discipline or open any dedicated build experience directly.</p>
               </div>
 
               <div class="filter-dock" id="filterBar" role="group" aria-label="Filter projects">
@@ -272,13 +432,13 @@ function renderPortfolioShell() {
           </div>
         </section>
 
-        <!-- CORE STRENGTHS & CHANNELS (COMPACT LIST, NO SKILL BARS) -->
+        <!-- COMPACT LIVE GITHUB ACTIVITY STRIP (@Hiten013) -->
         <section class="section" id="track-record">
           <div class="wrap">
             <div class="section-header-bar">
               <div>
-                <h2 class="section-title">Capabilities &amp; Live Activity</h2>
-                <p class="section-sub">Core development strengths, creative channels, and recent public commits.</p>
+                <h2 class="section-title">Live Repositories &amp; Channels</h2>
+                <p class="section-sub">Synced from public GitHub commits alongside ANANTA &amp; Hituchamps links.</p>
               </div>
             </div>
 
@@ -317,15 +477,10 @@ function renderPortfolioShell() {
                       <a href="projects/ananta/" class="ledger-primary">ANANTA — The Eternal of Love</a>
                       <span class="ledger-meta">Original Sci-Fi</span>
                     </div>
-                    <div class="ledger-item">
-                      <span class="ledger-primary">Dedicated Full Resume Page</span>
-                      <span class="ledger-meta">Separate Page Planned</span>
-                    </div>
                   </div>
                 </div>
               </div>
 
-              <!-- Auto-Freshness: GitHub REST API -->
               <aside class="github-box" aria-label="Latest GitHub repository activity">
                 <div class="github-box-head">
                   <h3>GitHub Activity Feed</h3>
@@ -338,64 +493,491 @@ function renderPortfolioShell() {
             </div>
           </div>
         </section>
+
+        <!-- SECTION 6: "LET'S COOK" ZOOM -> FULLSCREEN BLURRED STUDIO CONTACT -->
+        <section class="cook-section" id="contact">
+          <div class="cook-bg-stage" aria-hidden="true">
+            <img src="assets/images/profile/studio-cook-bg.jpg" alt="" class="cook-bg-img" id="cookBgImg" />
+            <div class="cook-scrim"></div>
+          </div>
+
+          <div class="wrap" style="position: relative; z-index: 4;">
+            <div class="cook-side-words" id="cookSideWords" aria-hidden="true">
+              <span class="cook-word">LET&rsquo;S</span>
+              <span class="cook-word">COOK</span>
+            </div>
+
+            <div class="cook-contact-overlay">
+              <div class="cook-kicker">LET&rsquo;S BUILD SOMETHING REAL</div>
+              <div class="cook-title-row">
+                <h2>GET IN TOUCH</h2>
+                <button type="button" class="btn btn-ghost btn-sm" id="toggleCookPeekBtn">Peek Scene</button>
+              </div>
+
+              <form id="contactForm">
+                <div class="cook-form-grid">
+                  <div>
+                    <label class="field-label" for="contactName">NAME</label>
+                    <input type="text" id="contactName" class="cook-underline-input" placeholder="Your name" required />
+                  </div>
+                  <div>
+                    <label class="field-label" for="contactEmail">EMAIL</label>
+                    <input type="email" id="contactEmail" class="cook-underline-input" placeholder="you@example.com" required />
+                  </div>
+                  <div class="field-group full-span">
+                    <label class="field-label" for="contactMsg">MESSAGE</label>
+                    <textarea id="contactMsg" class="cook-underline-input" rows="2" placeholder="Tell me what you want to build..." required></textarea>
+                  </div>
+                </div>
+
+                <div class="cook-form-footer">
+                  <div class="footer-actions">
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                    <button type="button" class="btn btn-ghost" id="copyEmailBtn">
+                      ${iconSvg("copy", 15)}
+                      <span>Copy Email</span>
+                    </button>
+                  </div>
+
+                  <div class="cook-quick-links">
+                    <a href="${esc(profile.githubUrl)}" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="${esc(profile.youtubeUrl)}" target="_blank" rel="noopener noreferrer">YouTube</a>
+                    <a href="projects/ananta/">ANANTA</a>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
       </main>
 
-      <!-- MINIMAL FOOTER -->
-      <footer class="site-footer" id="contact">
+      <!-- SECTION 7: ROUNDED DARK PAPER FOOTER + GIANT CROPPED HITEN WORDMARK -->
+      <footer class="home-editorial-footer">
         <div class="wrap">
-          <div class="footer-top">
-            <div class="footer-copy">
-              <h2>Direct Contact &amp; Source Links</h2>
-              <p>Reach out for game design, 3D modeling, embedded IoT, or systems engineering work.</p>
-            </div>
-
-            <div class="footer-actions">
-              <button type="button" class="btn btn-primary" id="copyEmailBtn">
-                ${iconSvg("copy", 16)}
-                <span>Copy Email</span>
-              </button>
-              <a href="${esc(profile.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-                ${iconSvg("code", 16)}
-                <span>GitHub</span>
-              </a>
-              <a href="${esc(profile.youtubeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-                ${iconSvg("youtube", 16)}
-                <span>YouTube</span>
-              </a>
-            </div>
+          <div class="footer-editorial-top">
+            <div class="footer-serif-tagline">Interactive worlds, tools &amp; systems</div>
+            <a href="#contact" class="footer-social-pill" style="padding: 10px 26px; font-size: 0.9rem;">Contact</a>
           </div>
 
-          <div class="footer-bottom">
-            <span>${esc(profile.handle)} · Indie Game Dev &amp; AI Systems</span>
-            <span>${esc(profile.email)}</span>
+          <div class="footer-dir-grid">
+            <div>
+              <div class="footer-col-title">Projects</div>
+              <div class="footer-col-links">
+                <a href="projects/godot-games/">Godot Game Development</a>
+                <a href="projects/keystroke-auth/">Keystroke Biometrics</a>
+                <a href="projects/iot-automation/">Arduino IoT Security</a>
+                <a href="projects/smart-attendance/">Smart Attendance Tracker</a>
+              </div>
+            </div>
+
+            <div>
+              <div class="footer-col-title">Explore</div>
+              <div class="footer-col-links">
+                <a href="#cylinder-showcase">3D Selected Work</a>
+                <a href="#capabilities">Capabilities</a>
+                <a href="projects/hitu-champs/">Hitu Champs Desktop</a>
+                <a href="projects/ananta/">ANANTA Universe</a>
+              </div>
+            </div>
+
+            <div>
+              <div class="footer-col-title">Say hello!</div>
+              <div class="footer-pill-group">
+                <a href="${esc(profile.githubUrl)}" target="_blank" rel="noopener noreferrer" class="footer-social-pill">@Hiten013</a>
+                <a href="${esc(profile.youtubeUrl)}" target="_blank" rel="noopener noreferrer" class="footer-social-pill">@hituchamps</a>
+                <a href="mailto:${esc(profile.email)}" class="footer-social-pill">${esc(profile.email)}</a>
+              </div>
+            </div>
           </div>
         </div>
+        <div class="footer-wordmark-bleed" aria-hidden="true">HITEN</div>
       </footer>
 
-      <!-- TOAST -->
       <div class="studio-toast" id="studioToast" role="status" aria-live="polite">Email copied!</div>
     </div>
   `;
 
+  initEyesPreloader();
+  initHeroFluteBackdrop();
+  initPortraitDotDissolve();
+  initHeroMiniCanvas();
+  initCylinderShowcase();
+  initKineticStatement();
+  initCapabilitiesDeck();
+  initCookContactStage();
   renderShowcase("all");
   wireEvents();
-  initHeroFluteBackdrop();
-  initHeroMiniCanvas();
   fetchGithubActivity(profile.githubUsername, profile.githubUrl);
 }
 
-async function bootApp() {
-  const initial = getInitialPortfolioData();
-  appState = initial.data;
-  renderPortfolioShell();
+// ============================================================
+// 1. BLINKING EYES PRELOADER
+// ============================================================
+function initEyesPreloader() {
+  const loader = document.getElementById("eyesPreloader");
+  if (!loader) return;
 
-  if (!initial.fromDraft) {
-    const remote = await fetchRemotePortfolioData();
-    if (remote && JSON.stringify(remote) !== JSON.stringify(appState)) {
-      appState = remote;
-      renderPortfolioShell();
+  let dismissed = false;
+  const dismiss = () => {
+    if (dismissed) return;
+    dismissed = true;
+    try { window.sessionStorage.setItem("hiten_eyes_done", "1"); } catch {}
+    loader.classList.add("is-opening");
+    window.setTimeout(() => loader.classList.add("is-done"), 560);
+  };
+
+  loader.addEventListener("click", dismiss);
+  window.addEventListener("keydown", (e) => {
+    if (!dismissed && (e.key === "Escape" || e.key === "Enter" || e.key === " ")) {
+      dismiss();
     }
+  });
+  window.setTimeout(dismiss, 1650);
+}
+
+// ============================================================
+// 2. HERO PORTRAIT INTERACTIVE WIREFRAME-DOT DISSOLVE
+// ============================================================
+function initPortraitDotDissolve() {
+  const frame = document.getElementById("heroPortraitBox");
+  const img = document.getElementById("heroPortraitImg");
+  const canvas = document.getElementById("heroPortraitDots");
+  const wordmark = document.getElementById("heroWordmarkBleed");
+  if (!frame || !img || !canvas || !canvas.getContext) return;
+
+  const sampleSize = 54;
+  let points = [];
+  let pointer = { x: -999, y: -999, active: false };
+  let autoSweep = false;
+  let rafId = null;
+
+  const extractDots = () => {
+    if (!img.complete || img.naturalWidth === 0) return;
+    const off = document.createElement("canvas");
+    off.width = sampleSize;
+    off.height = sampleSize;
+    const octx = off.getContext("2d");
+    octx.drawImage(img, 0, 0, sampleSize, sampleSize);
+    const data = octx.getImageData(0, 0, sampleSize, sampleSize).data;
+
+    points = [];
+    for (let y = 0; y < sampleSize; y++) {
+      for (let x = 0; x < sampleSize; x++) {
+        const i = (y * sampleSize + x) * 4;
+        const lum = (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255;
+        const rightIdx = (y * sampleSize + Math.min(sampleSize - 1, x + 1)) * 4;
+        const rightLum = (0.299 * data[rightIdx] + 0.587 * data[rightIdx + 1] + 0.114 * data[rightIdx + 2]) / 255;
+        const edge = Math.abs(lum - rightLum);
+        if (lum > 0.14 || edge > 0.06) {
+          points.push({
+            nx: (x + 0.5) / sampleSize,
+            ny: (y + 0.5) / sampleSize,
+            r: Math.max(1.0, lum * 2.8 + edge * 2.2),
+            isEdge: edge > 0.085
+          });
+        }
+      }
+    }
+  };
+
+  if (img.complete) extractDots();
+  else img.addEventListener("load", extractDots, { once: true });
+
+  const renderFrame = () => {
+    const w = frame.clientWidth || 330;
+    const h = frame.clientHeight || 330;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+    const ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, w, h);
+
+    if (!pointer.active || points.length === 0) {
+      rafId = null;
+      return;
+    }
+
+    const maskRadius = Math.min(w, h) * 0.44;
+    ctx.fillStyle = "rgba(12, 12, 14, 0.92)";
+    ctx.beginPath();
+    ctx.arc(pointer.x, pointer.y, maskRadius, 0, Math.PI * 2);
+    ctx.fill();
+
+    for (const pt of points) {
+      const px = pt.nx * w;
+      const py = pt.ny * h;
+      const dx = px - pointer.x;
+      const dy = py - pointer.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist > maskRadius) continue;
+
+      const falloff = 1 - dist / maskRadius;
+      const push = falloff * 5;
+      const ox = dist > 1 ? px + (dx / dist) * push : px;
+      const oy = dist > 1 ? py + (dy / dist) * push : py;
+
+      ctx.fillStyle = pt.isEdge
+        ? `rgba(255, 108, 40, ${(0.55 + falloff * 0.45).toFixed(2)})`
+        : `rgba(234, 234, 234, ${(0.4 + falloff * 0.55).toFixed(2)})`;
+      ctx.beginPath();
+      ctx.arc(ox, oy, pt.r * (0.7 + falloff * 0.45), 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.strokeStyle = "rgba(255, 85, 0, 0.45)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(pointer.x, pointer.y, maskRadius, 0, Math.PI * 2);
+    ctx.stroke();
+
+    rafId = window.requestAnimationFrame(renderFrame);
+  };
+
+  const kick = () => {
+    frame.classList.add("is-mesh-active");
+    if (!rafId) rafId = window.requestAnimationFrame(renderFrame);
+  };
+
+  frame.addEventListener("mousemove", (e) => {
+    const rect = frame.getBoundingClientRect();
+    pointer = { x: e.clientX - rect.left, y: e.clientY - rect.top, active: true };
+    kick();
+  });
+
+  frame.addEventListener("mouseleave", () => {
+    if (!autoSweep) {
+      pointer.active = false;
+      frame.classList.remove("is-mesh-active");
+    }
+  });
+
+  // Tap toggle for mobile / quick inspect
+  frame.addEventListener("click", () => {
+    autoSweep = !autoSweep;
+    if (autoSweep) {
+      const rect = frame.getBoundingClientRect();
+      pointer = { x: rect.width * 0.52, y: rect.height * 0.44, active: true };
+      kick();
+    } else {
+      pointer.active = false;
+      frame.classList.remove("is-mesh-active");
+    }
+  });
+
+  // Subtle hero bottom wordmark skew on scroll
+  if (wordmark && !prefersReducedMotion()) {
+    window.addEventListener(
+      "scroll",
+      () => {
+        const ratio = Math.min(1, window.scrollY / 500);
+        wordmark.style.transform = `skewY(${(-ratio * 2.2).toFixed(2)}deg) scale(${(1 + ratio * 0.04).toFixed(3)})`;
+      },
+      { passive: true }
+    );
   }
+}
+
+// ============================================================
+// 3. 3D CURVED CYLINDRICAL PROJECT SHOWCASE
+// ============================================================
+function initCylinderShowcase() {
+  const viewport = document.getElementById("cylViewport");
+  const track = document.getElementById("cylTrack");
+  const dotsWrap = document.getElementById("cylDots");
+  const counterEl = document.getElementById("cylCounter");
+  const prevBtn = document.getElementById("cylPrevBtn");
+  const nextBtn = document.getElementById("cylNextBtn");
+  if (!viewport || !track || !appState?.projects?.length) return;
+
+  const projects = appState.projects;
+  const total = projects.length;
+
+  track.innerHTML = projects
+    .map((p) => {
+      const href = p.route ? esc(p.route) : `project/?id=${encodeURIComponent(p.id)}`;
+      const bgVisual = p.previewGif
+        ? `<img src="${esc(p.previewGif)}" alt="${esc(p.title)} background preview" class="cyl-slide-media" />`
+        : `<div class="cyl-slide-media" style="background: radial-gradient(circle at 50% 42%, rgba(255, 85, 0, 0.24), #111115 72%);"></div>`;
+      return `
+        <article class="cyl-slide" data-cyl-url="${href}">
+          ${bgVisual}
+          <div class="cyl-slide-scrim">
+            <span class="cyl-slide-cat">${esc(p.categoryTag || p.category)}</span>
+            <h3 class="cyl-slide-title">${esc(p.title)}</h3>
+            <p class="cyl-slide-hook">${esc(p.hook)}</p>
+            <a href="${href}" class="btn btn-primary btn-sm">VIEW PROJECT ↗</a>
+          </div>
+        </article>`;
+    })
+    .join("");
+
+  if (dotsWrap) {
+    dotsWrap.innerHTML = projects
+      .map(
+        (p, idx) =>
+          `<button type="button" class="cyl-dot-btn ${idx === 0 ? "active" : ""}" data-cyl-idx="${idx}" aria-label="Show ${esc(p.title)}"></button>`
+      )
+      .join("");
+  }
+
+  const slides = Array.from(track.querySelectorAll(".cyl-slide"));
+  const dotBtns = dotsWrap ? Array.from(dotsWrap.querySelectorAll(".cyl-dot-btn")) : [];
+
+  const layoutSlides = () => {
+    slides.forEach((slide, i) => {
+      let delta = i - cylinderIdx;
+      if (delta > total / 2) delta -= total;
+      if (delta < -total / 2) delta += total;
+
+      const abs = Math.abs(delta);
+      const visible = abs <= 2;
+      const rotX = -delta * 26;
+      const tz = -abs * 110;
+      const ty = delta * 215;
+      const sc = Math.max(0.72, 1 - abs * 0.14);
+
+      slide.style.transform = `translate3d(0, ${ty}px, ${tz}px) rotateX(${rotX}deg) scale(${sc})`;
+      slide.style.opacity = visible ? String(Math.max(0.22, 1 - abs * 0.36)) : "0";
+      slide.style.zIndex = String(10 - Math.round(abs));
+      slide.style.pointerEvents = abs < 0.5 ? "auto" : "none";
+      slide.classList.toggle("is-center", abs < 0.5);
+    });
+
+    dotBtns.forEach((b, i) => b.classList.toggle("active", i === cylinderIdx));
+    if (counterEl) {
+      counterEl.textContent = `${String(cylinderIdx + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+    }
+  };
+
+  const step = (dir) => {
+    cylinderIdx = (cylinderIdx + dir + total) % total;
+    layoutSlides();
+  };
+
+  prevBtn?.addEventListener("click", () => step(-1));
+  nextBtn?.addEventListener("click", () => step(1));
+  dotsWrap?.addEventListener("click", (e) => {
+    const b = e.target.closest(".cyl-dot-btn");
+    if (!b) return;
+    cylinderIdx = Number(b.dataset.cylIdx || 0);
+    layoutSlides();
+  });
+
+  // Wheel rotation when hovering inside the 3D cylinder (never traps top/bottom boundary)
+  let wheelLock = false;
+  viewport.addEventListener(
+    "wheel",
+    (e) => {
+      if (Math.abs(e.deltaY) < 12) return;
+      const down = e.deltaY > 0;
+      if ((down && cylinderIdx < total - 1) || (!down && cylinderIdx > 0)) {
+        e.preventDefault();
+        if (wheelLock) return;
+        wheelLock = true;
+        step(down ? 1 : -1);
+        window.setTimeout(() => { wheelLock = false; }, 280);
+      }
+    },
+    { passive: false }
+  );
+
+  // Touch / drag vertical swipe
+  let dragStartY = null;
+  viewport.addEventListener("pointerdown", (e) => { dragStartY = e.clientY; });
+  viewport.addEventListener("pointerup", (e) => {
+    if (dragStartY === null) return;
+    const dy = e.clientY - dragStartY;
+    dragStartY = null;
+    if (Math.abs(dy) > 36) step(dy < 0 ? 1 : -1);
+  });
+
+  viewport.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+  });
+
+  layoutSlides();
+}
+
+// ============================================================
+// 4. KINETIC INLINE-IMAGE STATEMENT (SCROLL-SCRUB ILLUMINATION)
+// ============================================================
+function initKineticStatement() {
+  const block = document.getElementById("kineticWordsBlock");
+  if (!block) return;
+  const words = Array.from(block.querySelectorAll(".k-word"));
+
+  if (prefersReducedMotion()) {
+    words.forEach((w) => w.classList.add("is-lit"));
+    return;
+  }
+
+  const update = () => {
+    const rect = block.getBoundingClientRect();
+    const vh = window.innerHeight || 800;
+    const raw = (vh * 0.94 - rect.top) / Math.max(220, rect.height * 0.95);
+    const progress = Math.min(1, Math.max(0.28, raw));
+    const litCount = Math.ceil(progress * words.length);
+    words.forEach((w, idx) => w.classList.toggle("is-lit", idx < litCount));
+  };
+
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+}
+
+// ============================================================
+// 5. CAPABILITIES SLIDING FROSTED CARDS OVER WORDMARK
+// ============================================================
+function initCapabilitiesDeck() {
+  const stage = document.getElementById("capabilities");
+  const row = document.getElementById("capCardsRow");
+  if (!stage || !row || prefersReducedMotion()) return;
+
+  const update = () => {
+    if (window.innerWidth <= 980) {
+      row.style.transform = "";
+      return;
+    }
+    const rect = stage.getBoundingClientRect();
+    const vh = window.innerHeight || 800;
+    if (rect.bottom > 0 && rect.top < vh) {
+      const p = (vh - rect.top) / (vh + rect.height);
+      const shift = (0.5 - p) * 44;
+      row.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0)`;
+    }
+  };
+
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+}
+
+// ============================================================
+// 6. "LET'S COOK" ZOOM & CONTACT FORM INTERACTION
+// ============================================================
+function initCookContactStage() {
+  const sec = document.getElementById("contact");
+  const peekBtn = document.getElementById("toggleCookPeekBtn");
+  const form = document.getElementById("contactForm");
+  if (!sec) return;
+
+  peekBtn?.addEventListener("click", () => {
+    const on = !sec.classList.contains("is-unblurred");
+    sec.classList.toggle("is-unblurred", on);
+    peekBtn.textContent = on ? "Back to Form" : "Peek Scene";
+  });
+
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("contactName")?.value?.trim() || "";
+    const email = document.getElementById("contactEmail")?.value?.trim() || "";
+    const msg = document.getElementById("contactMsg")?.value?.trim() || "";
+    const targetEmail = appState?.profile?.email || "hitensolanki1018@gmail.com";
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${name || "Visitor"}`);
+    const body = encodeURIComponent(`From: ${name} (${email})\n\n${msg}`);
+    showToast("Opening your email client with drafted message...");
+    window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+  });
 }
 
 // ============================================================
@@ -553,7 +1135,6 @@ function renderShowcase(filterId = "all", useFlip = false) {
     });
   }
 
-  // Hover screenshot frame cycle for projects with multiple screenshots (hover-only animation)
   grid.querySelectorAll(".project-card").forEach((card) => {
     const p = appState.projects.find((item) => item.id === card.dataset.id);
     if (!p) return;
@@ -586,7 +1167,7 @@ function renderShowcase(filterId = "all", useFlip = false) {
 }
 
 // ============================================================
-// ARCHITECTURAL FLUTED STUDIO WALL (REFRACTIVE OPTICAL RIBS)
+// ARCHITECTURAL FLUTED STUDIO WALL
 // ============================================================
 function initHeroFluteBackdrop() {
   const canvas = document.getElementById("heroFluteCanvas");
@@ -608,7 +1189,6 @@ function initHeroFluteBackdrop() {
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, w, h);
 
-    // Subtle warm backlit glow anchored behind right-center optical glass wall
     const warm = ctx.createRadialGradient(w * 0.62, h * 0.44, 16, w * 0.62, h * 0.44, Math.max(w * 0.46, 320));
     warm.addColorStop(0, "rgba(255, 85, 0, 0.22)");
     warm.addColorStop(0.55, "rgba(180, 62, 24, 0.08)");
@@ -616,7 +1196,6 @@ function initHeroFluteBackdrop() {
     ctx.fillStyle = warm;
     ctx.fillRect(0, 0, w, h);
 
-    // Vertical convex fluted lens columns
     const ribW = 14;
     for (let x = 0; x < w; x += ribW) {
       const g = ctx.createLinearGradient(x, 0, x + ribW, 0);
@@ -628,7 +1207,6 @@ function initHeroFluteBackdrop() {
       ctx.fillRect(x, 0, ribW, h);
     }
 
-    // Smooth vignette into #111111 studio ground along the bottom horizon
     const fade = ctx.createLinearGradient(0, h * 0.58, 0, h);
     fade.addColorStop(0, "rgba(17, 17, 17, 0)");
     fade.addColorStop(1, "#111111");
@@ -645,7 +1223,7 @@ function initHeroFluteBackdrop() {
 }
 
 // ============================================================
-// LIVE PLAYABLE GODOT 2D PLATFORMER IN HERO DISPLAY (NO AI AVATAR)
+// LIVE PLAYABLE GODOT 2D PLATFORMER IN HERO DISPLAY
 // ============================================================
 function initHeroMiniCanvas() {
   if (typeof window.mountGodotKnightGame === "function") {
@@ -745,7 +1323,6 @@ function wireEvents() {
     }
   });
 
-  // Nav pill click handling + Games shortcut activates 2D/All cleanly
   const nav = document.getElementById("mainNav");
   const toggle = document.getElementById("menuToggle");
   if (nav && toggle) {
@@ -772,6 +1349,20 @@ function wireEvents() {
       toggle.focus();
     }
   });
+}
+
+async function bootApp() {
+  const initial = getInitialPortfolioData();
+  appState = initial.data;
+  renderPortfolioShell();
+
+  if (!initial.fromDraft) {
+    const remote = await fetchRemotePortfolioData();
+    if (remote && JSON.stringify(remote) !== JSON.stringify(appState)) {
+      appState = remote;
+      renderPortfolioShell();
+    }
+  }
 }
 
 if (document.readyState === "loading") {
