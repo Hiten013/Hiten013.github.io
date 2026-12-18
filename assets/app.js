@@ -62,7 +62,7 @@ function getInitialPortfolioData() {
 async function fetchRemotePortfolioData() {
   let data = null;
   try {
-    const res = await fetch("./data/projects.json?v=12.0", { cache: "no-store" });
+    const res = await fetch("./data/projects.json?v=13.0", { cache: "no-store" });
     if (res.ok) {
       data = await res.json();
     }
@@ -159,7 +159,7 @@ function renderPortfolioShell() {
               <span class="nav-dot" aria-hidden="true"></span>
               <span>Work</span>
             </a>
-            <a href="#projects" data-nav="projects">Projects</a>
+            <a href="#kinetic-statement" data-nav="story">Story</a>
             <a href="#capabilities" data-nav="capabilities">Capabilities</a>
             <a href="#contact" data-nav="contact">Contact</a>
           </nav>
@@ -184,8 +184,8 @@ function renderPortfolioShell() {
       </header>
 
       <main id="main-content">
-        <!-- HERO: DARK STUDIO COLLAGE + INTERACTIVE DOT MESH + GODOT PLAYABLE CARTRIDGE -->
-        <section class="hero-fluted-stage hero-editorial-wrap" id="top">
+        <!-- HERO: DARK STUDIO 4-PHOTO COLLAGE + DOT MESH + GODOT PLAYABLE CARTRIDGE -->
+        <section class="hero-fluted-stage hero-editorial-wrap ${shouldPlayIntro ? "" : "is-entered"}" id="top">
           <canvas class="hero-flute-canvas" id="heroFluteCanvas" aria-hidden="true"></canvas>
           <div class="wrap">
             <div class="hero-top-grid">
@@ -213,10 +213,10 @@ function renderPortfolioShell() {
                 </div>
               </div>
 
-              <!-- Tilted Portrait Card + Hover Wireframe-Dot Dissolve -->
-              <div class="hero-portrait-stage">
+              <!-- Tilted 4-Photo Multi-Exposure Collage + Interactive Wireframe-Dot Dissolve -->
+              <div class="hero-portrait-stage" id="heroPortraitStage">
                 <span class="hero-scroll-micro" aria-hidden="true">SCROLL TO EXPLORE THE FRAMES</span>
-                <div style="position: relative;">
+                <div class="hero-portrait-tilt" id="heroPortraitTilt">
                   <svg class="portrait-bracket-layer" viewBox="0 0 360 360" fill="none" aria-hidden="true">
                     <rect x="14" y="18" width="92" height="92" stroke="rgba(255,85,0,0.38)" stroke-width="1"/>
                     <rect x="246" y="246" width="98" height="98" stroke="rgba(234,234,234,0.2)" stroke-width="1"/>
@@ -224,21 +224,21 @@ function renderPortfolioShell() {
                   <div class="hero-portrait-frame" id="heroPortraitBox">
                     <img
                       src="assets/images/profile/hero-portrait.jpg"
-                      alt="Hiten Solanki dark-studio double-exposure portrait"
+                      alt="Hiten Solanki four-exposure dark-studio portrait collage"
                       class="hero-portrait-img"
                       id="heroPortraitImg"
                       width="960"
                       height="960"
                     />
                     <canvas class="hero-portrait-dots" id="heroPortraitDots" aria-hidden="true"></canvas>
-                    <span class="portrait-mesh-hint" id="meshHintBtn">HOVER · WIREFRAME MESH</span>
+                    <span class="portrait-mesh-hint" id="meshHintBtn">HOVER · DOT MESH</span>
                   </div>
                 </div>
-                <span class="hero-index-micro" aria-hidden="true">01 — 07</span>
+                <span class="hero-index-micro" id="heroIndexCounter" aria-hidden="true">01 — ${String(projects.length).padStart(2, "0")}</span>
               </div>
             </div>
 
-            <!-- Playable Godot 2D Mini-Cartridge Preserved Directly Inside Hero -->
+            <!-- Playable Godot 2D Mini-Cartridge Preserved Directly Inside Hero (Crisp HiDPI Buffer) -->
             <div class="hero-cartridge-dock" id="games-anchor">
               <div class="hero-cartridge" id="heroPlayCartridge">
                 <div class="cartridge-topbar">
@@ -248,8 +248,8 @@ function renderPortfolioShell() {
                 <canvas
                   class="hero-canvas"
                   id="heroPlayCanvas"
-                  width="480"
-                  height="224"
+                  width="960"
+                  height="448"
                   aria-label="Playable Godot 4.7 Knight 2D Platformer canvas"
                 ></canvas>
                 <div class="cartridge-controls">
@@ -274,22 +274,24 @@ function renderPortfolioShell() {
               </div>
             </div>
 
-            <!-- Giant Cropped Bottom Wordmark + Vertical Stacked WORK Pill -->
+            <!-- Separated Cropped Wordmark + Vertical WORK Trigger (Zero Overlap with Cartridge) -->
             <div class="hero-wordmark-row">
               <div class="hero-wordmark-bleed" id="heroWordmarkBleed" aria-hidden="true">HITEN</div>
-              <a href="#cylinder-showcase" class="work-pill-trigger" aria-label="Jump to 3D Selected Work Showcase">
+              <a href="#cylinder-showcase" class="work-pill-trigger" aria-label="Jump to zoomed 3D Selected Work Showcase">
                 <span>W</span>
                 <span>O</span>
                 <span>R</span>
                 <span>K</span>
+                <span class="work-pill-arrow" aria-hidden="true">↓</span>
               </a>
-              <span class="work-pill-caption">A COLLECTION BY ${esc(profile.fullName.toUpperCase())}</span>
+              <span class="work-pill-caption">SELECTED WORKS BY ${esc(profile.fullName.toUpperCase())}</span>
             </div>
           </div>
         </section>
 
-        <!-- SECTION 2: 3D CURVED CYLINDRICAL PROJECT SHOWCASE -->
+        <!-- SECTION 2: ZOOMED 3D CURVED CYLINDRICAL PROJECT ARCHIVE -->
         <section class="cyl-section" id="cylinder-showcase" aria-label="Selected builds curved 3D showcase">
+          <canvas class="cyl-ambient-canvas" id="cylAmbientCanvas" aria-hidden="true"></canvas>
           <div class="wrap">
             <div class="cyl-hud-bar">
               <div class="cyl-echo-mark">
@@ -300,7 +302,7 @@ function renderPortfolioShell() {
                 </div>
                 <div>
                   <div class="drawer-block-label" style="margin-bottom: 2px;">3D BARREL ARCHIVE</div>
-                  <div class="repo-meta-line">Scroll inside frame, drag vertically, or step slides to rotate builds</div>
+                  <div class="repo-meta-line">Scroll inside barrel, drag vertically, or filter categories to inspect builds</div>
                 </div>
               </div>
 
@@ -317,14 +319,32 @@ function renderPortfolioShell() {
               </div>
             </div>
 
+            <div class="cyl-filter-row">
+              <div class="filter-dock" id="cylFilterBar" role="group" aria-label="Filter projects in 3D barrel">
+                ${CATEGORY_TABS.map(
+                  (t, idx) => `
+                  <button
+                    type="button"
+                    class="filter-tab ${idx === 0 ? "active" : ""}"
+                    data-filter="${esc(t.id)}"
+                    aria-pressed="${idx === 0 ? "true" : "false"}"
+                  >
+                    ${esc(t.label)}
+                  </button>
+                `
+                ).join("")}
+              </div>
+              <span class="repo-meta-line" id="cylActiveTitleNote">${esc(projects[0]?.title || "")}</span>
+            </div>
+
             <div class="cyl-viewport" id="cylViewport" tabindex="0" aria-roledescription="carousel">
               <div class="cyl-track" id="cylTrack"></div>
             </div>
 
             <div class="cyl-controls-bar">
               <div class="cyl-dots" id="cylDots"></div>
-              <a href="#projects" class="card-inspect-btn">
-                <span>Jump to Full Filter Grid</span>
+              <a href="${esc(projects[0]?.route || "projects/godot-games/")}" class="card-inspect-btn" id="cylOpenCurrentLink">
+                <span>Open Highlighted Page</span>
                 ${iconSvg("arrowRight", 14)}
               </a>
             </div>
@@ -403,115 +423,19 @@ function renderPortfolioShell() {
           </div>
         </section>
 
-        <!-- SECTION 5: FILTERABLE ALL-PROJECTS ARCHIVE GRID -->
-        <section class="section" id="projects">
-          <div class="wrap">
-            <div class="section-header-bar">
-              <div>
-                <h2 class="section-title">All Projects &amp; Worlds</h2>
-                <p class="section-sub">Filter by discipline or open any dedicated build experience directly.</p>
-              </div>
-
-              <div class="filter-dock" id="filterBar" role="group" aria-label="Filter projects">
-                ${CATEGORY_TABS.map(
-                  (t, idx) => `
-                  <button
-                    type="button"
-                    class="filter-tab ${idx === 0 ? "active" : ""}"
-                    data-filter="${esc(t.id)}"
-                    aria-pressed="${idx === 0 ? "true" : "false"}"
-                  >
-                    ${esc(t.label)}
-                  </button>
-                `
-                ).join("")}
-              </div>
-            </div>
-
-            <div class="showcase-grid" id="showcaseGrid"></div>
-          </div>
-        </section>
-
-        <!-- COMPACT LIVE GITHUB ACTIVITY STRIP (@Hiten013) -->
-        <section class="section" id="track-record">
-          <div class="wrap">
-            <div class="section-header-bar">
-              <div>
-                <h2 class="section-title">Live Repositories &amp; Channels</h2>
-                <p class="section-sub">Synced from public GitHub commits alongside ANANTA &amp; Hituchamps links.</p>
-              </div>
-            </div>
-
-            <div class="track-grid">
-              <div>
-                <div class="track-group">
-                  <div class="track-group-heading">01 // CORE SKILLS &amp; WORKFLOWS</div>
-                  <div class="ledger-list">
-                    <div class="ledger-item">
-                      <span class="ledger-primary">AI Prompting &amp; Rapid System Design</span>
-                      <span class="ledger-meta">LLM Workflows</span>
-                    </div>
-                    <div class="ledger-item">
-                      <span class="ledger-primary">Godot 2D/3D Gameplay &amp; Level Flow</span>
-                      <span class="ledger-meta">GDScript · Terrain3D</span>
-                    </div>
-                    <div class="ledger-item">
-                      <span class="ledger-primary">Keystroke Biometrics &amp; Python Desktop GUIs</span>
-                      <span class="ledger-meta">Security &amp; Automation</span>
-                    </div>
-                    <div class="ledger-item">
-                      <span class="ledger-primary">Embedded IoT Sensor &amp; Actuator Systems</span>
-                      <span class="ledger-meta">Arduino Nano · C++</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="track-group">
-                  <div class="track-group-heading">02 // CHANNELS &amp; UNIVERSE</div>
-                  <div class="ledger-list">
-                    <div class="ledger-item">
-                      <a href="${esc(profile.youtubeUrl)}" target="_blank" rel="noopener noreferrer" class="ledger-primary">Hituchamps YouTube Channel</a>
-                      <span class="ledger-meta">Gaming &amp; Devlogs</span>
-                    </div>
-                    <div class="ledger-item">
-                      <a href="projects/ananta/" class="ledger-primary">ANANTA — The Eternal of Love</a>
-                      <span class="ledger-meta">Original Sci-Fi</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <aside class="github-box" aria-label="Latest GitHub repository activity">
-                <div class="github-box-head">
-                  <h3>GitHub Activity Feed</h3>
-                  <span class="ledger-meta">@${esc(profile.githubUsername)}</span>
-                </div>
-                <div id="githubFeed">
-                  <div class="repo-meta-line">Syncing latest public commits via GitHub REST API...</div>
-                </div>
-              </aside>
-            </div>
-          </div>
-        </section>
-
-        <!-- SECTION 6: "LET'S COOK" ZOOM -> FULLSCREEN BLURRED STUDIO CONTACT -->
+        <!-- SECTION 5: "LET'S COOK" PURE ARCHITECTURAL TYPOGRAPHIC CONTACT STAGE (NO PORTRAIT BACKDROP) -->
         <section class="cook-section" id="contact">
-          <div class="cook-bg-stage" aria-hidden="true">
-            <img src="assets/images/profile/studio-cook-bg.jpg" alt="" class="cook-bg-img" id="cookBgImg" />
-            <div class="cook-scrim"></div>
-          </div>
-
           <div class="wrap" style="position: relative; z-index: 4;">
             <div class="cook-side-words" id="cookSideWords" aria-hidden="true">
-              <span class="cook-word">LET&rsquo;S</span>
-              <span class="cook-word">COOK</span>
+              <span class="cook-word" id="cookWordLeft">LET&rsquo;S</span>
+              <span class="cook-word" id="cookWordRight">COOK</span>
             </div>
 
             <div class="cook-contact-overlay">
               <div class="cook-kicker">LET&rsquo;S BUILD SOMETHING REAL</div>
               <div class="cook-title-row">
                 <h2>GET IN TOUCH</h2>
-                <button type="button" class="btn btn-ghost btn-sm" id="toggleCookPeekBtn">Peek Scene</button>
+                <span class="stack-chip">@${esc(profile.githubUsername)}</span>
               </div>
 
               <form id="contactForm">
@@ -546,12 +470,19 @@ function renderPortfolioShell() {
                   </div>
                 </div>
               </form>
+
+              <div class="github-inline-strip" aria-label="Latest public GitHub repositories">
+                <span class="github-inline-label">RECENT COMMITS // @${esc(profile.githubUsername)}</span>
+                <div class="github-inline-pills" id="githubFeed">
+                  <span class="github-mini-pill">Syncing public repos...</span>
+                </div>
+              </div>
             </div>
           </div>
         </section>
       </main>
 
-      <!-- SECTION 7: ROUNDED DARK PAPER FOOTER + GIANT CROPPED HITEN WORDMARK -->
+      <!-- SECTION 6: ROUNDED DARK PAPER FOOTER + GIANT CROPPED HITEN WORDMARK -->
       <footer class="home-editorial-footer">
         <div class="wrap">
           <div class="footer-editorial-top">
@@ -573,9 +504,10 @@ function renderPortfolioShell() {
             <div>
               <div class="footer-col-title">Explore</div>
               <div class="footer-col-links">
-                <a href="#cylinder-showcase">3D Selected Work</a>
+                <a href="#cylinder-showcase">3D Barrel Archive</a>
                 <a href="#capabilities">Capabilities</a>
                 <a href="projects/hitu-champs/">Hitu Champs Desktop</a>
+                <a href="projects/wardrobe-ai/">Wardrobe AI Concept</a>
                 <a href="projects/ananta/">ANANTA Universe</a>
               </div>
             </div>
@@ -602,20 +534,23 @@ function renderPortfolioShell() {
   initPortraitDotDissolve();
   initHeroMiniCanvas();
   initCylinderShowcase();
-  initKineticStatement();
-  initCapabilitiesDeck();
+  initCylinderAmbientBackdrop();
+  initEditorialChoreography();
   initCookContactStage();
-  renderShowcase("all");
   wireEvents();
   fetchGithubActivity(profile.githubUsername, profile.githubUrl);
 }
 
 // ============================================================
-// 1. BLINKING EYES PRELOADER
+// 1. BLINKING EYES PRELOADER -> HERO STAGGERED ENTRANCE
 // ============================================================
 function initEyesPreloader() {
   const loader = document.getElementById("eyesPreloader");
-  if (!loader) return;
+  const heroWrap = document.getElementById("top");
+  if (!loader) {
+    heroWrap?.classList.add("is-entered");
+    return;
+  }
 
   let dismissed = false;
   const dismiss = () => {
@@ -623,6 +558,7 @@ function initEyesPreloader() {
     dismissed = true;
     try { window.sessionStorage.setItem("hiten_eyes_done", "1"); } catch {}
     loader.classList.add("is-opening");
+    heroWrap?.classList.add("is-entered");
     window.setTimeout(() => loader.classList.add("is-done"), 560);
   };
 
@@ -636,20 +572,21 @@ function initEyesPreloader() {
 }
 
 // ============================================================
-// 2. HERO PORTRAIT INTERACTIVE WIREFRAME-DOT DISSOLVE
+// 2. HERO PORTRAIT 3D TILT + AUTO-SWEEP / HOVER WIREFRAME DOT MESH
 // ============================================================
 function initPortraitDotDissolve() {
+  const stage = document.getElementById("heroPortraitStage");
+  const tiltBox = document.getElementById("heroPortraitTilt");
   const frame = document.getElementById("heroPortraitBox");
   const img = document.getElementById("heroPortraitImg");
   const canvas = document.getElementById("heroPortraitDots");
-  const wordmark = document.getElementById("heroWordmarkBleed");
   if (!frame || !img || !canvas || !canvas.getContext) return;
 
   const sampleSize = 54;
   let points = [];
-  let pointer = { x: -999, y: -999, active: false };
-  let autoSweep = false;
-  let rafId = null;
+  let pointer = { x: 168, y: 168, hovered: false, pinned: false };
+  let tilt = { curX: 0, curY: 0, targetX: 0, targetY: 0 };
+  let scanPhase = 0;
 
   const extractDots = () => {
     if (!img.complete || img.naturalWidth === 0) return;
@@ -668,12 +605,12 @@ function initPortraitDotDissolve() {
         const rightIdx = (y * sampleSize + Math.min(sampleSize - 1, x + 1)) * 4;
         const rightLum = (0.299 * data[rightIdx] + 0.587 * data[rightIdx + 1] + 0.114 * data[rightIdx + 2]) / 255;
         const edge = Math.abs(lum - rightLum);
-        if (lum > 0.14 || edge > 0.06) {
+        if (lum > 0.12 || edge > 0.055) {
           points.push({
             nx: (x + 0.5) / sampleSize,
             ny: (y + 0.5) / sampleSize,
-            r: Math.max(1.0, lum * 2.8 + edge * 2.2),
-            isEdge: edge > 0.085
+            r: Math.max(1.0, lum * 2.6 + edge * 2.2),
+            isEdge: edge > 0.08
           });
         }
       }
@@ -683,9 +620,21 @@ function initPortraitDotDissolve() {
   if (img.complete) extractDots();
   else img.addEventListener("load", extractDots, { once: true });
 
-  const renderFrame = () => {
-    const w = frame.clientWidth || 330;
-    const h = frame.clientHeight || 330;
+  const reduced = prefersReducedMotion();
+  let lastT = performance.now();
+
+  const renderFrame = (now) => {
+    const dt = Math.min(0.05, (now - lastT) / 1000);
+    lastT = now;
+
+    if (tiltBox && !reduced) {
+      tilt.curX += (tilt.targetX - tilt.curX) * 0.12;
+      tilt.curY += (tilt.targetY - tilt.curY) * 0.12;
+      tiltBox.style.transform = `rotateX(${tilt.curY.toFixed(2)}deg) rotateY(${tilt.curX.toFixed(2)}deg)`;
+    }
+
+    const w = frame.clientWidth || 336;
+    const h = frame.clientHeight || 336;
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w;
       canvas.height = h;
@@ -693,301 +642,106 @@ function initPortraitDotDissolve() {
     const ctx = canvas.getContext("2d");
     ctx.clearRect(0, 0, w, h);
 
-    if (!pointer.active || points.length === 0) {
-      rafId = null;
-      return;
+    if (points.length > 0 && !reduced) {
+      const interactive = pointer.hovered || pointer.pinned;
+      if (interactive) {
+        const maskRadius = Math.min(w, h) * 0.44;
+        ctx.fillStyle = "rgba(12, 12, 14, 0.9)";
+        ctx.beginPath();
+        ctx.arc(pointer.x, pointer.y, maskRadius, 0, Math.PI * 2);
+        ctx.fill();
+
+        for (const pt of points) {
+          const px = pt.nx * w;
+          const py = pt.ny * h;
+          const dx = px - pointer.x;
+          const dy = py - pointer.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist > maskRadius) continue;
+
+          const falloff = 1 - dist / maskRadius;
+          const push = falloff * 5.5;
+          const ox = dist > 1 ? px + (dx / dist) * push : px;
+          const oy = dist > 1 ? py + (dy / dist) * push : py;
+
+          ctx.fillStyle = pt.isEdge
+            ? `rgba(255, 108, 40, ${(0.55 + falloff * 0.45).toFixed(2)})`
+            : `rgba(234, 234, 234, ${(0.42 + falloff * 0.55).toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(ox, oy, pt.r * (0.72 + falloff * 0.45), 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.strokeStyle = "rgba(255, 85, 0, 0.48)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(pointer.x, pointer.y, maskRadius, 0, Math.PI * 2);
+        ctx.stroke();
+      } else {
+        // Subtle autonomous radar-contour scan across silhouette highlights
+        scanPhase = (scanPhase + dt * 0.24) % 1.4;
+        const bandY = (scanPhase - 0.2) * h;
+        const bandHalf = h * 0.14;
+        for (const pt of points) {
+          if (!pt.isEdge) continue;
+          const py = pt.ny * h;
+          const dy = Math.abs(py - bandY);
+          if (dy > bandHalf) continue;
+          const alpha = (1 - dy / bandHalf) * 0.65;
+          ctx.fillStyle = `rgba(255, 108, 40, ${alpha.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(pt.nx * w, py, pt.r * 0.75, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
     }
 
-    const maskRadius = Math.min(w, h) * 0.44;
-    ctx.fillStyle = "rgba(12, 12, 14, 0.92)";
-    ctx.beginPath();
-    ctx.arc(pointer.x, pointer.y, maskRadius, 0, Math.PI * 2);
-    ctx.fill();
-
-    for (const pt of points) {
-      const px = pt.nx * w;
-      const py = pt.ny * h;
-      const dx = px - pointer.x;
-      const dy = py - pointer.y;
-      const dist = Math.hypot(dx, dy);
-      if (dist > maskRadius) continue;
-
-      const falloff = 1 - dist / maskRadius;
-      const push = falloff * 5;
-      const ox = dist > 1 ? px + (dx / dist) * push : px;
-      const oy = dist > 1 ? py + (dy / dist) * push : py;
-
-      ctx.fillStyle = pt.isEdge
-        ? `rgba(255, 108, 40, ${(0.55 + falloff * 0.45).toFixed(2)})`
-        : `rgba(234, 234, 234, ${(0.4 + falloff * 0.55).toFixed(2)})`;
-      ctx.beginPath();
-      ctx.arc(ox, oy, pt.r * (0.7 + falloff * 0.45), 0, Math.PI * 2);
-      ctx.fill();
+    if (!reduced) {
+      window.requestAnimationFrame(renderFrame);
     }
-
-    ctx.strokeStyle = "rgba(255, 85, 0, 0.45)";
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.arc(pointer.x, pointer.y, maskRadius, 0, Math.PI * 2);
-    ctx.stroke();
-
-    rafId = window.requestAnimationFrame(renderFrame);
   };
 
-  const kick = () => {
-    frame.classList.add("is-mesh-active");
-    if (!rafId) rafId = window.requestAnimationFrame(renderFrame);
-  };
+  if (!reduced) {
+    window.requestAnimationFrame(renderFrame);
+  }
+
+  stage?.addEventListener("mousemove", (e) => {
+    const r = stage.getBoundingClientRect();
+    const nx = ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 2;
+    const ny = ((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 2;
+    tilt.targetX = nx * 7.5;
+    tilt.targetY = -ny * 6.5;
+  });
+
+  stage?.addEventListener("mouseleave", () => {
+    tilt.targetX = 0;
+    tilt.targetY = 0;
+  });
 
   frame.addEventListener("mousemove", (e) => {
     const rect = frame.getBoundingClientRect();
-    pointer = { x: e.clientX - rect.left, y: e.clientY - rect.top, active: true };
-    kick();
+    pointer.x = e.clientX - rect.left;
+    pointer.y = e.clientY - rect.top;
+    pointer.hovered = true;
   });
 
   frame.addEventListener("mouseleave", () => {
-    if (!autoSweep) {
-      pointer.active = false;
-      frame.classList.remove("is-mesh-active");
-    }
+    pointer.hovered = false;
   });
 
-  // Tap toggle for mobile / quick inspect
   frame.addEventListener("click", () => {
-    autoSweep = !autoSweep;
-    if (autoSweep) {
+    pointer.pinned = !pointer.pinned;
+    if (pointer.pinned) {
       const rect = frame.getBoundingClientRect();
-      pointer = { x: rect.width * 0.52, y: rect.height * 0.44, active: true };
-      kick();
-    } else {
-      pointer.active = false;
-      frame.classList.remove("is-mesh-active");
+      pointer.x = rect.width * 0.52;
+      pointer.y = rect.height * 0.44;
     }
   });
-
-  // Subtle hero bottom wordmark skew on scroll
-  if (wordmark && !prefersReducedMotion()) {
-    window.addEventListener(
-      "scroll",
-      () => {
-        const ratio = Math.min(1, window.scrollY / 500);
-        wordmark.style.transform = `skewY(${(-ratio * 2.2).toFixed(2)}deg) scale(${(1 + ratio * 0.04).toFixed(3)})`;
-      },
-      { passive: true }
-    );
-  }
 }
 
 // ============================================================
-// 3. 3D CURVED CYLINDRICAL PROJECT SHOWCASE
+// 3. ZOOMED 3D CURVED CYLINDRICAL PROJECT ARCHIVE + FILTER CHIPS
 // ============================================================
-function initCylinderShowcase() {
-  const viewport = document.getElementById("cylViewport");
-  const track = document.getElementById("cylTrack");
-  const dotsWrap = document.getElementById("cylDots");
-  const counterEl = document.getElementById("cylCounter");
-  const prevBtn = document.getElementById("cylPrevBtn");
-  const nextBtn = document.getElementById("cylNextBtn");
-  if (!viewport || !track || !appState?.projects?.length) return;
-
-  const projects = appState.projects;
-  const total = projects.length;
-
-  track.innerHTML = projects
-    .map((p) => {
-      const href = p.route ? esc(p.route) : `project/?id=${encodeURIComponent(p.id)}`;
-      const bgVisual = p.previewGif
-        ? `<img src="${esc(p.previewGif)}" alt="${esc(p.title)} background preview" class="cyl-slide-media" />`
-        : `<div class="cyl-slide-media" style="background: radial-gradient(circle at 50% 42%, rgba(255, 85, 0, 0.24), #111115 72%);"></div>`;
-      return `
-        <article class="cyl-slide" data-cyl-url="${href}">
-          ${bgVisual}
-          <div class="cyl-slide-scrim">
-            <span class="cyl-slide-cat">${esc(p.categoryTag || p.category)}</span>
-            <h3 class="cyl-slide-title">${esc(p.title)}</h3>
-            <p class="cyl-slide-hook">${esc(p.hook)}</p>
-            <a href="${href}" class="btn btn-primary btn-sm">VIEW PROJECT ↗</a>
-          </div>
-        </article>`;
-    })
-    .join("");
-
-  if (dotsWrap) {
-    dotsWrap.innerHTML = projects
-      .map(
-        (p, idx) =>
-          `<button type="button" class="cyl-dot-btn ${idx === 0 ? "active" : ""}" data-cyl-idx="${idx}" aria-label="Show ${esc(p.title)}"></button>`
-      )
-      .join("");
-  }
-
-  const slides = Array.from(track.querySelectorAll(".cyl-slide"));
-  const dotBtns = dotsWrap ? Array.from(dotsWrap.querySelectorAll(".cyl-dot-btn")) : [];
-
-  const layoutSlides = () => {
-    slides.forEach((slide, i) => {
-      let delta = i - cylinderIdx;
-      if (delta > total / 2) delta -= total;
-      if (delta < -total / 2) delta += total;
-
-      const abs = Math.abs(delta);
-      const visible = abs <= 2;
-      const rotX = -delta * 26;
-      const tz = -abs * 110;
-      const ty = delta * 215;
-      const sc = Math.max(0.72, 1 - abs * 0.14);
-
-      slide.style.transform = `translate3d(0, ${ty}px, ${tz}px) rotateX(${rotX}deg) scale(${sc})`;
-      slide.style.opacity = visible ? String(Math.max(0.22, 1 - abs * 0.36)) : "0";
-      slide.style.zIndex = String(10 - Math.round(abs));
-      slide.style.pointerEvents = abs < 0.5 ? "auto" : "none";
-      slide.classList.toggle("is-center", abs < 0.5);
-    });
-
-    dotBtns.forEach((b, i) => b.classList.toggle("active", i === cylinderIdx));
-    if (counterEl) {
-      counterEl.textContent = `${String(cylinderIdx + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
-    }
-  };
-
-  const step = (dir) => {
-    cylinderIdx = (cylinderIdx + dir + total) % total;
-    layoutSlides();
-  };
-
-  prevBtn?.addEventListener("click", () => step(-1));
-  nextBtn?.addEventListener("click", () => step(1));
-  dotsWrap?.addEventListener("click", (e) => {
-    const b = e.target.closest(".cyl-dot-btn");
-    if (!b) return;
-    cylinderIdx = Number(b.dataset.cylIdx || 0);
-    layoutSlides();
-  });
-
-  // Wheel rotation when hovering inside the 3D cylinder (never traps top/bottom boundary)
-  let wheelLock = false;
-  viewport.addEventListener(
-    "wheel",
-    (e) => {
-      if (Math.abs(e.deltaY) < 12) return;
-      const down = e.deltaY > 0;
-      if ((down && cylinderIdx < total - 1) || (!down && cylinderIdx > 0)) {
-        e.preventDefault();
-        if (wheelLock) return;
-        wheelLock = true;
-        step(down ? 1 : -1);
-        window.setTimeout(() => { wheelLock = false; }, 280);
-      }
-    },
-    { passive: false }
-  );
-
-  // Touch / drag vertical swipe
-  let dragStartY = null;
-  viewport.addEventListener("pointerdown", (e) => { dragStartY = e.clientY; });
-  viewport.addEventListener("pointerup", (e) => {
-    if (dragStartY === null) return;
-    const dy = e.clientY - dragStartY;
-    dragStartY = null;
-    if (Math.abs(dy) > 36) step(dy < 0 ? 1 : -1);
-  });
-
-  viewport.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); step(1); }
-    if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
-  });
-
-  layoutSlides();
-}
-
-// ============================================================
-// 4. KINETIC INLINE-IMAGE STATEMENT (SCROLL-SCRUB ILLUMINATION)
-// ============================================================
-function initKineticStatement() {
-  const block = document.getElementById("kineticWordsBlock");
-  if (!block) return;
-  const words = Array.from(block.querySelectorAll(".k-word"));
-
-  if (prefersReducedMotion()) {
-    words.forEach((w) => w.classList.add("is-lit"));
-    return;
-  }
-
-  const update = () => {
-    const rect = block.getBoundingClientRect();
-    const vh = window.innerHeight || 800;
-    const raw = (vh * 0.94 - rect.top) / Math.max(220, rect.height * 0.95);
-    const progress = Math.min(1, Math.max(0.28, raw));
-    const litCount = Math.ceil(progress * words.length);
-    words.forEach((w, idx) => w.classList.toggle("is-lit", idx < litCount));
-  };
-
-  window.addEventListener("scroll", update, { passive: true });
-  update();
-}
-
-// ============================================================
-// 5. CAPABILITIES SLIDING FROSTED CARDS OVER WORDMARK
-// ============================================================
-function initCapabilitiesDeck() {
-  const stage = document.getElementById("capabilities");
-  const row = document.getElementById("capCardsRow");
-  if (!stage || !row || prefersReducedMotion()) return;
-
-  const update = () => {
-    if (window.innerWidth <= 980) {
-      row.style.transform = "";
-      return;
-    }
-    const rect = stage.getBoundingClientRect();
-    const vh = window.innerHeight || 800;
-    if (rect.bottom > 0 && rect.top < vh) {
-      const p = (vh - rect.top) / (vh + rect.height);
-      const shift = (0.5 - p) * 44;
-      row.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0)`;
-    }
-  };
-
-  window.addEventListener("scroll", update, { passive: true });
-  update();
-}
-
-// ============================================================
-// 6. "LET'S COOK" ZOOM & CONTACT FORM INTERACTION
-// ============================================================
-function initCookContactStage() {
-  const sec = document.getElementById("contact");
-  const peekBtn = document.getElementById("toggleCookPeekBtn");
-  const form = document.getElementById("contactForm");
-  if (!sec) return;
-
-  peekBtn?.addEventListener("click", () => {
-    const on = !sec.classList.contains("is-unblurred");
-    sec.classList.toggle("is-unblurred", on);
-    peekBtn.textContent = on ? "Back to Form" : "Peek Scene";
-  });
-
-  form?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = document.getElementById("contactName")?.value?.trim() || "";
-    const email = document.getElementById("contactEmail")?.value?.trim() || "";
-    const msg = document.getElementById("contactMsg")?.value?.trim() || "";
-    const targetEmail = appState?.profile?.email || "hitensolanki1018@gmail.com";
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${name || "Visitor"}`);
-    const body = encodeURIComponent(`From: ${name} (${email})\n\n${msg}`);
-    showToast("Opening your email client with drafted message...");
-    window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
-  });
-}
-
-// ============================================================
-// FILTERABLE SHOWCASE GRID + HOVER ANIMATION LOOP
-// ============================================================
-function matchesFilter(project, filterId) {
-  if (filterId === "all") return true;
-  return project.category === filterId;
-}
-
 function getPlaceholderSvgArt(kind) {
   switch (kind) {
     case "godot":
@@ -1024,145 +778,383 @@ function getPlaceholderSvgArt(kind) {
   }
 }
 
-function renderShowcase(filterId = "all", useFlip = false) {
-  const grid = document.getElementById("showcaseGrid");
-  if (!grid || !appState) return;
+function initCylinderAmbientBackdrop() {
+  const canvas = document.getElementById("cylAmbientCanvas");
+  const sec = document.getElementById("cylinder-showcase");
+  if (!canvas || !sec || !canvas.getContext || prefersReducedMotion()) return;
 
-  const canAnimate = useFlip && !prefersReducedMotion() && typeof Element.prototype.animate === "function";
-  const prevBoxes = new Map();
-  if (canAnimate) {
-    grid.querySelectorAll(".project-card").forEach((el) => prevBoxes.set(el.dataset.id, el.getBoundingClientRect()));
-  }
+  const motes = Array.from({ length: 34 }, (_, i) => ({
+    x: (i * 0.6180339) % 1,
+    y: (i * 0.381966) % 1,
+    r: 1 + (i % 3) * 0.65,
+    vx: ((i % 2 === 0 ? 1 : -1) * (0.008 + (i % 4) * 0.004)),
+    vy: -(0.012 + (i % 5) * 0.004),
+    ember: i % 5 === 0
+  }));
 
-  const list = appState.projects.filter((p) => matchesFilter(p, filterId));
+  let last = performance.now();
+  const draw = (now) => {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    const w = sec.clientWidth || 1280;
+    const h = sec.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+    const ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, w, h);
 
-  grid.innerHTML = list
-    .map((p) => {
-      const pageHref = p.route ? esc(p.route) : `project/?id=${encodeURIComponent(p.id)}`;
-      const hasRealImage = Boolean(p.previewGif);
-      const hasPlay = Boolean(p.playUrl);
-      const playLabel = p.id === "ananta" ? "Enter Story" : p.category === "Games" ? "Play Game" : "Interactive";
-      const badgeText = hasRealImage
-        ? Array.isArray(p.screenshots) && p.screenshots.length > 1
-          ? `${p.screenshots.length} REAL FRAMES`
-          : "REAL ASSET"
-        : "MEDIA PLACEHOLDER";
+    for (const m of motes) {
+      m.x = (m.x + m.vx * dt + 1) % 1;
+      m.y = (m.y + m.vy * dt + 1) % 1;
+      ctx.fillStyle = m.ember ? "rgba(255, 85, 0, 0.36)" : "rgba(234, 234, 234, 0.16)";
+      ctx.beginPath();
+      ctx.arc(m.x * w, m.y * h, m.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
 
-      const visualInner = hasRealImage
-        ? `<img
-            src="${esc(p.previewGif)}"
-            alt="${esc(p.title)} visual"
-            class="card-media-img"
-            width="640"
-            height="360"
-          />`
-        : `<div class="card-placeholder-box" role="img" aria-label="${esc(p.placeholderTag || "Project media placeholder")}">
-            ${getPlaceholderSvgArt(p.placeholderKind)}
-            <div class="ph-copy-stack">
-              <span class="ph-slot-tag">${esc(p.placeholderTag || "[PROJECT HERO IMAGE]")}</span>
-              <span class="ph-sub">${esc(p.placeholderSub || "Visual preview pending upload")}</span>
+    window.requestAnimationFrame(draw);
+  };
+  window.requestAnimationFrame(draw);
+}
+
+function initCylinderShowcase() {
+  const viewport = document.getElementById("cylViewport");
+  const track = document.getElementById("cylTrack");
+  const dotsWrap = document.getElementById("cylDots");
+  const counterEl = document.getElementById("cylCounter");
+  const activeTitleNote = document.getElementById("cylActiveTitleNote");
+  const openCurrentLink = document.getElementById("cylOpenCurrentLink");
+  const prevBtn = document.getElementById("cylPrevBtn");
+  const nextBtn = document.getElementById("cylNextBtn");
+  const filterBar = document.getElementById("cylFilterBar");
+  if (!viewport || !track || !appState?.projects?.length) return;
+
+  let filteredList = appState.projects.slice();
+  let targetIdx = 0;
+  let smoothPos = 0;
+  let slides = [];
+  let dotBtns = [];
+  let tilt = { curX: 0, curY: 0, targetX: 0, targetY: 0 };
+
+  const shortestDelta = (from, to, len) => {
+    let d = from - to;
+    if (len <= 1) return 0;
+    while (d > len / 2) d -= len;
+    while (d < -len / 2) d += len;
+    return d;
+  };
+
+  const updateMetaUI = () => {
+    const total = filteredList.length;
+    const active = ((targetIdx % total) + total) % total;
+    const item = filteredList[active];
+    dotBtns.forEach((b, i) => b.classList.toggle("active", i === active));
+    if (counterEl) {
+      counterEl.textContent = `${String(active + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+    }
+    if (activeTitleNote && item) {
+      activeTitleNote.textContent = item.title;
+    }
+    if (openCurrentLink && item) {
+      openCurrentLink.href = item.route || `project/?id=${encodeURIComponent(item.id)}`;
+    }
+  };
+
+  const renderSlidesForFilter = (filterId) => {
+    filteredList = appState.projects.filter((p) => (filterId === "all" ? true : p.category === filterId));
+    if (filteredList.length === 0) filteredList = appState.projects.slice();
+    cylinderIdx = 0;
+    targetIdx = 0;
+    smoothPos = 0;
+
+    track.innerHTML = filteredList
+      .map((p) => {
+        const href = p.route ? esc(p.route) : `project/?id=${encodeURIComponent(p.id)}`;
+        const bgVisual = p.previewGif
+          ? `<img src="${esc(p.previewGif)}" alt="${esc(p.title)} background preview" class="cyl-slide-media" />`
+          : `<div class="cyl-slide-media" style="background: radial-gradient(circle at 50% 42%, rgba(255, 85, 0, 0.22), #111115 74%); display:flex; align-items:center; justify-content:center; color:rgba(255,124,58,0.38);">${getPlaceholderSvgArt(p.placeholderKind)}</div>`;
+
+        const chips = (p.stack || []).slice(0, 4).map((t) => `<span class="cyl-chip-plain">${esc(t)}</span>`).join("");
+        const actionSecondary = p.repoUrl
+          ? `<a href="${esc(p.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Code</a>`
+          : "";
+
+        return `
+          <article class="cyl-slide" data-cyl-url="${href}">
+            ${bgVisual}
+            <div class="cyl-slide-scrim">
+              <span class="cyl-slide-cat">${esc(p.categoryTag || p.category)}</span>
+              <h3 class="cyl-slide-title">${esc(p.title)}</h3>
+              <p class="cyl-slide-hook">${esc(p.hook)}</p>
+              <div class="cyl-slide-stack">${chips}</div>
+              <div class="footer-actions">
+                <a href="${href}" class="btn btn-primary btn-sm">VIEW PROJECT ↗</a>
+                ${actionSecondary}
+              </div>
             </div>
-          </div>`;
+          </article>`;
+      })
+      .join("");
 
-      return `
-      <article class="project-card" data-id="${esc(p.id)}" data-route="${pageHref}">
-        <a href="${pageHref}" class="card-media-box" aria-label="Open ${esc(p.title)} dedicated page">
-          ${visualInner}
-          <span class="card-cat-tag">${esc(p.categoryTag || p.category)}</span>
-          <span class="card-hover-flag">${badgeText}</span>
-        </a>
+    if (dotsWrap) {
+      dotsWrap.innerHTML = filteredList
+        .map(
+          (p, idx) =>
+            `<button type="button" class="cyl-dot-btn ${idx === 0 ? "active" : ""}" data-cyl-idx="${idx}" aria-label="Show ${esc(p.title)}"></button>`
+        )
+        .join("");
+    }
 
-        <div class="card-content">
-          <h3 class="card-title"><a href="${pageHref}" class="card-title-link">${esc(p.title)}</a></h3>
-          <p class="card-hook">${esc(p.hook)}</p>
+    slides = Array.from(track.querySelectorAll(".cyl-slide"));
+    dotBtns = dotsWrap ? Array.from(dotsWrap.querySelectorAll(".cyl-dot-btn")) : [];
+    updateMetaUI();
+  };
 
-          <div class="stack-row">
-            ${(p.stack || []).slice(0, 4).map((t) => `<span class="stack-chip">${esc(t)}</span>`).join("")}
-          </div>
+  const applyPositions = () => {
+    const total = filteredList.length;
+    if (total === 0) return;
 
-          <div class="card-footer-actions">
-            <div class="card-direct-links">
-              ${
-                hasPlay
-                  ? `<a href="${esc(p.playUrl)}" class="btn btn-primary btn-sm card-action-link">
-                      ${iconSvg("play", 14)}
-                      <span>${playLabel}</span>
-                    </a>`
-                  : ""
-              }
-              ${
-                p.repoUrl
-                  ? `<a href="${esc(p.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm card-action-link">
-                      ${iconSvg("code", 14)}
-                      <span>Code</span>
-                    </a>`
-                  : ""
-              }
-            </div>
+    tilt.curX += (tilt.targetX - tilt.curX) * 0.1;
+    tilt.curY += (tilt.targetY - tilt.curY) * 0.1;
 
-            <a href="${pageHref}" class="card-inspect-btn">
-              <span>${p.id === "ananta" ? "Enter Story" : "Open Page"}</span>
-              ${iconSvg("arrowRight", 14)}
-            </a>
-          </div>
-        </div>
-      </article>
-    `;
-    })
-    .join("");
+    slides.forEach((slide, i) => {
+      const delta = shortestDelta(i, smoothPos, total);
+      const abs = Math.abs(delta);
+      const visible = total === 1 ? abs < 0.6 : abs <= 2.3;
+      const rotX = -delta * 27 + (abs < 0.5 ? tilt.curY : 0);
+      const rotY = abs < 0.5 ? tilt.curX : 0;
+      const tz = -abs * 135;
+      const ty = delta * 245;
+      const sc = Math.max(0.7, 1 - abs * 0.15);
 
-  if (canAnimate) {
-    grid.querySelectorAll(".project-card").forEach((card, i) => {
-      const old = prevBoxes.get(card.dataset.id);
-      const next = card.getBoundingClientRect();
-      if (old) {
-        const dx = old.left - next.left;
-        const dy = old.top - next.top;
-        if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
-          card.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: "translate(0,0)" }], {
-            duration: 280,
-            easing: "cubic-bezier(0.16, 1, 0.3, 1)"
-          });
-        }
-      } else {
-        card.animate([{ opacity: 0.65, transform: "translateY(8px)" }, { opacity: 1, transform: "translate(0,0)" }], {
-          duration: 240,
-          delay: Math.min(i * 30, 120),
-          easing: "cubic-bezier(0.16, 1, 0.3, 1)",
-          fill: "backwards"
-        });
-      }
+      slide.style.transform = `translate3d(0, ${ty.toFixed(1)}px, ${tz.toFixed(1)}px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+      slide.style.opacity = visible ? String(Math.max(0.18, 1 - abs * 0.36).toFixed(2)) : "0";
+      slide.style.zIndex = String(10 - Math.round(abs));
+      slide.style.pointerEvents = abs < 0.45 ? "auto" : "none";
+      slide.classList.toggle("is-center", abs < 0.45);
     });
+  };
+
+  const tickBarrel = () => {
+    const total = filteredList.length;
+    if (total > 0) {
+      if (prefersReducedMotion()) {
+        smoothPos = targetIdx;
+      } else {
+        const diff = shortestDelta(targetIdx, smoothPos, total);
+        smoothPos += diff * 0.16;
+        if (Math.abs(diff) < 0.002) smoothPos = targetIdx;
+      }
+      applyPositions();
+    }
+    window.requestAnimationFrame(tickBarrel);
+  };
+
+  const step = (dir) => {
+    const total = filteredList.length;
+    if (total <= 1) return;
+    targetIdx = (targetIdx + dir + total) % total;
+    cylinderIdx = targetIdx;
+    updateMetaUI();
+  };
+
+  prevBtn?.addEventListener("click", () => step(-1));
+  nextBtn?.addEventListener("click", () => step(1));
+
+  dotsWrap?.addEventListener("click", (e) => {
+    const b = e.target.closest(".cyl-dot-btn");
+    if (!b) return;
+    targetIdx = Number(b.dataset.cylIdx || 0);
+    cylinderIdx = targetIdx;
+    updateMetaUI();
+  });
+
+  filterBar?.addEventListener("click", (e) => {
+    const btn = e.target.closest(".filter-tab");
+    if (!btn || btn.classList.contains("active")) return;
+    filterBar.querySelectorAll(".filter-tab").forEach((b) => {
+      const on = b === btn;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    renderSlidesForFilter(btn.dataset.filter || "all");
+  });
+
+  viewport.addEventListener("mousemove", (e) => {
+    const r = viewport.getBoundingClientRect();
+    tilt.targetX = (((e.clientX - r.left) / Math.max(1, r.width)) - 0.5) * 6;
+    tilt.targetY = -(((e.clientY - r.top) / Math.max(1, r.height)) - 0.5) * 4.5;
+  });
+
+  viewport.addEventListener("mouseleave", () => {
+    tilt.targetX = 0;
+    tilt.targetY = 0;
+  });
+
+  // Wheel rotation inside drum (releases cleanly at top/bottom bounds so page never traps scroll)
+  let wheelLock = false;
+  viewport.addEventListener(
+    "wheel",
+    (e) => {
+      if (filteredList.length <= 1 || Math.abs(e.deltaY) < 12) return;
+      const down = e.deltaY > 0;
+      if ((down && targetIdx < filteredList.length - 1) || (!down && targetIdx > 0)) {
+        e.preventDefault();
+        if (wheelLock) return;
+        wheelLock = true;
+        step(down ? 1 : -1);
+        window.setTimeout(() => { wheelLock = false; }, 260);
+      }
+    },
+    { passive: false }
+  );
+
+  let dragStartY = null;
+  viewport.addEventListener("pointerdown", (e) => { dragStartY = e.clientY; });
+  viewport.addEventListener("pointerup", (e) => {
+    if (dragStartY === null) return;
+    const dy = e.clientY - dragStartY;
+    dragStartY = null;
+    if (Math.abs(dy) > 36) step(dy < 0 ? 1 : -1);
+  });
+
+  viewport.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+  });
+
+  renderSlidesForFilter("all");
+  window.requestAnimationFrame(tickBarrel);
+}
+
+// ============================================================
+// 4 & 5. UNIFIED 60FPS SCROLL LERP CHOREOGRAPHY
+// (Hero Wordmark, Kinetic Inline Statement, Capabilities Slide, Let's Cook Split)
+// ============================================================
+function initEditorialChoreography() {
+  const wordmark = document.getElementById("heroWordmarkBleed");
+  const indexCounter = document.getElementById("heroIndexCounter");
+  const kineticBlock = document.getElementById("kineticWordsBlock");
+  const words = kineticBlock ? Array.from(kineticBlock.querySelectorAll(".k-word")) : [];
+  const pills = kineticBlock ? Array.from(kineticBlock.querySelectorAll(".k-inline-pill")) : [];
+  const capStage = document.getElementById("capabilities");
+  const capBg = document.getElementById("capBgWord");
+  const capRow = document.getElementById("capCardsRow");
+  const cookSec = document.getElementById("contact");
+  const cookLeft = document.getElementById("cookWordLeft");
+  const cookRight = document.getElementById("cookWordRight");
+
+  const reduced = prefersReducedMotion();
+  if (reduced) {
+    words.forEach((w) => w.classList.add("is-lit"));
+    return;
   }
 
-  grid.querySelectorAll(".project-card").forEach((card) => {
-    const p = appState.projects.find((item) => item.id === card.dataset.id);
-    if (!p) return;
+  let curHero = 0;
+  let curKinetic = 0.25;
+  let curCap = 0.5;
+  let curCook = 0;
 
-    if (p.screenshots && p.screenshots.length > 1 && !prefersReducedMotion()) {
-      let cycleTimer = null;
-      let frameIdx = 0;
-      const img = card.querySelector(".card-media-img");
+  const tick = () => {
+    const sy = window.scrollY || 0;
+    const vh = window.innerHeight || 860;
 
-      card.addEventListener("mouseenter", () => {
-        cycleTimer = setInterval(() => {
-          frameIdx = (frameIdx + 1) % p.screenshots.length;
-          if (img) img.src = p.screenshots[frameIdx];
-        }, 900);
+    // A. Hero wordmark — gently expands spacing & translates downward (never collides with game above!)
+    if (wordmark) {
+      const targetHero = Math.min(1, sy / 540);
+      curHero += (targetHero - curHero) * 0.14;
+      wordmark.style.transform = `translate3d(0, ${(curHero * 16).toFixed(1)}px, 0) scale(${(1 - curHero * 0.035).toFixed(3)})`;
+      wordmark.style.letterSpacing = `${(-0.045 + curHero * 0.06).toFixed(4)}em`;
+    }
+
+    if (indexCounter && appState?.projects?.length) {
+      const stepIdx = Math.min(appState.projects.length, 1 + Math.floor(sy / 420));
+      indexCounter.textContent = `${String(stepIdx).padStart(2, "0")} — ${String(appState.projects.length).padStart(2, "0")}`;
+    }
+
+    // B. Kinetic statement smooth wave illumination & inline pill tilt
+    if (kineticBlock && words.length > 0) {
+      const r = kineticBlock.getBoundingClientRect();
+      const targetK = Math.min(1, Math.max(0.18, (vh * 0.92 - r.top) / Math.max(240, r.height * 0.95)));
+      curKinetic += (targetK - curKinetic) * 0.14;
+      const litCount = curKinetic * words.length;
+      words.forEach((w, idx) => {
+        const on = idx < litCount;
+        w.classList.toggle("is-lit", on);
+        const lift = on ? 0 : Math.min(6, (idx - litCount + 1) * 2.5);
+        w.style.transform = `translate3d(0, ${lift.toFixed(1)}px, 0)`;
       });
-      card.addEventListener("mouseleave", () => {
-        if (cycleTimer) clearInterval(cycleTimer);
-        cycleTimer = null;
-        frameIdx = 0;
-        if (img) img.src = p.previewGif;
+      pills.forEach((p, idx) => {
+        const rot = ((idx % 2 === 0 ? -1 : 1) * (1 - curKinetic) * 5).toFixed(2);
+        const sc = (0.94 + curKinetic * 0.08).toFixed(3);
+        p.style.transform = `translateY(-0.08em) rotate(${rot}deg) scale(${sc})`;
       });
     }
 
-    card.addEventListener("click", (e) => {
-      if (e.target.closest("a")) return;
-      if (window.getSelection && window.getSelection().toString().length > 0) return;
-      window.location.href = p.route ? p.route : `project/?id=${encodeURIComponent(p.id)}`;
-    });
+    // C. Capabilities sticky/scroll horizontal card glide across giant CAPABILITIES wordmark
+    if (capStage && capRow) {
+      if (window.innerWidth <= 980) {
+        capRow.style.transform = "";
+        if (capBg) capBg.style.transform = "";
+      } else {
+        const r = capStage.getBoundingClientRect();
+        const targetCap = Math.min(1, Math.max(0, (vh - r.top) / Math.max(1, vh + r.height)));
+        curCap += (targetCap - curCap) * 0.14;
+        const cardShift = (0.5 - curCap) * 340;
+        const bgShift = (curCap - 0.5) * 90;
+        capRow.style.transform = `translate3d(${cardShift.toFixed(1)}px, 0, 0)`;
+        if (capBg) {
+          capBg.style.transform = `translate3d(${bgShift.toFixed(1)}px, 0, 0)`;
+        }
+      }
+    }
+
+    // D. "LET'S COOK" pure typographic split expansion
+    if (cookSec) {
+      const r = cookSec.getBoundingClientRect();
+      const inView = r.top < vh * 0.85 && r.bottom > 0;
+      cookSec.classList.toggle("is-in-view", inView);
+      const targetCook = Math.min(1, Math.max(0, (vh - r.top) / Math.max(1, vh + r.height)));
+      curCook += (targetCook - curCook) * 0.12;
+      const splitPx = curCook * 56;
+      if (cookLeft) cookLeft.style.transform = `translate3d(${(-splitPx).toFixed(1)}px, 0, 0)`;
+      if (cookRight) cookRight.style.transform = `translate3d(${splitPx.toFixed(1)}px, 0, 0)`;
+    }
+
+    window.requestAnimationFrame(tick);
+  };
+
+  window.requestAnimationFrame(tick);
+}
+
+// ============================================================
+// 6. CONTACT SPOTLIGHT + MAILTO FORM (ZERO PEOPLE BACKDROP)
+// ============================================================
+function initCookContactStage() {
+  const sec = document.getElementById("contact");
+  const form = document.getElementById("contactForm");
+  if (!sec) return;
+
+  sec.addEventListener("mousemove", (e) => {
+    const r = sec.getBoundingClientRect();
+    const xPct = (((e.clientX - r.left) / Math.max(1, r.width)) * 100).toFixed(1);
+    const yPct = (((e.clientY - r.top) / Math.max(1, r.height)) * 100).toFixed(1);
+    sec.style.setProperty("--cook-mx", `${xPct}%`);
+    sec.style.setProperty("--cook-my", `${yPct}%`);
+  });
+
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("contactName")?.value?.trim() || "";
+    const email = document.getElementById("contactEmail")?.value?.trim() || "";
+    const msg = document.getElementById("contactMsg")?.value?.trim() || "";
+    const targetEmail = appState?.profile?.email || "hitensolanki1018@gmail.com";
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${name || "Visitor"}`);
+    const body = encodeURIComponent(`From: ${name} (${email})\n\n${msg}`);
+    showToast("Opening your email client with drafted message...");
+    window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
   });
 }
 
@@ -1258,7 +1250,7 @@ async function fetchGithubActivity(username, fallbackUrl) {
     const repos = await res.json();
 
     if (!Array.isArray(repos) || repos.length === 0) {
-      container.innerHTML = `<div class="repo-meta-line">No public repositories returned. <a href="${esc(fallbackUrl)}" target="_blank" rel="noopener noreferrer" class="repo-name-link">Open GitHub Profile</a></div>`;
+      container.innerHTML = `<a href="${esc(fallbackUrl)}" target="_blank" rel="noopener noreferrer" class="github-mini-pill">Open GitHub Profile</a>`;
       return;
     }
 
@@ -1267,19 +1259,18 @@ async function fetchGithubActivity(username, fallbackUrl) {
         const date = r.pushed_at ? r.pushed_at.slice(0, 10) : "Recent";
         const lang = r.language || "Code";
         return `
-        <div class="repo-feed-row">
-          <a href="${esc(r.html_url)}" target="_blank" rel="noopener noreferrer" class="repo-name-link">${esc(r.name)}</a>
-          <span class="repo-meta-line">${esc(lang)} · Updated ${esc(date)}</span>
-        </div>
+        <a href="${esc(r.html_url)}" target="_blank" rel="noopener noreferrer" class="github-mini-pill">
+          <span>${esc(r.name)}</span>
+          <span style="color: var(--ink-muted);">· ${esc(lang)} · ${esc(date)}</span>
+        </a>
       `;
       })
       .join("");
   } catch {
     container.innerHTML = `
-      <div class="repo-feed-row">
-        <a href="${esc(fallbackUrl)}" target="_blank" rel="noopener noreferrer" class="repo-name-link">${esc(fallbackUrl)}</a>
-        <span class="repo-meta-line">Live GitHub REST sync paused offline or rate-limited. Visit profile directly for commits.</span>
-      </div>
+      <a href="${esc(fallbackUrl)}" target="_blank" rel="noopener noreferrer" class="github-mini-pill">
+        github.com/${esc(username)}
+      </a>
     `;
   }
 }
@@ -1297,20 +1288,6 @@ function showToast(text) {
 }
 
 function wireEvents() {
-  const filterBar = document.getElementById("filterBar");
-  if (filterBar) {
-    filterBar.addEventListener("click", (e) => {
-      const btn = e.target.closest(".filter-tab");
-      if (!btn || btn.classList.contains("active")) return;
-      filterBar.querySelectorAll(".filter-tab").forEach((b) => {
-        const on = b === btn;
-        b.classList.toggle("active", on);
-        b.setAttribute("aria-pressed", on ? "true" : "false");
-      });
-      renderShowcase(btn.dataset.filter, true);
-    });
-  }
-
   document.getElementById("copyEmailBtn")?.addEventListener("click", () => {
     const email = appState.profile.email;
     if (navigator.clipboard && navigator.clipboard.writeText) {

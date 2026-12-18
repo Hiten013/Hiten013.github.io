@@ -677,10 +677,25 @@
       state.camY += (targetCamY - state.camY) * lerp;
     }
 
+    function syncCanvasResolution() {
+      const rect = canvas.getBoundingClientRect();
+      if (!rect || rect.width < 120 || rect.height < 60) return;
+      const dpr = Math.max(2, Math.min(window.devicePixelRatio || 1, 2.5));
+      const aspect = rect.width / Math.max(1, rect.height);
+      const targetW = Math.min(1920, Math.max(960, Math.round(rect.width * dpr)));
+      const targetH = Math.min(1080, Math.max(448, Math.round(targetW / aspect)));
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
+    }
+
     function renderFrame() {
+      syncCanvasResolution();
       const w = canvas.width;
       const h = canvas.height;
-      const z = state.camZoom;
+      const uiScale = Math.max(1, w / 480);
+      const z = state.camZoom * uiScale;
       const vw = w / z;
       const vh = h / z;
       const left = state.camX - vw / 2;
@@ -699,7 +714,9 @@
       ctx.translate(-left, -top);
 
       // 1. Pre-rendered Sunset Sky / Ocean Bg layer
+      ctx.imageSmoothingEnabled = true;
       ctx.drawImage(sprites.bg, level.bg.originPx[0], level.bg.originPx[1]);
+      ctx.imageSmoothingEnabled = false;
 
       // 2. Visible Foreground Layer 1 Tiles
       const minTx = Math.floor(left / 16) - 1;
@@ -722,6 +739,7 @@
       }
 
       // 4. World Labels & Scoreboard (PixelOperator8)
+      ctx.imageSmoothingEnabled = true;
       const labelFont = "PixelOperator8Game, 'JetBrains Mono', monospace";
       ctx.textBaseline = "top";
       ctx.textAlign = "left";
@@ -747,6 +765,7 @@
         ctx.fillStyle = state.score > 15 ? "#00E676" : "#EAEAEA";
         ctx.fillText(line, level.scoreLabel.x, sy);
       });
+      ctx.imageSmoothingEnabled = false;
 
       // 5. Spinning Coins (12 fps)
       const coinIdx = Math.floor(state.simTime * 12) % 12;
@@ -791,21 +810,24 @@
       ctx.restore();
       ctx.restore();
 
-      // Compact diegetic HUD pill inside top-right corner of game viewport
+      // Compact diegetic HUD pill scaled cleanly to HiDPI backing canvas
       const hudText = state.deadTimer > 0
         ? "RESPAWNING..."
         : `COINS ${state.score}/${level.coins.length}${state.score > 15 ? " · GOAL REACHED" : ""}`;
-      ctx.font = "600 11px 'JetBrains Mono', monospace";
+      const padS = Math.max(1, w / 640);
+      ctx.font = `600 ${Math.round(12 * padS)}px 'JetBrains Mono', monospace`;
       const tw = ctx.measureText(hudText).width;
-      ctx.fillStyle = "rgba(17, 17, 20, 0.84)";
-      ctx.fillRect(w - tw - 22, 8, tw + 14, 22);
+      const boxH = Math.round(24 * padS);
+      const boxM = Math.round(10 * padS);
+      ctx.fillStyle = "rgba(17, 17, 20, 0.86)";
+      ctx.fillRect(w - tw - boxM - Math.round(16 * padS), boxM, tw + Math.round(16 * padS), boxH);
       ctx.strokeStyle = state.score > 15 ? "#00E676" : "#2A2A2A";
-      ctx.lineWidth = 1;
-      ctx.strokeRect(w - tw - 22, 8, tw + 14, 22);
+      ctx.lineWidth = Math.max(1, Math.round(padS));
+      ctx.strokeRect(w - tw - boxM - Math.round(16 * padS), boxM, tw + Math.round(16 * padS), boxH);
       ctx.fillStyle = state.score > 15 ? "#00E676" : "#EAEAEA";
       ctx.textAlign = "right";
       ctx.textBaseline = "middle";
-      ctx.fillText(hudText, w - 15, 19);
+      ctx.fillText(hudText, w - boxM - Math.round(8 * padS), boxM + boxH / 2);
 
       if (stateLabel) {
         const mode = state.deadTimer > 0
