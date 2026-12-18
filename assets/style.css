@@ -138,13 +138,6 @@
   font-display: swap;
   src: url("fonts/cormorant-italic.woff2") format("woff2");
 }
-@font-face {
-  font-family: "Inter";
-  font-style: normal;
-  font-weight: 300 600;
-  font-display: swap;
-  src: url("fonts/inter-var.woff2") format("woff2");
-}
 
 @font-face {
   font-family: "JetBrains Mono";
@@ -2307,7 +2300,7 @@ body.video-home {
   --vp-display: "Anton", "Oswald", sans-serif;
   --vp-cond: "Oswald", "Anton", sans-serif;
   --vp-serif: "Cormorant Garamond", Georgia, serif;
-  --vp-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --vp-sans: "Karla", -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: var(--vp-paper);
   color: var(--vp-ink);
   font-family: var(--vp-sans);

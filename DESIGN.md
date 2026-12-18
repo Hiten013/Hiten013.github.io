@@ -105,7 +105,7 @@ typography:
     fontWeight: 700
     lineHeight: 1.12
   editorialBody:
-    fontFamily: "Inter, -apple-system, BlinkMacSystemFont, sans-serif"
+    fontFamily: "Karla, -apple-system, BlinkMacSystemFont, sans-serif"
     fontSize: "0.9375rem"
     fontWeight: 400
     lineHeight: 1.55
