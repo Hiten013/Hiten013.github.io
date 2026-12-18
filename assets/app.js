@@ -1,24 +1,22 @@
 /**
- * Hiten Solanki — Dark Studio / Indie Cartridge Portfolio
- * Preserves the #111111 + #EAEAEA + #FF5500 palette while upgrading the homepage with:
- * Blinking Eyes Preloader, Tilted Hero Collage + Dot-Matrix Dissolve, Vertical WORK Pill,
- * 3D Curved Cylindrical Project Showcase, Kinetic Inline-Image Statement, Frosted Capabilities Deck,
- * "LET'S COOK" Blurred Photo Contact Overlay, Playable Godot 2D Cartridge, Filter Grid & GitHub Feed.
+ * Hiten Solanki — Exact Editorial Motion Portfolio (Matched to here.mp4)
+ * Stages:
+ * 1. Blinking Eyes Preloader (#030304 -> aperture wipe)
+ * 2. Light Stone Paper Hero (#EAE8E3): 4-Photo Collage + Hover Wave-Dot Dissolve + Giant Cropped Wordmark + WORK Pill Zoom Portal
+ * 3. Pure Obsidian 3D Curved Cylindrical Drum Showcase (#040405): Scroll-linked barrel + Filter Tabs + Direct Godot 2D Modal + Veil Fade
+ * 4. Kinetic Inline-Image Statement (#EAE8E3): Staggered Light/Bold Condensed Type Illuminating on Scroll
+ * 5. Sticky SERVICES Wordmark + Sliding Frosted Glass Cards (#EAE8E3)
+ * 6. "LET'S COOK" Center Image Zoom -> Blurred Studio Backdrop + GET IN TOUCH Underline Form + GitHub Commits
+ * 7. Rounded Light Paper Footer + Serif Tagline + Giant Edge-Cropped HITEN Wordmark
  */
 
-const iconSvg = (name, size = 18) => {
+const iconSvg = (name, size = 16) => {
   const paths = {
     arrowRight: `<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>`,
     arrowLeft: `<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>`,
-    close: `<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>`,
     copy: `<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>`,
     play: `<polygon points="6 4 20 12 6 20 6 4"/>`,
-    code: `<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>`,
-    menu: `<line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>`,
-    terminal: `<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>`,
-    award: `<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>`,
-    cpu: `<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/>`,
-    youtube: `<path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/>`
+    code: `<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>`
   };
   return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || ""}</svg>`;
 };
@@ -39,7 +37,8 @@ const CATEGORY_TABS = [
 
 let appState = null;
 let toastTimer = null;
-let cylinderIdx = 0;
+let godotModalMounted = false;
+let barrelController = null;
 
 // ============================================================
 // DATA LOADER
@@ -62,50 +61,16 @@ function getInitialPortfolioData() {
 async function fetchRemotePortfolioData() {
   let data = null;
   try {
-    const res = await fetch("./data/projects.json?v=13.0", { cache: "no-store" });
-    if (res.ok) {
-      data = await res.json();
-    }
+    const res = await fetch("./data/projects.json?v=14.0", { cache: "no-store" });
+    if (res.ok) data = await res.json();
   } catch {
-    /* offline fallback handled seamlessly */
+    /* keep synchronous fallback */
   }
-
-  const savedFb = (() => {
-    try {
-      const s = window.localStorage.getItem("hiten_firebase_config");
-      return s ? JSON.parse(s) : null;
-    } catch {
-      return null;
-    }
-  })();
-
-  const fbConfig = data?.profile?.firebaseConfig || savedFb;
-  if (fbConfig && fbConfig.projectId) {
-    try {
-      const docUrl = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(
-        fbConfig.projectId
-      )}/databases/(default)/documents/portfolio/main`;
-      const fbRes = await fetch(docUrl);
-      if (fbRes.ok) {
-        const doc = await fbRes.json();
-        const jsonStr = doc.fields?.payloadJson?.stringValue;
-        if (jsonStr) {
-          const cloudData = JSON.parse(jsonStr);
-          if (cloudData && Array.isArray(cloudData.projects)) {
-            data = cloudData;
-          }
-        }
-      }
-    } catch {
-      /* keep JSON data */
-    }
-  }
-
   return data;
 }
 
 // ============================================================
-// RENDER HOMEPAGE SHELL
+// MAIN SHELL RENDER
 // ============================================================
 function renderPortfolioShell() {
   const root = document.getElementById("root");
@@ -122,348 +87,305 @@ function renderPortfolioShell() {
   })();
 
   root.innerHTML = `
-    <div class="studio-shell">
+    <div class="vh-shell">
       ${
         shouldPlayIntro
           ? `
-      <div class="eyes-preloader" id="eyesPreloader" role="dialog" aria-label="Intro animation — click to skip">
-        <svg class="eyes-svg" viewBox="0 0 260 96" aria-hidden="true">
-          <g class="eye-lid">
-            <path d="M16 48 Q64 10 112 48 Q64 86 16 48 Z" fill="#EAEAEA" stroke="#EAEAEA" stroke-width="2"/>
-            <g class="eye-pupil">
-              <circle cx="64" cy="48" r="15" fill="#111111"/>
-              <circle cx="69" cy="43" r="4" fill="#EAEAEA"/>
-              <circle cx="57" cy="52" r="2.2" fill="#FF5500"/>
+      <div class="vh-eyes-preloader" id="eyesPreloader" role="dialog" aria-label="Intro animation — click to skip">
+        <svg class="vh-eyes-svg" viewBox="0 0 280 96" aria-hidden="true">
+          <g class="vh-eye-lid">
+            <path d="M12 48 Q66 8 122 48 Q66 88 12 48 Z" fill="#FFFFFF" />
+            <g class="vh-eye-pupil">
+              <circle cx="67" cy="48" r="17" fill="#08080A"/>
+              <circle cx="72" cy="42" r="4" fill="#FFFFFF"/>
             </g>
           </g>
-          <g class="eye-lid">
-            <path d="M148 48 Q196 10 244 48 Q196 86 148 48 Z" fill="#EAEAEA" stroke="#EAEAEA" stroke-width="2"/>
-            <g class="eye-pupil">
-              <circle cx="196" cy="48" r="15" fill="#111111"/>
-              <circle cx="201" cy="43" r="4" fill="#EAEAEA"/>
-              <circle cx="189" cy="52" r="2.2" fill="#FF5500"/>
+          <g class="vh-eye-lid">
+            <path d="M158 48 Q212 8 268 48 Q212 88 158 48 Z" fill="#FFFFFF" />
+            <g class="vh-eye-pupil">
+              <circle cx="213" cy="48" r="17" fill="#08080A"/>
+              <circle cx="218" cy="42" r="4" fill="#FFFFFF"/>
             </g>
           </g>
         </svg>
-        <span class="preloader-skip-hint">Click anywhere to skip</span>
+        <span class="vh-skip-hint">Click anywhere to skip</span>
       </div>`
           : ""
       }
 
-      <header class="site-header">
-        <div class="wrap">
-          <a href="#top" class="brand-mark">${esc(profile.handle)}</a>
+      <!-- STAGE 1 & 2: WARM PAPER HERO -> PORTAL PILL ZOOM -->
+      <section class="vh-hero-runway" id="heroRunway" aria-label="Introduction and hero showcase">
+        <div class="vh-hero-sticky">
+          <header class="vh-top-bar" id="vhTopBar">
+            <span class="vh-brand-micro">HITEN // ${String(projects.length).padStart(2, "0")}</span>
+            <nav class="vh-top-links" aria-label="Primary links">
+              <a href="${esc(profile.githubUrl)}" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="${esc(profile.youtubeUrl)}" target="_blank" rel="noopener noreferrer">YouTube</a>
+              <a href="#contact">Contact</a>
+              <button type="button" id="openGodotQuickBtn" style="font-size:0.8125rem;color:var(--vp-ink);font-weight:500;">Play 2D ↗</button>
+            </nav>
+          </header>
 
-          <nav class="nav-pill-dock" id="mainNav" aria-label="Primary navigation">
-            <a href="#cylinder-showcase" class="active" data-nav="work">
-              <span class="nav-dot" aria-hidden="true"></span>
-              <span>Work</span>
-            </a>
-            <a href="#kinetic-statement" data-nav="story">Story</a>
-            <a href="#capabilities" data-nav="capabilities">Capabilities</a>
-            <a href="#contact" data-nav="contact">Contact</a>
-          </nav>
+          <div class="vh-hero-center-stage">
+            <div class="vh-hero-center-inner" id="vhHeroCenterInner">
+              <span class="vh-hero-micro-left" aria-hidden="true">SCROLL TO EXPLORE THE FRAMES</span>
 
-          <div class="header-cta-group">
-            <a href="${esc(profile.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
-              ${iconSvg("code", 15)}
-              <span>GitHub</span>
-            </a>
-            <button
-              type="button"
-              class="menu-toggle"
-              id="menuToggle"
-              aria-label="Toggle menu"
-              aria-expanded="false"
-              aria-controls="mainNav"
-            >
-              ${iconSvg("menu", 20)}
-            </button>
+              <div class="vh-portrait-wrap" id="heroPortraitBox">
+                <svg class="vh-portrait-brackets" viewBox="0 0 368 368" fill="none" aria-hidden="true">
+                  <rect x="6" y="180" width="96" height="96" stroke="rgba(20,20,20,0.22)" stroke-width="1"/>
+                  <rect x="148" y="218" width="92" height="92" stroke="rgba(20,20,20,0.18)" stroke-width="1"/>
+                  <rect x="262" y="196" width="98" height="98" stroke="rgba(20,20,20,0.22)" stroke-width="1"/>
+                </svg>
+
+                <div class="vh-portrait-box">
+                  <img
+                    src="assets/images/profile/hero-portrait.jpg"
+                    alt="Hiten Solanki four-exposure stone-paper portrait collage"
+                    class="vh-portrait-img"
+                    id="heroPortraitImg"
+                    width="960"
+                    height="960"
+                  />
+                  <canvas class="vh-portrait-wave-canvas" id="heroPortraitDots" aria-hidden="true"></canvas>
+                </div>
+              </div>
+
+              <span class="vh-hero-index-right" id="vhHeroIndex" aria-hidden="true">01 — ${String(projects.length).padStart(2, "0")}</span>
+            </div>
           </div>
+
+          <div class="vh-hero-wordmark-stage">
+            <h1 class="vh-giant-wordmark" id="heroWordmarkBleed" aria-label="Hiten Solanki">HITEN</h1>
+          </div>
+
+          <a
+            href="#cylinder-showcase"
+            class="vh-portal-pill"
+            id="heroPortalPill"
+            aria-label="Scroll or jump to 3D Selected Work Showcase"
+          >
+            <span class="vh-portal-pill-letters" id="heroPillLetters" aria-hidden="true">
+              <span>W</span>
+              <span>O</span>
+              <span>R</span>
+              <span>K</span>
+            </span>
+          </a>
         </div>
-      </header>
+      </section>
 
       <main id="main-content">
-        <!-- HERO: DARK STUDIO 4-PHOTO COLLAGE + DOT MESH + GODOT PLAYABLE CARTRIDGE -->
-        <section class="hero-fluted-stage hero-editorial-wrap ${shouldPlayIntro ? "" : "is-entered"}" id="top">
-          <canvas class="hero-flute-canvas" id="heroFluteCanvas" aria-hidden="true"></canvas>
-          <div class="wrap">
-            <div class="hero-top-grid">
-              <div class="hero-left">
-                <div class="status-badge">
-                  <span class="status-dot" aria-hidden="true"></span>
-                  <span>Building: ${esc(profile.statusProject)}</span>
-                </div>
+        <!-- STAGE 3: PURE OBSIDIAN STICKY 3D CURVED CYLINDRICAL PROJECT DRUM -->
+        <section class="vh-cyl-runway" id="cylinder-showcase" aria-label="Selected builds curved 3D showcase">
+          <div class="vh-cyl-sticky">
+            <canvas class="vh-cyl-ambient" id="cylAmbientCanvas" aria-hidden="true"></canvas>
 
-                <h1 class="hero-headline">${esc(profile.fullName)}</h1>
-                <p class="hero-subline">${esc(profile.headline)}</p>
-
-                <div class="hero-cta-row">
-                  <a href="#cylinder-showcase" class="btn btn-primary" id="playMyGamesBtn">
-                    ${iconSvg("play", 16)}
-                    <span>Explore Selected Work</span>
-                  </a>
-                  <a href="#heroPlayCartridge" class="btn btn-ghost">
-                    <span>Play Godot 2D</span>
-                  </a>
-                  <a href="${esc(profile.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-                    ${iconSvg("code", 16)}
-                    <span>GitHub</span>
-                  </a>
-                </div>
-              </div>
-
-              <!-- Tilted 4-Photo Multi-Exposure Collage + Interactive Wireframe-Dot Dissolve -->
-              <div class="hero-portrait-stage" id="heroPortraitStage">
-                <span class="hero-scroll-micro" aria-hidden="true">SCROLL TO EXPLORE THE FRAMES</span>
-                <div class="hero-portrait-tilt" id="heroPortraitTilt">
-                  <svg class="portrait-bracket-layer" viewBox="0 0 360 360" fill="none" aria-hidden="true">
-                    <rect x="14" y="18" width="92" height="92" stroke="rgba(255,85,0,0.38)" stroke-width="1"/>
-                    <rect x="246" y="246" width="98" height="98" stroke="rgba(234,234,234,0.2)" stroke-width="1"/>
-                  </svg>
-                  <div class="hero-portrait-frame" id="heroPortraitBox">
-                    <img
-                      src="assets/images/profile/hero-portrait.jpg"
-                      alt="Hiten Solanki four-exposure dark-studio portrait collage"
-                      class="hero-portrait-img"
-                      id="heroPortraitImg"
-                      width="960"
-                      height="960"
-                    />
-                    <canvas class="hero-portrait-dots" id="heroPortraitDots" aria-hidden="true"></canvas>
-                    <span class="portrait-mesh-hint" id="meshHintBtn">HOVER · DOT MESH</span>
-                  </div>
-                </div>
-                <span class="hero-index-micro" id="heroIndexCounter" aria-hidden="true">01 — ${String(projects.length).padStart(2, "0")}</span>
-              </div>
-            </div>
-
-            <!-- Playable Godot 2D Mini-Cartridge Preserved Directly Inside Hero (Crisp HiDPI Buffer) -->
-            <div class="hero-cartridge-dock" id="games-anchor">
-              <div class="hero-cartridge" id="heroPlayCartridge">
-                <div class="cartridge-topbar">
-                  <span class="cartridge-label">NEW-GAME.GODOT · 2D PLAYABLE BUILD</span>
-                  <span id="heroCanvasState">IDLE · 0/30 COINS</span>
-                </div>
-                <canvas
-                  class="hero-canvas"
-                  id="heroPlayCanvas"
-                  width="960"
-                  height="448"
-                  aria-label="Playable Godot 4.7 Knight 2D Platformer canvas"
-                ></canvas>
-                <div class="cartridge-controls">
-                  <div class="cartridge-pad">
-                    <button type="button" class="pad-btn" id="heroPadLeft">Left</button>
-                    <button type="button" class="pad-btn" id="heroPadRight">Right</button>
-                    <button type="button" class="pad-btn" id="heroPadJump">Jump</button>
-                    <button type="button" class="pad-btn" id="heroPadReset">Reset</button>
-                    <button type="button" class="pad-btn" id="heroPadSound" aria-pressed="false">SFX: OFF</button>
-                    <button
-                      type="button"
-                      class="pad-btn"
-                      id="heroPadFullscreen"
-                      aria-pressed="false"
-                      aria-label="Enter fullscreen mode"
-                    >
-                      Fullscreen
-                    </button>
-                  </div>
-                  <span class="cartridge-hint">A/D + Space</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Separated Cropped Wordmark + Vertical WORK Trigger (Zero Overlap with Cartridge) -->
-            <div class="hero-wordmark-row">
-              <div class="hero-wordmark-bleed" id="heroWordmarkBleed" aria-hidden="true">HITEN</div>
-              <a href="#cylinder-showcase" class="work-pill-trigger" aria-label="Jump to zoomed 3D Selected Work Showcase">
-                <span>W</span>
-                <span>O</span>
-                <span>R</span>
-                <span>K</span>
-                <span class="work-pill-arrow" aria-hidden="true">↓</span>
-              </a>
-              <span class="work-pill-caption">SELECTED WORKS BY ${esc(profile.fullName.toUpperCase())}</span>
-            </div>
-          </div>
-        </section>
-
-        <!-- SECTION 2: ZOOMED 3D CURVED CYLINDRICAL PROJECT ARCHIVE -->
-        <section class="cyl-section" id="cylinder-showcase" aria-label="Selected builds curved 3D showcase">
-          <canvas class="cyl-ambient-canvas" id="cylAmbientCanvas" aria-hidden="true"></canvas>
-          <div class="wrap">
-            <div class="cyl-hud-bar">
-              <div class="cyl-echo-mark">
-                <div class="cyl-echo-stack" aria-hidden="true">
+            <div class="vh-cyl-hud-top">
+              <div class="vh-echo-brand">
+                <div class="vh-echo-col" aria-hidden="true">
                   <span>HITEN</span>
                   <span>HITEN</span>
                   <span>HITEN</span>
                 </div>
                 <div>
-                  <div class="drawer-block-label" style="margin-bottom: 2px;">3D BARREL ARCHIVE</div>
-                  <div class="repo-meta-line">Scroll inside barrel, drag vertically, or filter categories to inspect builds</div>
+                  <div style="font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em; color: rgba(255,255,255,0.62);">
+                    SELECTED BUILDS
+                  </div>
+                  <div id="cylActiveTitleNote" style="font-size: 0.86rem; color: #ffffff;">${esc(projects[0]?.title || "")}</div>
                 </div>
               </div>
 
-              <div class="footer-actions">
-                <button type="button" class="btn btn-ghost btn-sm" id="cylPrevBtn" aria-label="Previous build">
-                  ${iconSvg("arrowLeft", 15)}
-                  <span>Prev</span>
-                </button>
-                <span class="stack-chip" id="cylCounter">01 / ${String(projects.length).padStart(2, "0")}</span>
-                <button type="button" class="btn btn-ghost btn-sm" id="cylNextBtn" aria-label="Next build">
-                  <span>Next</span>
-                  ${iconSvg("arrowRight", 15)}
-                </button>
-              </div>
-            </div>
-
-            <div class="cyl-filter-row">
-              <div class="filter-dock" id="cylFilterBar" role="group" aria-label="Filter projects in 3D barrel">
+              <div class="vh-cyl-filters" id="cylFilterBar" role="group" aria-label="Filter 3D barrel projects">
                 ${CATEGORY_TABS.map(
                   (t, idx) => `
                   <button
                     type="button"
-                    class="filter-tab ${idx === 0 ? "active" : ""}"
+                    class="vh-cyl-filter-btn ${idx === 0 ? "active" : ""}"
                     data-filter="${esc(t.id)}"
                     aria-pressed="${idx === 0 ? "true" : "false"}"
                   >
                     ${esc(t.label)}
-                  </button>
-                `
+                  </button>`
                 ).join("")}
               </div>
-              <span class="repo-meta-line" id="cylActiveTitleNote">${esc(projects[0]?.title || "")}</span>
             </div>
 
-            <div class="cyl-viewport" id="cylViewport" tabindex="0" aria-roledescription="carousel">
-              <div class="cyl-track" id="cylTrack"></div>
+            <div class="vh-cyl-drum-viewport" id="cylViewport" tabindex="0" aria-roledescription="carousel">
+              <div class="vh-cyl-track" id="cylTrack"></div>
             </div>
 
-            <div class="cyl-controls-bar">
-              <div class="cyl-dots" id="cylDots"></div>
-              <a href="${esc(projects[0]?.route || "projects/godot-games/")}" class="card-inspect-btn" id="cylOpenCurrentLink">
-                <span>Open Highlighted Page</span>
-                ${iconSvg("arrowRight", 14)}
-              </a>
+            <div class="vh-cyl-hud-bottom">
+              <span class="vh-cyl-step-group">
+                <button type="button" class="vh-pill-cta-outline" id="cylPrevBtn" aria-label="Previous build">
+                  ${iconSvg("arrowLeft", 14)}
+                  <span>Prev</span>
+                </button>
+                <span style="font-family: var(--font-mono); font-size: 0.76rem; color: rgba(255,255,255,0.75);" id="cylCounter">01 / ${String(projects.length).padStart(2, "0")}</span>
+                <button type="button" class="vh-pill-cta-outline" id="cylNextBtn" aria-label="Next build">
+                  <span>Next</span>
+                  ${iconSvg("arrowRight", 14)}
+                </button>
+              </span>
+
+              <span style="font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; color: rgba(255,255,255,0.52);">
+                SCROLL TO ROTATE DRUM
+              </span>
+            </div>
+
+            <div class="vh-cyl-bright-veil" id="cylBrightVeil" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <!-- STAGE 4: KINETIC INLINE-IMAGE CONDENSED STATEMENT (EXACT z_044) -->
+        <section class="vh-kinetic-section" id="kinetic-statement">
+          <div class="vh-kinetic-wrap">
+            <div class="vh-kinetic-display" id="kineticWordsBlock">
+              <span class="vh-k-line">
+                <span class="vh-k-word">I</span> <span class="vh-k-word">BUILD</span> <span class="vh-k-word">AND</span> <span class="vh-k-word">SHIP</span>
+                <span class="vh-k-pill-img"><img src="assets/images/projects/godot-games/hero.png" alt="Godot 2D build preview" /></span>
+              </span>
+              <span class="vh-k-line">
+                <span class="vh-k-word vh-k-strong">INTERACTIVE</span> <span class="vh-k-word vh-k-strong">WORLDS</span> <span class="vh-k-word">FROM</span>
+              </span>
+              <span class="vh-k-line">
+                <span class="vh-k-pill-img"><img src="assets/images/projects/iot-automation/hardware-setup.jpg" alt="Arduino Nano kit" /></span>
+                <span class="vh-k-word vh-k-strong">ARDUINO</span> <span class="vh-k-word vh-k-strong">SYSTEMS</span> <span class="vh-k-word">TO</span>
+              </span>
+              <span class="vh-k-line">
+                <span class="vh-k-word vh-k-strong">KEYSTROKE</span> <span class="vh-k-word vh-k-strong">SECURITY</span>
+              </span>
+              <span class="vh-k-line">
+                <span class="vh-k-word">TURNING</span> <span class="vh-k-word vh-k-strong">COMPLEX</span> <span class="vh-k-word vh-k-strong">IDEAS</span>
+                <span class="vh-k-pill-img"><img src="assets/images/projects/hitu-champs/screenshot-1.png" alt="Hitu Champs Python desktop app" /></span>
+              </span>
+              <span class="vh-k-line vh-k-line-right">
+                <span class="vh-k-word">INTO</span> <span class="vh-k-word">REAL</span>
+              </span>
+              <span class="vh-k-line vh-k-line-right">
+                <span class="vh-k-word">SOFTWARE</span>
+              </span>
+            </div>
+
+            <div class="vh-kinetic-bottom-meta">
+              <p class="vh-kinetic-micro-copy">
+                Godot 2D platformers &amp; 3D level blocks, Python desktop workflow tools with read-only gates,
+                dwell/flight keystroke authentication, embedded Arduino Nano sensors, and the multi-season ANANTA fiction universe.
+              </p>
+              <span class="vh-kinetic-aside">Innovation matters, see the work come true</span>
             </div>
           </div>
         </section>
 
-        <!-- SECTION 3: KINETIC INLINE-IMAGE STATEMENT BLOCK -->
-        <section class="kinetic-section" id="kinetic-statement">
-          <div class="wrap">
-            <div class="kinetic-statement" id="kineticWordsBlock">
-              <span class="k-word">I</span> <span class="k-word">DESIGN</span> <span class="k-word">AND</span> <span class="k-word">BUILD</span>
-              <span class="k-inline-pill"><img src="assets/images/projects/godot-games/hero.png" alt="Godot platformer snippet" /></span>
-              <span class="k-word k-accent">INTERACTIVE</span> <span class="k-word k-accent">WORLDS</span> <span class="k-word">FROM</span>
-              <span class="k-inline-pill"><img src="assets/images/projects/iot-automation/hardware-setup.jpg" alt="Arduino Nano hardware kit" /></span>
-              <span class="k-word">ARDUINO</span> <span class="k-word">CIRCUITS</span> <span class="k-word">TO</span>
-              <span class="k-word k-accent">KEYSTROKE</span> <span class="k-word k-accent">BIOMETRICS</span>
-              <span class="k-inline-pill"><img src="assets/images/projects/hitu-champs/screenshot-1.png" alt="Hitu Champs Python GUI" /></span>
-              <span class="k-word">WORKFLOW</span> <span class="k-word">TOOLS</span> <span class="k-word">&amp;</span>
-              <span class="k-word k-accent">AI</span> <span class="k-word k-accent">SYSTEMS</span>
+        <!-- STAGE 5: STICKY SERVICES WORDMARK + SLIDING FROSTED HAIRLINE CARDS (EXACT z_051) -->
+        <section class="vh-services-runway" id="capabilities">
+          <div class="vh-services-sticky">
+            <div class="vh-services-top-row">
+              <span></span>
+              <span>What I build — focused engineering paired with clean interfaces across web, Python, and engines.</span>
+              <span>Practical tools, playable worlds, and hardware prototypes built cleanly from first principles.</span>
             </div>
 
-            <p class="kinetic-footnote">
-              Game developer, Python toolmaker &amp; AI workflow builder focused on practical interactive mechanics,
-              non-destructive desktop tools, embedded hardware prototypes, and the original multi-season ANANTA narrative.
-            </p>
-          </div>
-        </section>
+            <div class="vh-services-stage">
+              <div class="vh-services-word" aria-hidden="true">SERVICES</div>
 
-        <!-- SECTION 4: CAPABILITIES GIANT BACKDROP + SLIDING FROSTED CARDS -->
-        <section class="cap-stage" id="capabilities">
-          <div class="wrap">
-            <div class="cap-bg-word" id="capBgWord" aria-hidden="true">CAPABILITIES</div>
-            <div class="cap-track-outer">
-              <div class="cap-cards-row" id="capCardsRow">
-                <a href="projects/godot-games/" class="cap-card">
-                  <div>
-                    <div class="cap-card-num">( 01 — 04 )</div>
-                    <h3>Godot 2D &amp; 3D Dev</h3>
-                    <p>Platformer controllers, patrol raycasts, dynamic Camera2D zoom zones, modular 3D towns &amp; Terrain3D experiments.</p>
-                    <img src="assets/images/projects/godot-games/2d-development.png" alt="Godot 2D development frame" class="cap-thumb-mini" />
-                  </div>
-                  <span class="cap-read-more">Explore Godot ${iconSvg("arrowRight", 14)}</span>
-                </a>
+              <div class="vh-services-rail-wrap">
+                <div class="vh-services-rail" id="servicesRail">
+                  <a href="projects/godot-games/" class="vh-svc-card">
+                    <div class="vh-svc-head">
+                      <h3>Godot 2D &amp; 3D Game Dev</h3>
+                      <div class="vh-svc-num">( 01 — 04 )</div>
+                      <p class="vh-svc-desc">Responsive 2D character states, patrol raycasts, zoom cameras, modular 3D town pieces &amp; Terrain3D.</p>
+                    </div>
+                    <div>
+                      <img src="assets/images/projects/godot-games/2d-development.png" alt="Godot 2D scene editor" class="vh-svc-thumb" />
+                      <span class="vh-svc-more">Explore project ${iconSvg("arrowRight", 13)}</span>
+                    </div>
+                  </a>
 
-                <a href="projects/wardrobe-ai/" class="cap-card">
-                  <div>
-                    <div class="cap-card-num">( 02 — 04 )</div>
-                    <h3>AI Prompting &amp; Workflows</h3>
-                    <p>Designing structured system prompts, fallback LLM pipelines, and practical user tools like Wardrobe AI &amp; metadata drafting.</p>
-                    <img src="assets/images/projects/hitu-champs/screenshot-4.png" alt="Workflow automation calendar frame" class="cap-thumb-mini" />
-                  </div>
-                  <span class="cap-read-more">Open Wardrobe AI ${iconSvg("arrowRight", 14)}</span>
-                </a>
+                  <a href="projects/wardrobe-ai/" class="vh-svc-card">
+                    <div class="vh-svc-head">
+                      <h3>AI Prompting &amp; Workflows</h3>
+                      <div class="vh-svc-num">( 02 — 04 )</div>
+                      <p class="vh-svc-desc">Structured AI prompting, digital wardrobe curation concepts, and automated creator metadata drafting.</p>
+                    </div>
+                    <div>
+                      <img src="assets/images/projects/hitu-champs/screenshot-4.png" alt="Workflow automation screen" class="vh-svc-thumb" />
+                      <span class="vh-svc-more">Explore project ${iconSvg("arrowRight", 13)}</span>
+                    </div>
+                  </a>
 
-                <a href="projects/keystroke-auth/" class="cap-card">
-                  <div>
-                    <div class="cap-card-num">( 03 — 04 )</div>
-                    <h3>Biometrics &amp; Python GUIs</h3>
-                    <p>Millisecond dwell/flight typing rhythm verification, Z-score thresholds, SQLite persistence, and read-only safety gates.</p>
-                    <img src="assets/images/projects/hitu-champs/screenshot-3.png" alt="Python approval lock interface" class="cap-thumb-mini" />
-                  </div>
-                  <span class="cap-read-more">Test Unlock Lab ${iconSvg("arrowRight", 14)}</span>
-                </a>
+                  <a href="projects/keystroke-auth/" class="vh-svc-card">
+                    <div class="vh-svc-head">
+                      <h3>Biometrics &amp; Python GUIs</h3>
+                      <div class="vh-svc-num">( 03 — 04 )</div>
+                      <p class="vh-svc-desc">Millisecond keystroke dwell/flight authentication, Z-score tolerance tuning, SQLite &amp; CustomTkinter.</p>
+                    </div>
+                    <div>
+                      <img src="assets/images/projects/hitu-champs/screenshot-3.png" alt="Python desktop lock UI" class="vh-svc-thumb" />
+                      <span class="vh-svc-more">Explore project ${iconSvg("arrowRight", 13)}</span>
+                    </div>
+                  </a>
 
-                <a href="projects/iot-automation/" class="cap-card">
-                  <div>
-                    <div class="cap-card-num">( 04 — 04 )</div>
-                    <h3>IoT Hardware &amp; Web UI</h3>
-                    <p>Arduino Nano multi-sensor C++ builds (ultrasonic, IR, LDR, touch-servo) paired with crisp single-purpose web tools.</p>
-                    <img src="assets/images/projects/iot-automation/touch-servo.jpg" alt="Touch sensor and servo breadboard" class="cap-thumb-mini" />
-                  </div>
-                  <span class="cap-read-more">Test Sensor Bench ${iconSvg("arrowRight", 14)}</span>
-                </a>
+                  <a href="projects/iot-automation/" class="vh-svc-card">
+                    <div class="vh-svc-head">
+                      <h3>IoT Hardware &amp; Web Utilities</h3>
+                      <div class="vh-svc-num">( 04 — 04 )</div>
+                      <p class="vh-svc-desc">Arduino Nano ultrasonic, IR, LDR &amp; touch-servo security paired with focused browser calculators.</p>
+                    </div>
+                    <div>
+                      <img src="assets/images/projects/iot-automation/touch-servo.jpg" alt="Arduino Nano breadboard setup" class="vh-svc-thumb" />
+                      <span class="vh-svc-more">Explore project ${iconSvg("arrowRight", 13)}</span>
+                    </div>
+                  </a>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- SECTION 5: "LET'S COOK" PURE ARCHITECTURAL TYPOGRAPHIC CONTACT STAGE (NO PORTRAIT BACKDROP) -->
-        <section class="cook-section" id="contact">
-          <div class="wrap" style="position: relative; z-index: 4;">
-            <div class="cook-side-words" id="cookSideWords" aria-hidden="true">
-              <span class="cook-word" id="cookWordLeft">LET&rsquo;S</span>
-              <span class="cook-word" id="cookWordRight">COOK</span>
+        <!-- STAGE 6: "LET'S COOK" ZOOM -> BLURRED EDITORIAL STUDIO SCENE + GET IN TOUCH -->
+        <section class="vh-cook-runway" id="contact">
+          <div class="vh-cook-sticky">
+            <div class="vh-cook-media-box" id="cookMediaBox" aria-hidden="true">
+              <img src="assets/images/profile/lets-cook-studio.jpg" alt="" class="vh-cook-img" id="cookBgImg" />
+              <div class="vh-cook-scrim" id="cookScrim"></div>
             </div>
 
-            <div class="cook-contact-overlay">
-              <div class="cook-kicker">LET&rsquo;S BUILD SOMETHING REAL</div>
-              <div class="cook-title-row">
-                <h2>GET IN TOUCH</h2>
-                <span class="stack-chip">@${esc(profile.githubUsername)}</span>
-              </div>
+            <div class="vh-cook-side-words" aria-hidden="true">
+              <span class="vh-cook-word" id="cookWordLeft">LET&rsquo;S</span>
+              <span class="vh-cook-word" id="cookWordRight">COOK</span>
+            </div>
+
+            <div class="vh-cook-form-layer" id="cookFormLayer">
+              <div class="vh-cook-kicker">LET&rsquo;S WORK TOGETHER</div>
+              <h2 class="vh-cook-h2">GET IN TOUCH</h2>
 
               <form id="contactForm">
-                <div class="cook-form-grid">
+                <div class="vh-cook-grid">
                   <div>
-                    <label class="field-label" for="contactName">NAME</label>
-                    <input type="text" id="contactName" class="cook-underline-input" placeholder="Your name" required />
+                    <label class="vh-cook-field-label" for="contactName">NAME</label>
+                    <input type="text" id="contactName" class="vh-cook-input" placeholder="Your name" required />
                   </div>
                   <div>
-                    <label class="field-label" for="contactEmail">EMAIL</label>
-                    <input type="email" id="contactEmail" class="cook-underline-input" placeholder="you@example.com" required />
+                    <label class="vh-cook-field-label" for="contactEmail">EMAIL</label>
+                    <input type="email" id="contactEmail" class="vh-cook-input" placeholder="you@example.com" required />
                   </div>
-                  <div class="field-group full-span">
-                    <label class="field-label" for="contactMsg">MESSAGE</label>
-                    <textarea id="contactMsg" class="cook-underline-input" rows="2" placeholder="Tell me what you want to build..." required></textarea>
+                  <div class="full-span">
+                    <label class="vh-cook-field-label" for="contactMsg">MESSAGE</label>
+                    <textarea id="contactMsg" class="vh-cook-input" rows="2" placeholder="Tell me about your idea..." required></textarea>
                   </div>
                 </div>
 
-                <div class="cook-form-footer">
-                  <div class="footer-actions">
-                    <button type="submit" class="btn btn-primary">Send Message</button>
-                    <button type="button" class="btn btn-ghost" id="copyEmailBtn">
-                      ${iconSvg("copy", 15)}
+                <div class="vh-cook-footer-row">
+                  <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                    <button type="submit" class="vh-pill-cta-white">Send Message ${iconSvg("arrowRight", 13)}</button>
+                    <button type="button" class="vh-pill-cta-outline" id="copyEmailBtn">
+                      ${iconSvg("copy", 13)}
                       <span>Copy Email</span>
                     </button>
                   </div>
 
-                  <div class="cook-quick-links">
+                  <div style="display:flex;gap:14px;font-family:var(--font-mono);font-size:0.74rem;">
                     <a href="${esc(profile.githubUrl)}" target="_blank" rel="noopener noreferrer">GitHub</a>
                     <a href="${esc(profile.youtubeUrl)}" target="_blank" rel="noopener noreferrer">YouTube</a>
                     <a href="projects/ananta/">ANANTA</a>
@@ -471,86 +393,106 @@ function renderPortfolioShell() {
                 </div>
               </form>
 
-              <div class="github-inline-strip" aria-label="Latest public GitHub repositories">
-                <span class="github-inline-label">RECENT COMMITS // @${esc(profile.githubUsername)}</span>
-                <div class="github-inline-pills" id="githubFeed">
-                  <span class="github-mini-pill">Syncing public repos...</span>
-                </div>
+              <div class="vh-cook-github-row" id="githubFeed" aria-label="Latest GitHub repositories">
+                <span class="vh-cook-repo-pill">Syncing @${esc(profile.githubUsername)} commits...</span>
               </div>
             </div>
           </div>
         </section>
       </main>
 
-      <!-- SECTION 6: ROUNDED DARK PAPER FOOTER + GIANT CROPPED HITEN WORDMARK -->
-      <footer class="home-editorial-footer">
-        <div class="wrap">
-          <div class="footer-editorial-top">
-            <div class="footer-serif-tagline">Interactive worlds, tools &amp; systems</div>
-            <a href="#contact" class="footer-social-pill" style="padding: 10px 26px; font-size: 0.9rem;">Contact</a>
+      <!-- STAGE 7: ROUNDED-TOP WARM PAPER FOOTER + GIANT CROPPED HITEN WORDMARK -->
+      <footer class="vh-footer">
+        <div class="vh-footer-top">
+          <div class="vh-footer-serif">Interactive worlds, tools &amp; systems</div>
+          <a href="#contact" class="vh-footer-contact-pill">Contact</a>
+        </div>
+
+        <div class="vh-footer-dirs">
+          <div>
+            <div class="vh-footer-col-label">Projects</div>
+            <div class="vh-footer-col-links">
+              <a href="projects/godot-games/">Godot Game Development</a>
+              <a href="projects/keystroke-auth/">Keystroke Biometrics</a>
+              <a href="projects/iot-automation/">Arduino IoT Security</a>
+              <a href="projects/smart-attendance/">Smart Attendance Tracker</a>
+            </div>
           </div>
 
-          <div class="footer-dir-grid">
-            <div>
-              <div class="footer-col-title">Projects</div>
-              <div class="footer-col-links">
-                <a href="projects/godot-games/">Godot Game Development</a>
-                <a href="projects/keystroke-auth/">Keystroke Biometrics</a>
-                <a href="projects/iot-automation/">Arduino IoT Security</a>
-                <a href="projects/smart-attendance/">Smart Attendance Tracker</a>
-              </div>
+          <div>
+            <div class="vh-footer-col-label">Explore</div>
+            <div class="vh-footer-col-links">
+              <a href="#cylinder-showcase">Selected Builds Drum</a>
+              <a href="#capabilities">Services &amp; Stack</a>
+              <a href="projects/hitu-champs/">Hitu Champs Desktop</a>
+              <a href="projects/wardrobe-ai/">Wardrobe AI Concept</a>
+              <a href="projects/ananta/">ANANTA Story Universe</a>
             </div>
+          </div>
 
-            <div>
-              <div class="footer-col-title">Explore</div>
-              <div class="footer-col-links">
-                <a href="#cylinder-showcase">3D Barrel Archive</a>
-                <a href="#capabilities">Capabilities</a>
-                <a href="projects/hitu-champs/">Hitu Champs Desktop</a>
-                <a href="projects/wardrobe-ai/">Wardrobe AI Concept</a>
-                <a href="projects/ananta/">ANANTA Universe</a>
-              </div>
-            </div>
-
-            <div>
-              <div class="footer-col-title">Say hello!</div>
-              <div class="footer-pill-group">
-                <a href="${esc(profile.githubUrl)}" target="_blank" rel="noopener noreferrer" class="footer-social-pill">@Hiten013</a>
-                <a href="${esc(profile.youtubeUrl)}" target="_blank" rel="noopener noreferrer" class="footer-social-pill">@hituchamps</a>
-                <a href="mailto:${esc(profile.email)}" class="footer-social-pill">${esc(profile.email)}</a>
-              </div>
+          <div>
+            <div class="vh-footer-col-label">Say hello!</div>
+            <div class="vh-footer-pills">
+              <a href="${esc(profile.githubUrl)}" target="_blank" rel="noopener noreferrer" class="vh-footer-mini-pill">@Hiten013</a>
+              <a href="${esc(profile.youtubeUrl)}" target="_blank" rel="noopener noreferrer" class="vh-footer-mini-pill">@hituchamps</a>
+              <a href="mailto:${esc(profile.email)}" class="vh-footer-mini-pill">${esc(profile.email)}</a>
             </div>
           </div>
         </div>
-        <div class="footer-wordmark-bleed" aria-hidden="true">HITEN</div>
+
+        <div class="vh-footer-bleed" aria-hidden="true">HITEN</div>
       </footer>
+
+      <!-- Playable Godot 2D Modal Launcher -->
+      <div class="vh-godot-modal" id="godotPlayModal" hidden role="dialog" aria-modal="true" aria-label="Playable Godot 2D Knight Level">
+        <div class="vh-godot-modal-inner">
+          <button type="button" class="vh-godot-modal-close" id="closeGodotModalBtn">Close [ESC]</button>
+          <div class="hero-cartridge" id="heroPlayCartridge">
+            <div class="cartridge-topbar">
+              <span class="cartridge-label">NEW-GAME.GODOT · 2D PLAYABLE BUILD</span>
+              <span id="heroCanvasState">IDLE · 0/30 COINS</span>
+            </div>
+            <canvas
+              class="hero-canvas"
+              id="heroPlayCanvas"
+              width="960"
+              height="448"
+              aria-label="Playable Godot 4.7 Knight 2D Platformer canvas"
+            ></canvas>
+            <div class="cartridge-controls">
+              <div class="cartridge-pad">
+                <button type="button" class="pad-btn" id="heroPadLeft">Left</button>
+                <button type="button" class="pad-btn" id="heroPadRight">Right</button>
+                <button type="button" class="pad-btn" id="heroPadJump">Jump</button>
+                <button type="button" class="pad-btn" id="heroPadReset">Reset</button>
+                <button type="button" class="pad-btn" id="heroPadSound" aria-pressed="false">SFX: OFF</button>
+                <button type="button" class="pad-btn" id="heroPadFullscreen" aria-pressed="false" aria-label="Enter fullscreen mode">Fullscreen</button>
+              </div>
+              <span class="cartridge-hint">A/D + Space</span>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <div class="studio-toast" id="studioToast" role="status" aria-live="polite">Email copied!</div>
     </div>
   `;
 
   initEyesPreloader();
-  initHeroFluteBackdrop();
-  initPortraitDotDissolve();
-  initHeroMiniCanvas();
-  initCylinderShowcase();
-  initCylinderAmbientBackdrop();
-  initEditorialChoreography();
-  initCookContactStage();
-  wireEvents();
+  initPortraitWaveDissolve();
+  barrelController = initCylinderDrumShowcase();
+  initCylinderAmbientDust();
+  initVideoScrollChoreography();
+  initContactAndModal();
   fetchGithubActivity(profile.githubUsername, profile.githubUrl);
 }
 
 // ============================================================
-// 1. BLINKING EYES PRELOADER -> HERO STAGGERED ENTRANCE
+// 1. BLINKING EYES PRELOADER
 // ============================================================
 function initEyesPreloader() {
   const loader = document.getElementById("eyesPreloader");
-  const heroWrap = document.getElementById("top");
-  if (!loader) {
-    heroWrap?.classList.add("is-entered");
-    return;
-  }
+  if (!loader) return;
 
   let dismissed = false;
   const dismiss = () => {
@@ -558,83 +500,62 @@ function initEyesPreloader() {
     dismissed = true;
     try { window.sessionStorage.setItem("hiten_eyes_done", "1"); } catch {}
     loader.classList.add("is-opening");
-    heroWrap?.classList.add("is-entered");
-    window.setTimeout(() => loader.classList.add("is-done"), 560);
+    window.setTimeout(() => loader.classList.add("is-done"), 580);
   };
 
   loader.addEventListener("click", dismiss);
   window.addEventListener("keydown", (e) => {
-    if (!dismissed && (e.key === "Escape" || e.key === "Enter" || e.key === " ")) {
-      dismiss();
-    }
+    if (!dismissed && (e.key === "Escape" || e.key === "Enter" || e.key === " ")) dismiss();
   });
   window.setTimeout(dismiss, 1650);
 }
 
 // ============================================================
-// 2. HERO PORTRAIT 3D TILT + AUTO-SWEEP / HOVER WIREFRAME DOT MESH
+// 2. HERO PORTRAIT WAVE + DOT DISSOLVE (z_011)
 // ============================================================
-function initPortraitDotDissolve() {
-  const stage = document.getElementById("heroPortraitStage");
-  const tiltBox = document.getElementById("heroPortraitTilt");
-  const frame = document.getElementById("heroPortraitBox");
+function initPortraitWaveDissolve() {
+  const box = document.getElementById("heroPortraitBox");
   const img = document.getElementById("heroPortraitImg");
   const canvas = document.getElementById("heroPortraitDots");
-  if (!frame || !img || !canvas || !canvas.getContext) return;
+  if (!box || !img || !canvas || !canvas.getContext) return;
 
-  const sampleSize = 54;
-  let points = [];
-  let pointer = { x: 168, y: 168, hovered: false, pinned: false };
-  let tilt = { curX: 0, curY: 0, targetX: 0, targetY: 0 };
-  let scanPhase = 0;
+  const sample = 48;
+  let dots = [];
+  let pointer = { x: 0, y: 0, active: false };
+  let pinned = false;
+  let phase = 0;
 
-  const extractDots = () => {
+  const sampleImg = () => {
     if (!img.complete || img.naturalWidth === 0) return;
     const off = document.createElement("canvas");
-    off.width = sampleSize;
-    off.height = sampleSize;
+    off.width = sample;
+    off.height = sample;
     const octx = off.getContext("2d");
-    octx.drawImage(img, 0, 0, sampleSize, sampleSize);
-    const data = octx.getImageData(0, 0, sampleSize, sampleSize).data;
-
-    points = [];
-    for (let y = 0; y < sampleSize; y++) {
-      for (let x = 0; x < sampleSize; x++) {
-        const i = (y * sampleSize + x) * 4;
+    octx.drawImage(img, 0, 0, sample, sample);
+    const data = octx.getImageData(0, 0, sample, sample).data;
+    dots = [];
+    for (let y = 0; y < sample; y++) {
+      for (let x = 0; x < sample; x++) {
+        const i = (y * sample + x) * 4;
         const lum = (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255;
-        const rightIdx = (y * sampleSize + Math.min(sampleSize - 1, x + 1)) * 4;
-        const rightLum = (0.299 * data[rightIdx] + 0.587 * data[rightIdx + 1] + 0.114 * data[rightIdx + 2]) / 255;
-        const edge = Math.abs(lum - rightLum);
-        if (lum > 0.12 || edge > 0.055) {
-          points.push({
-            nx: (x + 0.5) / sampleSize,
-            ny: (y + 0.5) / sampleSize,
-            r: Math.max(1.0, lum * 2.6 + edge * 2.2),
-            isEdge: edge > 0.08
+        if (lum < 0.72) {
+          dots.push({
+            nx: (x + 0.5) / sample,
+            ny: (y + 0.5) / sample,
+            r: Math.max(1.1, (1 - lum) * 3.1)
           });
         }
       }
     }
   };
 
-  if (img.complete) extractDots();
-  else img.addEventListener("load", extractDots, { once: true });
+  if (img.complete) sampleImg();
+  else img.addEventListener("load", sampleImg, { once: true });
 
   const reduced = prefersReducedMotion();
-  let lastT = performance.now();
-
-  const renderFrame = (now) => {
-    const dt = Math.min(0.05, (now - lastT) / 1000);
-    lastT = now;
-
-    if (tiltBox && !reduced) {
-      tilt.curX += (tilt.targetX - tilt.curX) * 0.12;
-      tilt.curY += (tilt.targetY - tilt.curY) * 0.12;
-      tiltBox.style.transform = `rotateX(${tilt.curY.toFixed(2)}deg) rotateY(${tilt.curX.toFixed(2)}deg)`;
-    }
-
-    const w = frame.clientWidth || 336;
-    const h = frame.clientHeight || 336;
+  const draw = () => {
+    const w = box.clientWidth || 340;
+    const h = box.clientHeight || 340;
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w;
       canvas.height = h;
@@ -642,294 +563,190 @@ function initPortraitDotDissolve() {
     const ctx = canvas.getContext("2d");
     ctx.clearRect(0, 0, w, h);
 
-    if (points.length > 0 && !reduced) {
-      const interactive = pointer.hovered || pointer.pinned;
-      if (interactive) {
-        const maskRadius = Math.min(w, h) * 0.44;
-        ctx.fillStyle = "rgba(12, 12, 14, 0.9)";
-        ctx.beginPath();
-        ctx.arc(pointer.x, pointer.y, maskRadius, 0, Math.PI * 2);
-        ctx.fill();
+    if ((pointer.active || pinned) && dots.length > 0 && !reduced) {
+      phase += 0.08;
+      const rad = Math.min(w, h) * 0.46;
 
-        for (const pt of points) {
-          const px = pt.nx * w;
-          const py = pt.ny * h;
-          const dx = px - pointer.x;
-          const dy = py - pointer.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist > maskRadius) continue;
-
-          const falloff = 1 - dist / maskRadius;
-          const push = falloff * 5.5;
-          const ox = dist > 1 ? px + (dx / dist) * push : px;
-          const oy = dist > 1 ? py + (dy / dist) * push : py;
-
-          ctx.fillStyle = pt.isEdge
-            ? `rgba(255, 108, 40, ${(0.55 + falloff * 0.45).toFixed(2)})`
-            : `rgba(234, 234, 234, ${(0.42 + falloff * 0.55).toFixed(2)})`;
-          ctx.beginPath();
-          ctx.arc(ox, oy, pt.r * (0.72 + falloff * 0.45), 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        ctx.strokeStyle = "rgba(255, 85, 0, 0.48)";
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.arc(pointer.x, pointer.y, maskRadius, 0, Math.PI * 2);
-        ctx.stroke();
-      } else {
-        // Subtle autonomous radar-contour scan across silhouette highlights
-        scanPhase = (scanPhase + dt * 0.24) % 1.4;
-        const bandY = (scanPhase - 0.2) * h;
-        const bandHalf = h * 0.14;
-        for (const pt of points) {
-          if (!pt.isEdge) continue;
-          const py = pt.ny * h;
-          const dy = Math.abs(py - bandY);
-          if (dy > bandHalf) continue;
-          const alpha = (1 - dy / bandHalf) * 0.65;
-          ctx.fillStyle = `rgba(255, 108, 40, ${alpha.toFixed(2)})`;
-          ctx.beginPath();
-          ctx.arc(pt.nx * w, py, pt.r * 0.75, 0, Math.PI * 2);
-          ctx.fill();
-        }
+      ctx.save();
+      ctx.beginPath();
+      for (let a = 0; a <= 48; a++) {
+        const th = (a / 48) * Math.PI * 2;
+        const wobble = rad + Math.sin(th * 4 + phase) * 14 + Math.cos(th * 3 - phase * 0.8) * 9;
+        const vx = pointer.x + Math.cos(th) * wobble;
+        const vy = pointer.y + Math.sin(th) * wobble;
+        if (a === 0) ctx.moveTo(vx, vy);
+        else ctx.lineTo(vx, vy);
       }
+      ctx.closePath();
+      ctx.fillStyle = "rgba(214, 211, 203, 0.94)";
+      ctx.fill();
+      ctx.clip();
+
+      // Organic contour ribbon wave pattern matching video dissolve
+      ctx.strokeStyle = "rgba(20, 20, 20, 0.2)";
+      ctx.lineWidth = 1;
+      for (let row = 0; row < h; row += 10) {
+        ctx.beginPath();
+        for (let col = 0; col <= w; col += 14) {
+          const wy = row + Math.sin(col * 0.03 + phase) * 6;
+          if (col === 0) ctx.moveTo(col, wy);
+          else ctx.lineTo(col, wy);
+        }
+        ctx.stroke();
+      }
+
+      for (const d of dots) {
+        const px = d.nx * w;
+        const py = d.ny * h;
+        const dist = Math.hypot(px - pointer.x, py - pointer.y);
+        if (dist > rad + 20) continue;
+        const waveShift = Math.sin(py * 0.04 + phase) * 6;
+        ctx.fillStyle = "rgba(20, 20, 20, 0.82)";
+        ctx.beginPath();
+        ctx.arc(px + waveShift, py, d.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
     }
 
-    if (!reduced) {
-      window.requestAnimationFrame(renderFrame);
-    }
+    if (!reduced) window.requestAnimationFrame(draw);
   };
 
-  if (!reduced) {
-    window.requestAnimationFrame(renderFrame);
-  }
+  if (!reduced) window.requestAnimationFrame(draw);
 
-  stage?.addEventListener("mousemove", (e) => {
-    const r = stage.getBoundingClientRect();
-    const nx = ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 2;
-    const ny = ((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 2;
-    tilt.targetX = nx * 7.5;
-    tilt.targetY = -ny * 6.5;
+  box.addEventListener("mousemove", (e) => {
+    const r = box.getBoundingClientRect();
+    pointer.x = e.clientX - r.left;
+    pointer.y = e.clientY - r.top;
+    pointer.active = true;
   });
-
-  stage?.addEventListener("mouseleave", () => {
-    tilt.targetX = 0;
-    tilt.targetY = 0;
-  });
-
-  frame.addEventListener("mousemove", (e) => {
-    const rect = frame.getBoundingClientRect();
-    pointer.x = e.clientX - rect.left;
-    pointer.y = e.clientY - rect.top;
-    pointer.hovered = true;
-  });
-
-  frame.addEventListener("mouseleave", () => {
-    pointer.hovered = false;
-  });
-
-  frame.addEventListener("click", () => {
-    pointer.pinned = !pointer.pinned;
-    if (pointer.pinned) {
-      const rect = frame.getBoundingClientRect();
-      pointer.x = rect.width * 0.52;
-      pointer.y = rect.height * 0.44;
+  box.addEventListener("mouseleave", () => { pointer.active = false; });
+  box.addEventListener("click", () => {
+    pinned = !pinned;
+    if (pinned) {
+      const r = box.getBoundingClientRect();
+      pointer.x = r.width * 0.54;
+      pointer.y = r.height * 0.44;
     }
   });
 }
 
 // ============================================================
-// 3. ZOOMED 3D CURVED CYLINDRICAL PROJECT ARCHIVE + FILTER CHIPS
+// 3. OBSIDIAN FLOATING DUST + STICKY 3D CYLINDRICAL DRUM
 // ============================================================
-function getPlaceholderSvgArt(kind) {
-  switch (kind) {
-    case "godot":
-      return `<svg class="ph-schematic" viewBox="0 0 320 140" fill="none" aria-hidden="true">
-        <path d="M20 112 Q80 56 144 92 T296 48" stroke="currentColor" stroke-width="1.25" stroke-dasharray="4 4"/>
-        <rect x="64" y="62" width="44" height="36" rx="2" stroke="currentColor" stroke-width="1.25"/>
-        <polygon points="184,84 218,38 252,84" stroke="currentColor" stroke-width="1.25"/>
-        <line x1="16" y1="118" x2="304" y2="118" stroke="currentColor" stroke-width="1" stroke-opacity="0.4"/>
-      </svg>`;
-    case "wardrobe":
-      return `<svg class="ph-schematic" viewBox="0 0 320 140" fill="none" aria-hidden="true">
-        <rect x="44" y="24" width="68" height="92" rx="6" stroke="currentColor" stroke-width="1.25"/>
-        <rect x="126" y="24" width="68" height="42" rx="6" stroke="currentColor" stroke-width="1.25"/>
-        <rect x="126" y="74" width="68" height="42" rx="6" stroke="currentColor" stroke-width="1.25"/>
-        <circle cx="242" cy="70" r="34" stroke="currentColor" stroke-width="1.25" stroke-dasharray="4 4"/>
-        <circle cx="242" cy="70" r="10" stroke="currentColor" stroke-width="1.25"/>
-      </svg>`;
-    case "security":
-      return `<svg class="ph-schematic" viewBox="0 0 320 140" fill="none" aria-hidden="true">
-        <polyline points="20,90 56,90 70,42 88,104 106,62 128,90 172,90 186,34 204,108 224,66 244,90 300,90" stroke="currentColor" stroke-width="1.4"/>
-        <line x1="20" y1="52" x2="300" y2="52" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" stroke-opacity="0.45"/>
-      </svg>`;
-    case "ananta":
-      return `<svg class="ph-schematic" viewBox="0 0 320 140" fill="none" aria-hidden="true">
-        <circle cx="160" cy="70" r="46" stroke="currentColor" stroke-width="1.25"/>
-        <circle cx="160" cy="70" r="30" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3"/>
-        <line x1="160" y1="14" x2="160" y2="126" stroke="currentColor" stroke-width="1" stroke-opacity="0.45"/>
-        <line x1="94" y1="70" x2="226" y2="70" stroke="currentColor" stroke-width="1" stroke-opacity="0.45"/>
-      </svg>`;
-    default:
-      return `<svg class="ph-schematic" viewBox="0 0 320 140" fill="none" aria-hidden="true">
-        <rect x="48" y="28" width="224" height="84" rx="4" stroke="currentColor" stroke-width="1.25" stroke-dasharray="5 4"/>
-      </svg>`;
-  }
-}
-
-function initCylinderAmbientBackdrop() {
+function initCylinderAmbientDust() {
   const canvas = document.getElementById("cylAmbientCanvas");
-  const sec = document.getElementById("cylinder-showcase");
-  if (!canvas || !sec || !canvas.getContext || prefersReducedMotion()) return;
+  const runway = document.getElementById("cylinder-showcase");
+  if (!canvas || !runway || !canvas.getContext || prefersReducedMotion()) return;
 
-  const motes = Array.from({ length: 34 }, (_, i) => ({
+  const motes = Array.from({ length: 42 }, (_, i) => ({
     x: (i * 0.6180339) % 1,
     y: (i * 0.381966) % 1,
-    r: 1 + (i % 3) * 0.65,
-    vx: ((i % 2 === 0 ? 1 : -1) * (0.008 + (i % 4) * 0.004)),
-    vy: -(0.012 + (i % 5) * 0.004),
-    ember: i % 5 === 0
+    r: 0.9 + (i % 3) * 0.55,
+    vx: (i % 2 === 0 ? 1 : -1) * (0.006 + (i % 4) * 0.003),
+    vy: -(0.009 + (i % 5) * 0.003)
   }));
 
   let last = performance.now();
-  const draw = (now) => {
+  const loop = (now) => {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
-    const w = sec.clientWidth || 1280;
-    const h = sec.clientHeight || 720;
+    const w = runway.clientWidth || 1280;
+    const h = window.innerHeight || 860;
     if (canvas.width !== w || canvas.height !== h) {
       canvas.width = w;
       canvas.height = h;
     }
     const ctx = canvas.getContext("2d");
     ctx.clearRect(0, 0, w, h);
-
+    ctx.fillStyle = "rgba(255, 255, 255, 0.24)";
     for (const m of motes) {
       m.x = (m.x + m.vx * dt + 1) % 1;
       m.y = (m.y + m.vy * dt + 1) % 1;
-      ctx.fillStyle = m.ember ? "rgba(255, 85, 0, 0.36)" : "rgba(234, 234, 234, 0.16)";
       ctx.beginPath();
       ctx.arc(m.x * w, m.y * h, m.r, 0, Math.PI * 2);
       ctx.fill();
     }
-
-    window.requestAnimationFrame(draw);
+    window.requestAnimationFrame(loop);
   };
-  window.requestAnimationFrame(draw);
+  window.requestAnimationFrame(loop);
 }
 
-function initCylinderShowcase() {
-  const viewport = document.getElementById("cylViewport");
+function initCylinderDrumShowcase() {
   const track = document.getElementById("cylTrack");
-  const dotsWrap = document.getElementById("cylDots");
+  const filterBar = document.getElementById("cylFilterBar");
   const counterEl = document.getElementById("cylCounter");
-  const activeTitleNote = document.getElementById("cylActiveTitleNote");
-  const openCurrentLink = document.getElementById("cylOpenCurrentLink");
+  const activeNote = document.getElementById("cylActiveTitleNote");
   const prevBtn = document.getElementById("cylPrevBtn");
   const nextBtn = document.getElementById("cylNextBtn");
-  const filterBar = document.getElementById("cylFilterBar");
-  if (!viewport || !track || !appState?.projects?.length) return;
+  const runway = document.getElementById("cylinder-showcase");
+  if (!track || !appState?.projects?.length) return null;
 
-  let filteredList = appState.projects.slice();
-  let targetIdx = 0;
-  let smoothPos = 0;
+  let filtered = appState.projects.slice();
   let slides = [];
-  let dotBtns = [];
-  let tilt = { curX: 0, curY: 0, targetX: 0, targetY: 0 };
+  let manualOffset = 0;
 
-  const shortestDelta = (from, to, len) => {
-    let d = from - to;
-    if (len <= 1) return 0;
-    while (d > len / 2) d -= len;
-    while (d < -len / 2) d += len;
-    return d;
-  };
+  const renderSlides = (filterId) => {
+    filtered = appState.projects.filter((p) => (filterId === "all" ? true : p.category === filterId));
+    if (!filtered.length) filtered = appState.projects.slice();
+    manualOffset = 0;
 
-  const updateMetaUI = () => {
-    const total = filteredList.length;
-    const active = ((targetIdx % total) + total) % total;
-    const item = filteredList[active];
-    dotBtns.forEach((b, i) => b.classList.toggle("active", i === active));
-    if (counterEl) {
-      counterEl.textContent = `${String(active + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
-    }
-    if (activeTitleNote && item) {
-      activeTitleNote.textContent = item.title;
-    }
-    if (openCurrentLink && item) {
-      openCurrentLink.href = item.route || `project/?id=${encodeURIComponent(item.id)}`;
-    }
-  };
-
-  const renderSlidesForFilter = (filterId) => {
-    filteredList = appState.projects.filter((p) => (filterId === "all" ? true : p.category === filterId));
-    if (filteredList.length === 0) filteredList = appState.projects.slice();
-    cylinderIdx = 0;
-    targetIdx = 0;
-    smoothPos = 0;
-
-    track.innerHTML = filteredList
+    track.innerHTML = filtered
       .map((p) => {
         const href = p.route ? esc(p.route) : `project/?id=${encodeURIComponent(p.id)}`;
-        const bgVisual = p.previewGif
-          ? `<img src="${esc(p.previewGif)}" alt="${esc(p.title)} background preview" class="cyl-slide-media" />`
-          : `<div class="cyl-slide-media" style="background: radial-gradient(circle at 50% 42%, rgba(255, 85, 0, 0.22), #111115 74%); display:flex; align-items:center; justify-content:center; color:rgba(255,124,58,0.38);">${getPlaceholderSvgArt(p.placeholderKind)}</div>`;
+        const media = p.previewGif
+          ? `<img src="${esc(p.previewGif)}" alt="${esc(p.title)} visual" class="vh-cyl-slide-bg" />`
+          : `<div class="vh-cyl-slide-bg" style="background: radial-gradient(circle at 50% 42%, #24242a 0%, #09090b 75%);"></div>`;
 
-        const chips = (p.stack || []).slice(0, 4).map((t) => `<span class="cyl-chip-plain">${esc(t)}</span>`).join("");
-        const actionSecondary = p.repoUrl
-          ? `<a href="${esc(p.repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Code</a>`
+        const godotBtn = p.id === "godot-games"
+          ? `<button type="button" class="vh-pill-cta-outline js-open-godot-btn">${iconSvg("play", 13)} <span>Play 2D Demo</span></button>`
           : "";
 
         return `
-          <article class="cyl-slide" data-cyl-url="${href}">
-            ${bgVisual}
-            <div class="cyl-slide-scrim">
-              <span class="cyl-slide-cat">${esc(p.categoryTag || p.category)}</span>
-              <h3 class="cyl-slide-title">${esc(p.title)}</h3>
-              <p class="cyl-slide-hook">${esc(p.hook)}</p>
-              <div class="cyl-slide-stack">${chips}</div>
-              <div class="footer-actions">
-                <a href="${href}" class="btn btn-primary btn-sm">VIEW PROJECT ↗</a>
-                ${actionSecondary}
+          <article class="vh-cyl-slide" data-id="${esc(p.id)}">
+            ${media}
+            <div class="vh-cyl-slide-overlay">
+              <span class="vh-cyl-kicker">${esc(p.categoryTag || p.category)}</span>
+              <h3 class="vh-cyl-title">${esc(p.title)}</h3>
+              <p class="vh-cyl-hook">${esc(p.hook)}</p>
+              <div class="vh-cyl-actions">
+                <a href="${href}" class="vh-pill-cta-white">VIEW PROJECT ↗</a>
+                ${godotBtn}
               </div>
             </div>
           </article>`;
       })
       .join("");
 
-    if (dotsWrap) {
-      dotsWrap.innerHTML = filteredList
-        .map(
-          (p, idx) =>
-            `<button type="button" class="cyl-dot-btn ${idx === 0 ? "active" : ""}" data-cyl-idx="${idx}" aria-label="Show ${esc(p.title)}"></button>`
-        )
-        .join("");
-    }
-
-    slides = Array.from(track.querySelectorAll(".cyl-slide"));
-    dotBtns = dotsWrap ? Array.from(dotsWrap.querySelectorAll(".cyl-dot-btn")) : [];
-    updateMetaUI();
+    slides = Array.from(track.querySelectorAll(".vh-cyl-slide"));
+    track.querySelectorAll(".js-open-godot-btn").forEach((btn) => {
+      btn.addEventListener("click", () => openGodotModal());
+    });
   };
 
-  const applyPositions = () => {
-    const total = filteredList.length;
-    if (total === 0) return;
+  const applyDrumPosition = (floatIdx) => {
+    const total = filtered.length;
+    if (!total) return;
+    const clamped = Math.max(0, Math.min(total - 1, floatIdx));
+    const active = Math.min(total - 1, Math.max(0, Math.round(clamped)));
 
-    tilt.curX += (tilt.targetX - tilt.curX) * 0.1;
-    tilt.curY += (tilt.targetY - tilt.curY) * 0.1;
+    if (counterEl) {
+      counterEl.textContent = `${String(active + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+    }
+    if (activeNote && filtered[active]) {
+      activeNote.textContent = filtered[active].title;
+    }
 
     slides.forEach((slide, i) => {
-      const delta = shortestDelta(i, smoothPos, total);
+      const delta = i - clamped;
       const abs = Math.abs(delta);
-      const visible = total === 1 ? abs < 0.6 : abs <= 2.3;
-      const rotX = -delta * 27 + (abs < 0.5 ? tilt.curY : 0);
-      const rotY = abs < 0.5 ? tilt.curX : 0;
-      const tz = -abs * 135;
-      const ty = delta * 245;
-      const sc = Math.max(0.7, 1 - abs * 0.15);
+      const visible = abs <= 2.1;
+      const ty = delta * 360;
+      const tz = -abs * 180;
+      const rotX = -delta * 30;
+      const sc = Math.max(0.72, 1 - abs * 0.14);
 
-      slide.style.transform = `translate3d(0, ${ty.toFixed(1)}px, ${tz.toFixed(1)}px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+      slide.style.transform = `translate3d(0, ${ty.toFixed(1)}px, ${tz.toFixed(1)}px) rotateX(${rotX.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
       slide.style.opacity = visible ? String(Math.max(0.18, 1 - abs * 0.36).toFixed(2)) : "0";
       slide.style.zIndex = String(10 - Math.round(abs));
       slide.style.pointerEvents = abs < 0.45 ? "auto" : "none";
@@ -937,190 +754,209 @@ function initCylinderShowcase() {
     });
   };
 
-  const tickBarrel = () => {
-    const total = filteredList.length;
-    if (total > 0) {
-      if (prefersReducedMotion()) {
-        smoothPos = targetIdx;
-      } else {
-        const diff = shortestDelta(targetIdx, smoothPos, total);
-        smoothPos += diff * 0.16;
-        if (Math.abs(diff) < 0.002) smoothPos = targetIdx;
-      }
-      applyPositions();
+  const jumpToSlide = (targetIdx) => {
+    const total = filtered.length;
+    if (!runway || total <= 1) return;
+    const safeIdx = ((targetIdx % total) + total) % total;
+    const span = Math.max(1, runway.offsetHeight - window.innerHeight);
+    const pTarget = (safeIdx / Math.max(1, total - 1)) * 0.82;
+    const targetY = runway.offsetTop + pTarget * span;
+    if (prefersReducedMotion()) {
+      manualOffset = safeIdx;
+      applyDrumPosition(manualOffset);
+    } else {
+      window.scrollTo({ top: targetY, behavior: "smooth" });
     }
-    window.requestAnimationFrame(tickBarrel);
   };
 
-  const step = (dir) => {
-    const total = filteredList.length;
-    if (total <= 1) return;
-    targetIdx = (targetIdx + dir + total) % total;
-    cylinderIdx = targetIdx;
-    updateMetaUI();
-  };
-
-  prevBtn?.addEventListener("click", () => step(-1));
-  nextBtn?.addEventListener("click", () => step(1));
-
-  dotsWrap?.addEventListener("click", (e) => {
-    const b = e.target.closest(".cyl-dot-btn");
-    if (!b) return;
-    targetIdx = Number(b.dataset.cylIdx || 0);
-    cylinderIdx = targetIdx;
-    updateMetaUI();
+  prevBtn?.addEventListener("click", () => {
+    const total = filtered.length;
+    const cur = getCurrentApproxIndex();
+    jumpToSlide(cur - 1 < 0 ? total - 1 : cur - 1);
   });
 
+  nextBtn?.addEventListener("click", () => {
+    const total = filtered.length;
+    const cur = getCurrentApproxIndex();
+    jumpToSlide((cur + 1) % total);
+  });
+
+  function getCurrentApproxIndex() {
+    if (!runway || prefersReducedMotion()) return manualOffset;
+    const span = Math.max(1, runway.offsetHeight - window.innerHeight);
+    const p = Math.min(1, Math.max(0, (window.scrollY - runway.offsetTop) / span));
+    const idxFloat = Math.min(1, p / 0.84) * Math.max(0, filtered.length - 1);
+    return Math.round(idxFloat);
+  }
+
   filterBar?.addEventListener("click", (e) => {
-    const btn = e.target.closest(".filter-tab");
+    const btn = e.target.closest(".vh-cyl-filter-btn");
     if (!btn || btn.classList.contains("active")) return;
-    filterBar.querySelectorAll(".filter-tab").forEach((b) => {
+    filterBar.querySelectorAll(".vh-cyl-filter-btn").forEach((b) => {
       const on = b === btn;
       b.classList.toggle("active", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
-    renderSlidesForFilter(btn.dataset.filter || "all");
+    renderSlides(btn.dataset.filter || "all");
+    applyDrumPosition(0);
   });
 
-  viewport.addEventListener("mousemove", (e) => {
-    const r = viewport.getBoundingClientRect();
-    tilt.targetX = (((e.clientX - r.left) / Math.max(1, r.width)) - 0.5) * 6;
-    tilt.targetY = -(((e.clientY - r.top) / Math.max(1, r.height)) - 0.5) * 4.5;
-  });
+  renderSlides("all");
+  applyDrumPosition(0);
 
-  viewport.addEventListener("mouseleave", () => {
-    tilt.targetX = 0;
-    tilt.targetY = 0;
-  });
-
-  // Wheel rotation inside drum (releases cleanly at top/bottom bounds so page never traps scroll)
-  let wheelLock = false;
-  viewport.addEventListener(
-    "wheel",
-    (e) => {
-      if (filteredList.length <= 1 || Math.abs(e.deltaY) < 12) return;
-      const down = e.deltaY > 0;
-      if ((down && targetIdx < filteredList.length - 1) || (!down && targetIdx > 0)) {
-        e.preventDefault();
-        if (wheelLock) return;
-        wheelLock = true;
-        step(down ? 1 : -1);
-        window.setTimeout(() => { wheelLock = false; }, 260);
-      }
-    },
-    { passive: false }
-  );
-
-  let dragStartY = null;
-  viewport.addEventListener("pointerdown", (e) => { dragStartY = e.clientY; });
-  viewport.addEventListener("pointerup", (e) => {
-    if (dragStartY === null) return;
-    const dy = e.clientY - dragStartY;
-    dragStartY = null;
-    if (Math.abs(dy) > 36) step(dy < 0 ? 1 : -1);
-  });
-
-  viewport.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); step(1); }
-    if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
-  });
-
-  renderSlidesForFilter("all");
-  window.requestAnimationFrame(tickBarrel);
+  return {
+    getCount: () => filtered.length,
+    applyDrumPosition
+  };
 }
 
 // ============================================================
-// 4 & 5. UNIFIED 60FPS SCROLL LERP CHOREOGRAPHY
-// (Hero Wordmark, Kinetic Inline Statement, Capabilities Slide, Let's Cook Split)
+// 4, 5 & 6. UNIFIED 60FPS VIDEO CHOREOGRAPHY
 // ============================================================
-function initEditorialChoreography() {
-  const wordmark = document.getElementById("heroWordmarkBleed");
-  const indexCounter = document.getElementById("heroIndexCounter");
+function initVideoScrollChoreography() {
+  const heroRunway = document.getElementById("heroRunway");
+  const topBar = document.getElementById("vhTopBar");
+  const heroCenter = document.getElementById("vhHeroCenterInner");
+  const heroWordmark = document.getElementById("heroWordmarkBleed");
+  const portalPill = document.getElementById("heroPortalPill");
+  const pillLetters = document.getElementById("heroPillLetters");
+
+  const cylRunway = document.getElementById("cylinder-showcase");
+  const cylVeil = document.getElementById("cylBrightVeil");
+
   const kineticBlock = document.getElementById("kineticWordsBlock");
-  const words = kineticBlock ? Array.from(kineticBlock.querySelectorAll(".k-word")) : [];
-  const pills = kineticBlock ? Array.from(kineticBlock.querySelectorAll(".k-inline-pill")) : [];
-  const capStage = document.getElementById("capabilities");
-  const capBg = document.getElementById("capBgWord");
-  const capRow = document.getElementById("capCardsRow");
-  const cookSec = document.getElementById("contact");
+  const words = kineticBlock ? Array.from(kineticBlock.querySelectorAll(".vh-k-word")) : [];
+  const pillImgs = kineticBlock ? Array.from(kineticBlock.querySelectorAll(".vh-k-pill-img")) : [];
+
+  const svcRunway = document.getElementById("capabilities");
+  const svcRail = document.getElementById("servicesRail");
+
+  const cookRunway = document.getElementById("contact");
+  const cookBox = document.getElementById("cookMediaBox");
+  const cookImg = document.getElementById("cookBgImg");
+  const cookScrim = document.getElementById("cookScrim");
   const cookLeft = document.getElementById("cookWordLeft");
   const cookRight = document.getElementById("cookWordRight");
+  const cookFormLayer = document.getElementById("cookFormLayer");
 
-  const reduced = prefersReducedMotion();
-  if (reduced) {
-    words.forEach((w) => w.classList.add("is-lit"));
-    return;
-  }
+  if (prefersReducedMotion()) return;
 
-  let curHero = 0;
-  let curKinetic = 0.25;
-  let curCap = 0.5;
-  let curCook = 0;
+  const progressOf = (el) => {
+    if (!el) return 0;
+    const span = Math.max(1, el.offsetHeight - window.innerHeight);
+    return Math.min(1, Math.max(0, (window.scrollY - el.offsetTop) / span));
+  };
+
+  let smHero = 0;
+  let smCyl = 0;
+  let smKin = 0.2;
+  let smSvc = 0;
+  let smCook = 0;
 
   const tick = () => {
-    const sy = window.scrollY || 0;
     const vh = window.innerHeight || 860;
+    const vw = window.innerWidth || 1280;
 
-    // A. Hero wordmark — gently expands spacing & translates downward (never collides with game above!)
-    if (wordmark) {
-      const targetHero = Math.min(1, sy / 540);
-      curHero += (targetHero - curHero) * 0.14;
-      wordmark.style.transform = `translate3d(0, ${(curHero * 16).toFixed(1)}px, 0) scale(${(1 - curHero * 0.035).toFixed(3)})`;
-      wordmark.style.letterSpacing = `${(-0.045 + curHero * 0.06).toFixed(4)}em`;
-    }
+    // STAGE 2: Hero Wordmark lift + WORK Portal Pill scale exponential zoom -> pitch black
+    if (heroRunway) {
+      smHero += (progressOf(heroRunway) - smHero) * 0.2;
+      const t1 = Math.min(1, smHero / 0.48);
+      const t2 = Math.max(0, (smHero - 0.48) / 0.52);
 
-    if (indexCounter && appState?.projects?.length) {
-      const stepIdx = Math.min(appState.projects.length, 1 + Math.floor(sy / 420));
-      indexCounter.textContent = `${String(stepIdx).padStart(2, "0")} — ${String(appState.projects.length).padStart(2, "0")}`;
-    }
-
-    // B. Kinetic statement smooth wave illumination & inline pill tilt
-    if (kineticBlock && words.length > 0) {
-      const r = kineticBlock.getBoundingClientRect();
-      const targetK = Math.min(1, Math.max(0.18, (vh * 0.92 - r.top) / Math.max(240, r.height * 0.95)));
-      curKinetic += (targetK - curKinetic) * 0.14;
-      const litCount = curKinetic * words.length;
-      words.forEach((w, idx) => {
-        const on = idx < litCount;
-        w.classList.toggle("is-lit", on);
-        const lift = on ? 0 : Math.min(6, (idx - litCount + 1) * 2.5);
-        w.style.transform = `translate3d(0, ${lift.toFixed(1)}px, 0)`;
-      });
-      pills.forEach((p, idx) => {
-        const rot = ((idx % 2 === 0 ? -1 : 1) * (1 - curKinetic) * 5).toFixed(2);
-        const sc = (0.94 + curKinetic * 0.08).toFixed(3);
-        p.style.transform = `translateY(-0.08em) rotate(${rot}deg) scale(${sc})`;
-      });
-    }
-
-    // C. Capabilities sticky/scroll horizontal card glide across giant CAPABILITIES wordmark
-    if (capStage && capRow) {
-      if (window.innerWidth <= 980) {
-        capRow.style.transform = "";
-        if (capBg) capBg.style.transform = "";
-      } else {
-        const r = capStage.getBoundingClientRect();
-        const targetCap = Math.min(1, Math.max(0, (vh - r.top) / Math.max(1, vh + r.height)));
-        curCap += (targetCap - curCap) * 0.14;
-        const cardShift = (0.5 - curCap) * 340;
-        const bgShift = (curCap - 0.5) * 90;
-        capRow.style.transform = `translate3d(${cardShift.toFixed(1)}px, 0, 0)`;
-        if (capBg) {
-          capBg.style.transform = `translate3d(${bgShift.toFixed(1)}px, 0, 0)`;
-        }
+      if (heroCenter) {
+        heroCenter.style.transform = `translate3d(0, ${(-t1 * 18).toFixed(2)}vh, 0)`;
+        heroCenter.style.opacity = String(Math.max(0, 1 - t1 * 1.25).toFixed(3));
+      }
+      if (topBar) {
+        topBar.style.opacity = String(Math.max(0, 1 - t1 * 1.9).toFixed(3));
+      }
+      if (heroWordmark) {
+        heroWordmark.style.transform = `translate3d(0, ${(-t1 * 56).toFixed(2)}vh, 0) rotate(${(-t1 * 2.1).toFixed(2)}deg)`;
+      }
+      if (portalPill) {
+        const pillTopPct = 104 - t1 * 48;
+        const scale = 1 + Math.pow(t2, 1.4) * 40;
+        portalPill.style.top = `${pillTopPct.toFixed(1)}%`;
+        portalPill.style.opacity = t1 < 0.08 ? "0" : "1";
+        portalPill.style.transform = `translate(-50%, -50%) scale(${scale.toFixed(3)})`;
+      }
+      if (pillLetters) {
+        pillLetters.style.opacity = String(Math.max(0, 1 - t2 * 3.8).toFixed(2));
       }
     }
 
-    // D. "LET'S COOK" pure typographic split expansion
-    if (cookSec) {
-      const r = cookSec.getBoundingClientRect();
-      const inView = r.top < vh * 0.85 && r.bottom > 0;
-      cookSec.classList.toggle("is-in-view", inView);
-      const targetCook = Math.min(1, Math.max(0, (vh - r.top) / Math.max(1, vh + r.height)));
-      curCook += (targetCook - curCook) * 0.12;
-      const splitPx = curCook * 56;
-      if (cookLeft) cookLeft.style.transform = `translate3d(${(-splitPx).toFixed(1)}px, 0, 0)`;
-      if (cookRight) cookRight.style.transform = `translate3d(${splitPx.toFixed(1)}px, 0, 0)`;
+    // STAGE 3: Sticky 3D Cylindrical Drum Rotation + Tail Light Veil Fade
+    if (cylRunway && barrelController) {
+      smCyl += (progressOf(cylRunway) - smCyl) * 0.18;
+      const total = barrelController.getCount();
+      const drumFloat = Math.min(1, smCyl / 0.84) * Math.max(0, total - 1);
+      barrelController.applyDrumPosition(drumFloat);
+
+      if (cylVeil) {
+        const veilP = Math.max(0, (smCyl - 0.84) / 0.16);
+        cylVeil.style.opacity = String(veilP.toFixed(3));
+      }
+    }
+
+    // STAGE 4: Kinetic Statement word-by-word darkening
+    if (kineticBlock && words.length > 0) {
+      const r = kineticBlock.getBoundingClientRect();
+      const tgtK = Math.min(1, Math.max(0.16, (vh * 0.9 - r.top) / Math.max(220, r.height * 0.95)));
+      smKin += (tgtK - smKin) * 0.16;
+      const lit = Math.ceil(smKin * words.length);
+      words.forEach((w, idx) => w.classList.toggle("is-lit", idx < lit));
+      pillImgs.forEach((img, idx) => {
+        const sc = (0.92 + smKin * 0.1).toFixed(3);
+        const rot = ((idx % 2 === 0 ? -1 : 1) * (1 - smKin) * 4).toFixed(2);
+        img.style.transform = `translateY(-0.08em) rotate(${rot}deg) scale(${sc})`;
+      });
+    }
+
+    // STAGE 5: Sticky SERVICES Wordmark + Sliding Frosted Glass Cards Over Letters
+    if (svcRunway && svcRail) {
+      if (vw <= 900) {
+        svcRail.style.transform = "";
+      } else {
+        smSvc += (progressOf(svcRunway) - smSvc) * 0.16;
+        const startX = vw * 0.52;
+        const endX = -(Math.max(400, svcRail.scrollWidth - vw * 0.82));
+        const curX = startX + smSvc * (endX - startX);
+        svcRail.style.transform = `translate3d(${curX.toFixed(1)}px, 0, 0)`;
+      }
+    }
+
+    // STAGE 6: "LET'S COOK" Center Image Zoom -> Blurred Studio Backdrop + Form Fade
+    if (cookRunway && cookBox) {
+      smCook += (progressOf(cookRunway) - smCook) * 0.16;
+      const zP = Math.min(1, smCook / 0.58);
+      const bP = Math.max(0, (smCook - 0.56) / 0.36);
+      const scale = vw > 900 ? 0.34 + zP * 0.72 : 0.65 + zP * 0.4;
+
+      cookBox.style.transform = `scale(${scale.toFixed(3)})`;
+      if (cookImg) {
+        const blurPx = bP * 14;
+        const bright = 1 - bP * 0.28;
+        cookImg.style.filter = `blur(${blurPx.toFixed(1)}px) brightness(${bright.toFixed(2)})`;
+      }
+      if (cookScrim) {
+        cookScrim.style.opacity = String(bP.toFixed(3));
+      }
+      const wordPush = zP * 220;
+      const wordFade = Math.max(0, 1 - zP * 1.45);
+      if (cookLeft) {
+        cookLeft.style.transform = `translate3d(${(-wordPush).toFixed(1)}px, 0, 0)`;
+        cookLeft.style.opacity = String(wordFade.toFixed(2));
+      }
+      if (cookRight) {
+        cookRight.style.transform = `translate3d(${wordPush.toFixed(1)}px, 0, 0)`;
+        cookRight.style.opacity = String(wordFade.toFixed(2));
+      }
+      if (cookFormLayer) {
+        const fOp = Math.min(1, Math.max(0, bP * 1.15));
+        cookFormLayer.style.opacity = String(fOp.toFixed(3));
+        cookFormLayer.style.transform = `translate3d(0, ${((1 - fOp) * 24).toFixed(1)}px, 0)`;
+        cookFormLayer.classList.toggle("is-active", fOp > 0.35);
+      }
     }
 
     window.requestAnimationFrame(tick);
@@ -1130,95 +966,14 @@ function initEditorialChoreography() {
 }
 
 // ============================================================
-// 6. CONTACT SPOTLIGHT + MAILTO FORM (ZERO PEOPLE BACKDROP)
+// CONTACT FORM, PORTAL CLICK JUMP & GODOT 2D MODAL
 // ============================================================
-function initCookContactStage() {
-  const sec = document.getElementById("contact");
-  const form = document.getElementById("contactForm");
-  if (!sec) return;
-
-  sec.addEventListener("mousemove", (e) => {
-    const r = sec.getBoundingClientRect();
-    const xPct = (((e.clientX - r.left) / Math.max(1, r.width)) * 100).toFixed(1);
-    const yPct = (((e.clientY - r.top) / Math.max(1, r.height)) * 100).toFixed(1);
-    sec.style.setProperty("--cook-mx", `${xPct}%`);
-    sec.style.setProperty("--cook-my", `${yPct}%`);
-  });
-
-  form?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = document.getElementById("contactName")?.value?.trim() || "";
-    const email = document.getElementById("contactEmail")?.value?.trim() || "";
-    const msg = document.getElementById("contactMsg")?.value?.trim() || "";
-    const targetEmail = appState?.profile?.email || "hitensolanki1018@gmail.com";
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${name || "Visitor"}`);
-    const body = encodeURIComponent(`From: ${name} (${email})\n\n${msg}`);
-    showToast("Opening your email client with drafted message...");
-    window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
-  });
-}
-
-// ============================================================
-// ARCHITECTURAL FLUTED STUDIO WALL
-// ============================================================
-function initHeroFluteBackdrop() {
-  const canvas = document.getElementById("heroFluteCanvas");
-  const section = document.getElementById("top");
-  if (!canvas || !section || !canvas.getContext) return;
-
-  const paint = () => {
-    const w = section.clientWidth || 1280;
-    const h = section.clientHeight || 680;
-    if (canvas.width !== w || canvas.height !== h) {
-      canvas.width = w;
-      canvas.height = h;
-    }
-    const ctx = canvas.getContext("2d");
-    const bgGrad = ctx.createLinearGradient(0, 0, w, h);
-    bgGrad.addColorStop(0, "#161d28");
-    bgGrad.addColorStop(0.62, "#191513");
-    bgGrad.addColorStop(1, "#111111");
-    ctx.fillStyle = bgGrad;
-    ctx.fillRect(0, 0, w, h);
-
-    const warm = ctx.createRadialGradient(w * 0.62, h * 0.44, 16, w * 0.62, h * 0.44, Math.max(w * 0.46, 320));
-    warm.addColorStop(0, "rgba(255, 85, 0, 0.22)");
-    warm.addColorStop(0.55, "rgba(180, 62, 24, 0.08)");
-    warm.addColorStop(1, "rgba(17, 17, 17, 0)");
-    ctx.fillStyle = warm;
-    ctx.fillRect(0, 0, w, h);
-
-    const ribW = 14;
-    for (let x = 0; x < w; x += ribW) {
-      const g = ctx.createLinearGradient(x, 0, x + ribW, 0);
-      g.addColorStop(0, "rgba(255, 255, 255, 0.042)");
-      g.addColorStop(0.28, "rgba(255, 255, 255, 0.012)");
-      g.addColorStop(0.7, "rgba(0, 0, 0, 0.26)");
-      g.addColorStop(1, "rgba(0, 0, 0, 0.36)");
-      ctx.fillStyle = g;
-      ctx.fillRect(x, 0, ribW, h);
-    }
-
-    const fade = ctx.createLinearGradient(0, h * 0.58, 0, h);
-    fade.addColorStop(0, "rgba(17, 17, 17, 0)");
-    fade.addColorStop(1, "#111111");
-    ctx.fillStyle = fade;
-    ctx.fillRect(0, 0, w, h);
-  };
-
-  paint();
-  let t = null;
-  window.addEventListener("resize", () => {
-    if (t) window.clearTimeout(t);
-    t = window.setTimeout(paint, 120);
-  });
-}
-
-// ============================================================
-// LIVE PLAYABLE GODOT 2D PLATFORMER IN HERO DISPLAY
-// ============================================================
-function initHeroMiniCanvas() {
-  if (typeof window.mountGodotKnightGame === "function") {
+function openGodotModal() {
+  const modal = document.getElementById("godotPlayModal");
+  if (!modal) return;
+  modal.hidden = false;
+  if (!godotModalMounted && typeof window.mountGodotKnightGame === "function") {
+    godotModalMounted = true;
     window.mountGodotKnightGame({
       cartridgeId: "heroPlayCartridge",
       canvasId: "heroPlayCanvas",
@@ -1237,47 +992,66 @@ function initHeroMiniCanvas() {
   }
 }
 
-// ============================================================
-// GITHUB REST API AUTO-FRESHNESS
-// ============================================================
+function initContactAndModal() {
+  document.getElementById("openGodotQuickBtn")?.addEventListener("click", openGodotModal);
+  document.getElementById("closeGodotModalBtn")?.addEventListener("click", () => {
+    const m = document.getElementById("godotPlayModal");
+    if (m) m.hidden = true;
+  });
+
+  document.getElementById("heroPortalPill")?.addEventListener("click", (e) => {
+    e.preventDefault();
+    const cyl = document.getElementById("cylinder-showcase");
+    if (cyl) {
+      window.scrollTo({ top: cyl.offsetTop + 120, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+    }
+  });
+
+  document.getElementById("copyEmailBtn")?.addEventListener("click", () => {
+    const email = appState?.profile?.email || "hitensolanki1018@gmail.com";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(() => showToast(`Copied: ${email}`)).catch(() => showToast(email));
+    } else {
+      showToast(email);
+    }
+  });
+
+  document.getElementById("contactForm")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("contactName")?.value?.trim() || "";
+    const email = document.getElementById("contactEmail")?.value?.trim() || "";
+    const msg = document.getElementById("contactMsg")?.value?.trim() || "";
+    const targetEmail = appState?.profile?.email || "hitensolanki1018@gmail.com";
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${name || "Visitor"}`);
+    const body = encodeURIComponent(`From: ${name} (${email})\n\n${msg}`);
+    showToast("Opening email client...");
+    window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      const m = document.getElementById("godotPlayModal");
+      if (m && !m.hidden) m.hidden = true;
+    }
+  });
+}
+
 async function fetchGithubActivity(username, fallbackUrl) {
   const container = document.getElementById("githubFeed");
   if (!container || !username) return;
-
   try {
     const res = await fetch(`https://api.github.com/users/${encodeURIComponent(username)}/repos?sort=pushed&per_page=4`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const repos = await res.json();
-
-    if (!Array.isArray(repos) || repos.length === 0) {
-      container.innerHTML = `<a href="${esc(fallbackUrl)}" target="_blank" rel="noopener noreferrer" class="github-mini-pill">Open GitHub Profile</a>`;
-      return;
-    }
-
+    if (!Array.isArray(repos) || !repos.length) return;
     container.innerHTML = repos
-      .map((r) => {
-        const date = r.pushed_at ? r.pushed_at.slice(0, 10) : "Recent";
-        const lang = r.language || "Code";
-        return `
-        <a href="${esc(r.html_url)}" target="_blank" rel="noopener noreferrer" class="github-mini-pill">
-          <span>${esc(r.name)}</span>
-          <span style="color: var(--ink-muted);">· ${esc(lang)} · ${esc(date)}</span>
-        </a>
-      `;
-      })
+      .map((r) => `<a href="${esc(r.html_url)}" target="_blank" rel="noopener noreferrer" class="vh-cook-repo-pill">${esc(r.name)} · ${esc(r.language || "Code")}</a>`)
       .join("");
   } catch {
-    container.innerHTML = `
-      <a href="${esc(fallbackUrl)}" target="_blank" rel="noopener noreferrer" class="github-mini-pill">
-        github.com/${esc(username)}
-      </a>
-    `;
+    container.innerHTML = `<a href="${esc(fallbackUrl)}" target="_blank" rel="noopener noreferrer" class="vh-cook-repo-pill">@${esc(username)}</a>`;
   }
 }
 
-// ============================================================
-// EVENTS & TOAST
-// ============================================================
 function showToast(text) {
   const t = document.getElementById("studioToast");
   if (!t) return;
@@ -1287,52 +1061,10 @@ function showToast(text) {
   toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
 }
 
-function wireEvents() {
-  document.getElementById("copyEmailBtn")?.addEventListener("click", () => {
-    const email = appState.profile.email;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard
-        .writeText(email)
-        .then(() => showToast(`Copied: ${email}`))
-        .catch(() => showToast(`Email: ${email}`));
-    } else {
-      showToast(`Email: ${email}`);
-    }
-  });
-
-  const nav = document.getElementById("mainNav");
-  const toggle = document.getElementById("menuToggle");
-  if (nav && toggle) {
-    const setOpen = (on) => {
-      nav.classList.toggle("open", on);
-      toggle.setAttribute("aria-expanded", on ? "true" : "false");
-      toggle.innerHTML = iconSvg(on ? "close" : "menu", 20);
-    };
-    toggle.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
-    nav.querySelectorAll("a").forEach((a) => {
-      a.addEventListener("click", () => {
-        setOpen(false);
-        nav.querySelectorAll("a").forEach((x) => x.classList.remove("active"));
-        a.classList.add("active");
-      });
-    });
-  }
-
-  window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && nav && nav.classList.contains("open") && toggle) {
-      nav.classList.remove("open");
-      toggle.setAttribute("aria-expanded", "false");
-      toggle.innerHTML = iconSvg("menu", 20);
-      toggle.focus();
-    }
-  });
-}
-
 async function bootApp() {
   const initial = getInitialPortfolioData();
   appState = initial.data;
   renderPortfolioShell();
-
   if (!initial.fromDraft) {
     const remote = await fetchRemotePortfolioData();
     if (remote && JSON.stringify(remote) !== JSON.stringify(appState)) {
