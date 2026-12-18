@@ -220,7 +220,7 @@ function renderPortfolioShell() {
                   ${iconSvg("arrowLeft", 14)}
                   <span>Prev</span>
                 </button>
-                <span style="font-family: var(--font-mono); font-size: 0.76rem; color: rgba(255,255,255,0.75);" id="cylCounter">01 / ${String(projects.length).padStart(2, "0")}</span>
+                <span style="font-family: var(--font-mono); font-size: 0.76rem; color: rgba(255,255,255,0.75); white-space: nowrap;" id="cylCounter">01 / ${String(projects.length).padStart(2, "0")}</span>
                 <button type="button" class="vh-pill-cta-outline" id="cylNextBtn" aria-label="Next build">
                   <span>Next</span>
                   ${iconSvg("arrowRight", 14)}
@@ -228,7 +228,7 @@ function renderPortfolioShell() {
               </span>
 
               <span style="font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; color: rgba(255,255,255,0.52);">
-                SCROLL TO ROTATE DRUM
+                SCROLL TO ROTATE · CLICK ANY CARD TO OPEN
               </span>
             </div>
 
@@ -703,14 +703,15 @@ function initCylinderDrumShowcase() {
           : "";
 
         return `
-          <article class="vh-cyl-slide" data-id="${esc(p.id)}">
+          <article class="vh-cyl-slide" data-id="${esc(p.id)}" data-href="${href}">
             ${media}
+            <a href="${href}" class="vh-cyl-slide-hit" aria-label="Open ${esc(p.title)} project page"></a>
             <div class="vh-cyl-slide-overlay">
               <span class="vh-cyl-kicker">${esc(p.categoryTag || p.category)}</span>
               <h3 class="vh-cyl-title">${esc(p.title)}</h3>
               <p class="vh-cyl-hook">${esc(p.hook)}</p>
               <div class="vh-cyl-actions">
-                <a href="${href}" class="vh-pill-cta-white">VIEW PROJECT ↗</a>
+                <span class="vh-pill-cta-white" aria-hidden="true">VIEW PROJECT ↗</span>
                 ${godotBtn}
               </div>
             </div>
@@ -720,7 +721,11 @@ function initCylinderDrumShowcase() {
 
     slides = Array.from(track.querySelectorAll(".vh-cyl-slide"));
     track.querySelectorAll(".js-open-godot-btn").forEach((btn) => {
-      btn.addEventListener("click", () => openGodotModal());
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openGodotModal();
+      });
     });
   };
 
@@ -741,6 +746,7 @@ function initCylinderDrumShowcase() {
       const delta = i - clamped;
       const abs = Math.abs(delta);
       const visible = abs <= 2.1;
+      const clickable = visible && abs <= 1.75;
       const ty = delta * 360;
       const tz = -abs * 180;
       const rotX = -delta * 30;
@@ -748,8 +754,9 @@ function initCylinderDrumShowcase() {
 
       slide.style.transform = `translate3d(0, ${ty.toFixed(1)}px, ${tz.toFixed(1)}px) rotateX(${rotX.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
       slide.style.opacity = visible ? String(Math.max(0.18, 1 - abs * 0.36).toFixed(2)) : "0";
-      slide.style.zIndex = String(10 - Math.round(abs));
-      slide.style.pointerEvents = abs < 0.45 ? "auto" : "none";
+      slide.style.zIndex = String(30 - Math.round(abs * 10));
+      slide.style.pointerEvents = clickable ? "auto" : "none";
+      slide.classList.toggle("is-clickable", clickable);
       slide.classList.toggle("is-center", abs < 0.45);
     });
   };
@@ -759,7 +766,7 @@ function initCylinderDrumShowcase() {
     if (!runway || total <= 1) return;
     const safeIdx = ((targetIdx % total) + total) % total;
     const span = Math.max(1, runway.offsetHeight - window.innerHeight);
-    const pTarget = (safeIdx / Math.max(1, total - 1)) * 0.82;
+    const pTarget = (safeIdx / Math.max(1, total - 1)) * 0.84;
     const targetY = runway.offsetTop + pTarget * span;
     if (prefersReducedMotion()) {
       manualOffset = safeIdx;
@@ -799,6 +806,9 @@ function initCylinderDrumShowcase() {
     });
     renderSlides(btn.dataset.filter || "all");
     applyDrumPosition(0);
+    if (runway && !prefersReducedMotion()) {
+      window.scrollTo({ top: runway.offsetTop + 16, behavior: "smooth" });
+    }
   });
 
   renderSlides("all");
