@@ -114,6 +114,32 @@
   color: var(--an-text);
 }
 
+.an-hero-shadow-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.25;
+  filter: grayscale(15%) contrast(106%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ananta-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 68% 42%, rgba(11, 13, 18, 0.45) 0%, rgba(11, 13, 18, 0.92) 78%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ananta-hero .wrap {
+  position: relative;
+  z-index: 2;
+}
+
 .ananta-hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
@@ -229,6 +255,33 @@
   color: var(--an-s4);
 }
 
+.an-pillar-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.36;
+  filter: grayscale(18%) contrast(104%);
+  transition: opacity 0.28s ease, transform 0.4s var(--ease-expo);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.an-season-pillar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(13, 16, 23, 0.72) 0%, rgba(11, 13, 18, 0.88) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.an-season-pillar:hover .an-pillar-bg-img {
+  opacity: 0.52;
+  transform: scale(1.04);
+}
+
 .an-pillar-bg-svg {
   position: absolute;
   inset: 0;
@@ -236,6 +289,7 @@
   height: 100%;
   opacity: 0.14;
   pointer-events: none;
+  z-index: 1;
 }
 
 .an-pillar-top {
@@ -286,8 +340,52 @@
 .an-pillar-slot-strip {
   margin-top: 28px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.an-lore-panel {
+  border: 1px solid var(--an-border);
+  border-radius: var(--radius-md);
+  background-color: var(--an-panel);
+  padding: 20px;
+}
+
+.an-lore-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.an-spoiler-box {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--an-border);
+}
+
+.an-spoiler-box[hidden] {
+  display: none;
+}
+
+.an-worlds-mini-grid {
+  display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.an-world-pill-box {
+  padding: 10px 12px;
+  background-color: #0e1118;
+  border: 1px solid var(--an-border);
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--an-soft);
 }
 
 /* ============================================================
@@ -300,7 +398,7 @@
   padding: 40px 0 64px;
 }
 
-/* Ambient Season Backdrop Canvas */
+/* Fixed Soft Shadow Image & Orbital SVG Backdrop */
 .an-ambient-layer {
   position: fixed;
   inset: 0;
@@ -309,10 +407,28 @@
   overflow: hidden;
 }
 
-.an-ambient-svg {
+.an-bg-shadow-plate {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  opacity: 0.11;
+  object-fit: cover;
+  opacity: 0.28;
+  filter: grayscale(10%) contrast(104%);
+  transition: opacity 0.3s ease;
+}
+
+.an-bg-shadow-veil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(11, 13, 18, 0.56) 0%, rgba(11, 13, 18, 0.9) 82%);
+}
+
+.an-ambient-svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  opacity: 0.12;
 }
 
 .env-mill-wheel {
@@ -441,11 +557,40 @@
 }
 
 .an-reader-article {
-  background-color: var(--an-scrim);
+  background-color: rgba(13, 16, 23, 0.92);
   color: var(--an-text);
   border: 1px solid var(--an-border);
   border-radius: var(--radius-lg);
-  padding: 36px 40px;
+  padding: 36px 44px;
+}
+
+.an-season-banner-card {
+  position: relative;
+  border: 1px solid var(--an-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 24px;
+  background-color: var(--an-panel);
+}
+
+.an-season-banner-img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+  opacity: 0.85;
+}
+
+.an-season-banner-caption {
+  padding: 12px 18px;
+  border-top: 1px solid var(--an-border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--an-muted);
 }
 
 .an-progress-bar {
@@ -485,11 +630,25 @@
 
 .an-prose-body p {
   font-family: var(--font-body);
-  font-size: 1.0625rem;
-  line-height: 1.76;
-  color: var(--an-soft);
-  max-width: 62ch;
-  margin-bottom: 20px;
+  font-size: 1.09375rem;
+  line-height: 1.82;
+  color: #dfe4ef;
+  max-width: 64ch;
+  margin-bottom: 22px;
+}
+
+.ananta-body.large-text .an-prose-body p {
+  font-size: 1.25rem;
+  line-height: 1.88;
+}
+
+.an-prose-body p.an-era-stamp {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--an-s4);
+  margin-bottom: 18px;
 }
 
 .an-prose-body p:last-child {
@@ -525,7 +684,11 @@
 }
 
 .ananta-body.calm-mode .an-ambient-layer {
-  opacity: 0.25;
+  opacity: 0.18;
+}
+
+.ananta-body.calm-mode .an-bg-shadow-plate {
+  opacity: 0.08;
 }
 
 @keyframes anSpinSlow {
@@ -560,7 +723,8 @@
   .an-seasons-columns {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .an-pillar-slot-strip {
+  .an-pillar-slot-strip,
+  .an-worlds-mini-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -568,6 +732,15 @@
 @media (max-width: 680px) {
   .an-top-links {
     display: none;
+  }
+  .an-crest {
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+  }
+  .an-calm-btn {
+    padding: 6px 10px;
+    font-size: 0.72rem;
+    white-space: nowrap;
   }
   .an-seasons-columns,
   .an-chapter-grid {

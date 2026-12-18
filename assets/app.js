@@ -61,7 +61,7 @@ function getInitialPortfolioData() {
 async function fetchRemotePortfolioData() {
   let data = null;
   try {
-    const res = await fetch("./data/projects.json?v=14.0", { cache: "no-store" });
+    const res = await fetch("./data/projects.json?v=15.0", { cache: "no-store" });
     if (res.ok) data = await res.json();
   } catch {
     /* keep synchronous fallback */

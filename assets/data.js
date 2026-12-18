@@ -139,17 +139,22 @@ window.FALLBACK_PORTFOLIO_DATA = {
       title: "ANANTA — The Eternal of Love",
       category: "Story",
       categoryTag: "Sci-Fi Universe · 4 Seasons",
-      previewGif: "",
-      placeholderTag: "[STORY UNIVERSE]",
-      placeholderSub: "Original 4-Season Sci-Fi Narrative & The Mill World",
-      placeholderKind: "ananta",
+      previewGif: "assets/images/projects/ananta/ananta-cover.jpg",
       stack: ["Original Fiction", "4 Seasons · 20 Chapters", "Astimost Mill", "World Splitter"],
       playUrl: "projects/ananta/",
       repoUrl: "https://github.com/Hiten013/Hiten013.github.io",
-      hook: "An original 4-season science-fiction universe spanning Astimost Mill, Diya/Diyana, the World Splitter, and a cyclical bloodline across time.",
+      hook: "An original 4-season science-fiction universe spanning Astimost Mill, Diya/Diyana, the World Splitter, and the Ashford bloodline across time.",
       devNote: "Engineered a multi-season interactive digital reader preserving all 20 chapters verbatim inside bespoke environmental atmospheres beginning with Season 01: The Mill.",
       whatItIs: "An original four-season science-fiction mystery narrative presented inside its own atmospheric reading experience.",
-      role: "Creator, Author & Worldbuilder"
+      role: "Creator, Author & Worldbuilder",
+      screenshots: [
+        "assets/images/projects/ananta/ananta-cover.jpg",
+        "assets/images/projects/ananta/mill-environment.jpg",
+        "assets/images/projects/ananta/season-1-visual.jpg",
+        "assets/images/projects/ananta/season-2-visual.jpg",
+        "assets/images/projects/ananta/season-3-visual.jpg",
+        "assets/images/projects/ananta/season-4-visual.jpg"
+      ]
     }
   ]
 };
