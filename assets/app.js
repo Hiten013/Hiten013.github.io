@@ -61,7 +61,7 @@ function getInitialPortfolioData() {
 async function fetchRemotePortfolioData() {
   let data = null;
   try {
-    const res = await fetch("./data/projects.json?v=16.0", { cache: "no-store" });
+    const res = await fetch("./data/projects.json?v=18.0", { cache: "no-store" });
     if (res.ok) data = await res.json();
   } catch {
     /* keep synchronous fallback */
@@ -211,6 +211,11 @@ function renderPortfolioShell() {
             </div>
 
             <div class="vh-cyl-drum-viewport" id="cylViewport" tabindex="0" aria-roledescription="carousel">
+              <div class="vh-cyl-golden-ribbon" id="cylGoldenRibbon" aria-hidden="true">
+                <span class="vh-cyl-golden-ribbon-line"></span>
+                <span class="vh-cyl-golden-ribbon-tag">FINAL BUILD · BALANCE LAB SYSTEMS ENGINE</span>
+                <span class="vh-cyl-golden-ribbon-line"></span>
+              </div>
               <div class="vh-cyl-track" id="cylTrack"></div>
             </div>
 
@@ -703,9 +708,14 @@ function initCylinderDrumShowcase() {
           ? `<button type="button" class="vh-pill-cta-outline js-open-godot-btn">${iconSvg("play", 13)} <span>Play 2D Demo</span></button>`
           : "";
 
+        const goldStrips = p.id === "balance-lab"
+          ? `<span class="vh-cyl-gold-strip vh-cyl-gold-strip-top" aria-hidden="true"></span><span class="vh-cyl-gold-strip vh-cyl-gold-strip-bottom" aria-hidden="true"></span>`
+          : "";
+
         return `
           <article class="vh-cyl-slide" data-id="${esc(p.id)}" data-href="${href}">
             ${media}
+            ${goldStrips}
             <a href="${href}" class="vh-cyl-slide-hit" aria-label="Open ${esc(p.title)} project page"></a>
             <div class="vh-cyl-slide-overlay">
               <span class="vh-cyl-kicker">${esc(p.categoryTag || p.category)}</span>
@@ -741,6 +751,9 @@ function initCylinderDrumShowcase() {
     }
     if (activeNote && filtered[active]) {
       activeNote.textContent = filtered[active].title;
+    }
+    if (runway) {
+      runway.classList.toggle("is-balancelab-active", filtered[active]?.id === "balance-lab");
     }
 
     slides.forEach((slide, i) => {

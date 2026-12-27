@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#111111" />
+    <meta name="theme-color" content="#0d0e12" />
     <title>BalanceLab — Game Balance Workbench | HITEN // HITU</title>
     <meta
       name="description"
@@ -12,185 +12,888 @@
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23111111' stroke='%232A2A2A' stroke-width='2'/><rect x='9' y='9' width='14' height='14' rx='3' fill='%2338BDF8'/></svg>"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23111111' stroke='%23E4A853' stroke-width='2'/><rect x='9' y='9' width='14' height='14' rx='3' fill='%2338BDF8'/></svg>"
     />
     <link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="../../assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="../../assets/style.css?v=16.0" />
+    <link rel="stylesheet" href="../../assets/style.css?v=18.0" />
+    <style>
+      .bl-page {
+        background-color: #0b0d12;
+        color: #f1f5f9;
+      }
+
+      .bl-gold-rule {
+        height: 3px;
+        width: 100%;
+        background: linear-gradient(90deg, transparent 0%, #9b7320 15%, #f6d365 45%, #fff2be 50%, #e4a853 60%, #9b7320 85%, transparent 100%);
+      }
+
+      .bl-hero {
+        position: relative;
+        padding: 104px 0 56px;
+        border-bottom: 1px solid #232734;
+        background:
+          radial-gradient(ellipse 75% 55% at 70% 10%, rgba(56, 189, 248, 0.11), transparent 65%),
+          radial-gradient(ellipse 60% 45% at 15% 0%, rgba(228, 168, 83, 0.1), transparent 60%),
+          linear-gradient(180deg, #0e1118 0%, #0b0d12 100%);
+      }
+
+      .bl-hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        gap: 36px;
+        align-items: center;
+      }
+
+      .bl-badge-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+
+      .bl-gold-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 12px;
+        border-radius: 9999px;
+        border: 1px solid rgba(246, 211, 101, 0.5);
+        background: linear-gradient(135deg, rgba(228, 168, 83, 0.16), rgba(228, 168, 83, 0.05));
+        color: #ffe29f;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .bl-cyan-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 5px 12px;
+        border-radius: 9999px;
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        background: rgba(56, 189, 248, 0.1);
+        color: #7dd3fc;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 500;
+      }
+
+      .bl-title {
+        font-family: var(--font-display);
+        font-size: clamp(2.5rem, 4.4vw, 3.85rem);
+        font-weight: 700;
+        line-height: 1.02;
+        letter-spacing: -0.03em;
+        color: #ffffff;
+        margin-bottom: 16px;
+      }
+
+      .bl-lead {
+        font-size: 1.0625rem;
+        line-height: 1.62;
+        color: #cbd5e1;
+        max-width: 54ch;
+        margin-bottom: 22px;
+      }
+
+      .bl-chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 26px;
+      }
+
+      .bl-chip {
+        padding: 5px 11px;
+        border-radius: 8px;
+        border: 1px solid #262c3a;
+        background: #131722;
+        color: #cbd5e1;
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+      }
+
+      .bl-cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .bl-btn-gold {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #ffe29f 0%, #e4a853 100%);
+        color: #111111;
+        font-family: var(--font-body);
+        font-size: 0.9375rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: transform 0.16s ease, box-shadow 0.16s ease;
+        box-shadow: 0 8px 26px rgba(228, 168, 83, 0.24);
+      }
+
+      .bl-btn-gold:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 32px rgba(228, 168, 83, 0.35);
+      }
+
+      .bl-btn-dark {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 18px;
+        border-radius: 10px;
+        border: 1px solid #2e3446;
+        background: #141824;
+        color: #e2e8f0;
+        font-family: var(--font-body);
+        font-size: 0.9375rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: border-color 0.16s ease, background-color 0.16s ease;
+      }
+
+      .bl-btn-dark:hover {
+        border-color: #38bdf8;
+        background: #192030;
+      }
+
+      .bl-monitor {
+        border-radius: 14px;
+        border: 1px solid #2a3040;
+        background: #121622;
+        overflow: hidden;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.03);
+      }
+
+      .bl-monitor-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 14px;
+        border-bottom: 1px solid #232836;
+        background: #0d1018;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: #94a3b8;
+      }
+
+      .bl-dots {
+        display: inline-flex;
+        gap: 6px;
+      }
+
+      .bl-dots span {
+        width: 9px;
+        height: 9px;
+        border-radius: 9999px;
+        background: #334155;
+      }
+
+      .bl-dots span:nth-child(1) { background: #fb7185; }
+      .bl-dots span:nth-child(2) { background: #fbbf24; }
+      .bl-dots span:nth-child(3) { background: #34d399; }
+
+      .bl-monitor-media {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        object-position: top center;
+      }
+
+      .bl-stat-strip {
+        margin-top: 40px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .bl-stat-card {
+        border-radius: 12px;
+        border: 1px solid #232836;
+        border-top: 2px solid #e4a853;
+        background: #121622;
+        padding: 16px 18px;
+      }
+
+      .bl-stat-card:nth-child(2) { border-top-color: #38bdf8; }
+      .bl-stat-card:nth-child(3) { border-top-color: #34d399; }
+      .bl-stat-card:nth-child(4) { border-top-color: #fb7185; }
+
+      .bl-stat-val {
+        font-family: var(--font-mono);
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #f8fafc;
+        margin-bottom: 4px;
+      }
+
+      .bl-stat-lbl {
+        font-size: 0.85rem;
+        color: #94a3b8;
+      }
+
+      .bl-section {
+        padding: 56px 0;
+        border-bottom: 1px solid #202431;
+      }
+
+      .bl-sec-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 26px;
+      }
+
+      .bl-sec-kicker {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #e4a853;
+        margin-bottom: 6px;
+      }
+
+      .bl-sec-title {
+        font-family: var(--font-display);
+        font-size: clamp(1.6rem, 2.7vw, 2.2rem);
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 6px;
+      }
+
+      .bl-sec-sub {
+        font-size: 0.95rem;
+        color: #94a3b8;
+        max-width: 64ch;
+      }
+
+      /* Section 1: Patch Comparison Switcher */
+      .bl-patch-shell {
+        border-radius: 14px;
+        border: 1px solid #242a38;
+        background: #121621;
+        padding: 24px;
+      }
+
+      .bl-tab-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 22px;
+      }
+
+      .bl-tab-btn {
+        padding: 8px 15px;
+        border-radius: 9999px;
+        border: 1px solid #2c3344;
+        background: #0d1018;
+        color: #94a3b8;
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.16s ease;
+      }
+
+      .bl-tab-btn:hover {
+        border-color: #38bdf8;
+        color: #e2e8f0;
+      }
+
+      .bl-tab-btn.active {
+        border-color: #e4a853;
+        background: rgba(228, 168, 83, 0.16);
+        color: #ffe29f;
+      }
+
+      .bl-compare-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .bl-patch-card {
+        border-radius: 12px;
+        border: 1px solid #262c3c;
+        background: #0d1018;
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .bl-patch-card.broken { border-top: 3px solid #fb7185; }
+      .bl-patch-card.balanced { border-top: 3px solid #34d399; }
+
+      .bl-patch-pill {
+        align-self: flex-start;
+        padding: 4px 10px;
+        border-radius: 9999px;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 600;
+      }
+
+      .bl-patch-card.broken .bl-patch-pill {
+        background: rgba(251, 113, 133, 0.14);
+        color: #fda4af;
+        border: 1px solid rgba(251, 113, 133, 0.4);
+      }
+
+      .bl-patch-card.balanced .bl-patch-pill {
+        background: rgba(52, 211, 153, 0.14);
+        color: #6ee7b7;
+        border: 1px solid rgba(52, 211, 153, 0.4);
+      }
+
+      .bl-patch-metric {
+        font-family: var(--font-mono);
+        font-size: 1.55rem;
+        font-weight: 700;
+        color: #ffffff;
+      }
+
+      .bl-meter-track {
+        height: 10px;
+        width: 100%;
+        border-radius: 9999px;
+        background: #1b2130;
+        overflow: hidden;
+      }
+
+      .bl-meter-fill {
+        height: 100%;
+        border-radius: 9999px;
+        transition: width 0.35s ease;
+      }
+
+      .bl-patch-card.broken .bl-meter-fill {
+        background: linear-gradient(90deg, #e11d48, #fb7185);
+      }
+
+      .bl-patch-card.balanced .bl-meter-fill {
+        background: linear-gradient(90deg, #059669, #34d399);
+      }
+
+      .bl-patch-copy {
+        font-size: 0.9375rem;
+        line-height: 1.6;
+        color: #cbd5e1;
+      }
+
+      /* Section 2: Clean 2-Column Interactive Math Bench */
+      .bl-lab-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+        gap: 24px;
+        border-radius: 14px;
+        border: 1px solid #242a38;
+        background: #121621;
+        padding: 24px;
+      }
+
+      .bl-controls-col {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .bl-control-box {
+        border-radius: 10px;
+        border: 1px solid #222736;
+        background: #0d1018;
+        padding: 14px 16px;
+      }
+
+      .bl-control-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 10px;
+      }
+
+      .bl-control-label {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #e2e8f0;
+      }
+
+      .bl-control-val {
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #38bdf8;
+      }
+
+      .bl-range {
+        width: 100%;
+        height: 6px;
+        border-radius: 9999px;
+        accent-color: #38bdf8;
+        cursor: pointer;
+      }
+
+      .bl-results-col {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        border-radius: 12px;
+        border: 1px solid #232838;
+        background: #0d1018;
+        padding: 20px;
+      }
+
+      .bl-verdict-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid #1e2433;
+      }
+
+      .bl-verdict-pill {
+        padding: 5px 12px;
+        border-radius: 9999px;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 700;
+      }
+
+      .bl-verdict-pill.ok {
+        background: rgba(52, 211, 153, 0.15);
+        color: #6ee7b7;
+        border: 1px solid rgba(52, 211, 153, 0.45);
+      }
+
+      .bl-verdict-pill.warn {
+        background: rgba(251, 113, 133, 0.15);
+        color: #fda4af;
+        border: 1px solid rgba(251, 113, 133, 0.45);
+      }
+
+      .bl-kpi-trio {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .bl-kpi-mini {
+        border-radius: 10px;
+        border: 1px solid #1e2433;
+        background: #121622;
+        padding: 12px;
+      }
+
+      .bl-kpi-mini-val {
+        font-family: var(--font-mono);
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #f8fafc;
+      }
+
+      .bl-kpi-mini-lbl {
+        font-size: 0.75rem;
+        color: #94a3b8;
+        margin-top: 3px;
+      }
+
+      .bl-svg-wrap {
+        border-radius: 10px;
+        border: 1px solid #1e2433;
+        background: #0a0c12;
+        padding: 12px;
+      }
+
+      .bl-svg-caption {
+        display: flex;
+        justify-content: space-between;
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        color: #94a3b8;
+        margin-bottom: 8px;
+      }
+
+      /* Section 3: Architecture Grid */
+      .bl-arch-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .bl-arch-card {
+        border-radius: 12px;
+        border: 1px solid #242a38;
+        border-top: 3px solid #38bdf8;
+        background: #121621;
+        padding: 22px;
+      }
+
+      .bl-arch-card:nth-child(1) { border-top-color: #e4a853; }
+      .bl-arch-card:nth-child(2) { border-top-color: #38bdf8; }
+      .bl-arch-card:nth-child(3) { border-top-color: #34d399; }
+      .bl-arch-card:nth-child(4) { border-top-color: #ff7c3a; }
+
+      .bl-arch-num {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        color: #e4a853;
+        margin-bottom: 8px;
+      }
+
+      .bl-arch-card h3 {
+        font-family: var(--font-display);
+        font-size: 1.2rem;
+        color: #ffffff;
+        margin-bottom: 8px;
+      }
+
+      .bl-arch-card p {
+        font-size: 0.9375rem;
+        line-height: 1.62;
+        color: #cbd5e1;
+      }
+
+      /* Gallery overrides */
+      .bl-thumb-strip {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      @media (max-width: 960px) {
+        .bl-hero-grid,
+        .bl-compare-grid,
+        .bl-lab-grid,
+        .bl-arch-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .bl-stat-strip {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .bl-kpi-trio {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .bl-thumb-strip {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 560px) {
+        .bl-stat-strip,
+        .bl-kpi-trio,
+        .bl-thumb-strip {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    </style>
   </head>
-  <body class="theme-attendance">
+  <body class="theme-attendance bl-page">
     <a class="skip-link" href="#balanceMain">Skip to BalanceLab details</a>
     <div id="sharedProjectHeader"></div>
 
     <main id="balanceMain">
-      <section class="detail-hero-band" id="overview">
+      <div class="bl-gold-rule" aria-hidden="true"></div>
+
+      <section class="bl-hero" id="overview">
         <div class="wrap">
           <div class="detail-crumb-row">
             <a href="../../#projects" class="detail-back-link">Back to Portfolio Grid</a>
-            <span class="status-tag-ok">Live Static App · Zero Backend</span>
+            <span class="bl-cyan-badge">Static Client-Side App · Zero Backend</span>
           </div>
 
-          <div class="detail-hero-grid">
-            <div class="detail-hero-copy">
-              <h1 class="detail-title">BalanceLab</h1>
-              <p class="detail-hook">
-                Browser-based game balance and economy stress-test workbench built to catch broken burst TTK, runaway inflation, slot bottlenecks, and round-economy snowballs before launch.
-              </p>
-
-              <div class="stack-row" style="margin-bottom: 24px;">
-                <span class="stack-chip">React 19</span>
-                <span class="stack-chip">Strict TypeScript</span>
-                <span class="stack-chip">Vite 8</span>
-                <span class="stack-chip">Tailwind CSS v4</span>
-                <span class="stack-chip">Recharts 3</span>
-                <span class="stack-chip">Zod 4</span>
-                <span class="stack-chip">Mulberry32 PRNG</span>
+          <div class="bl-hero-grid">
+            <div>
+              <div class="bl-badge-row">
+                <span class="bl-gold-badge">Final Build · Systems Showcase</span>
+                <span class="bl-cyan-badge">31 Automated Verification Tests</span>
               </div>
 
-              <div class="hero-cta-row">
+              <h1 class="bl-title">BalanceLab</h1>
+              <p class="bl-lead">
+                A genre-agnostic systems-design workbench built to catch broken crit bursts, runaway currency inflation, builder bottlenecks, and round-economy snowballs before players ever touch a patch.
+              </p>
+
+              <div class="bl-chip-row">
+                <span class="bl-chip">React 19</span>
+                <span class="bl-chip">Strict TypeScript</span>
+                <span class="bl-chip">Vite 8</span>
+                <span class="bl-chip">Tailwind CSS v4</span>
+                <span class="bl-chip">Recharts 3</span>
+                <span class="bl-chip">Zod 4</span>
+                <span class="bl-chip">Mulberry32 PRNG</span>
+                <span class="bl-chip">Web Worker</span>
+              </div>
+
+              <div class="bl-cta-row">
                 <a
                   href="https://hiten013.github.io/balance-lab/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="btn btn-primary"
+                  class="bl-btn-gold"
                 >
-                  Launch Live BalanceLab ↗
+                  Launch Live Workbench ↗
                 </a>
                 <a
                   href="https://github.com/Hiten013/balance-lab"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="btn btn-ghost"
+                  class="bl-btn-dark"
                 >
                   Source on GitHub
                 </a>
-                <a href="#quick-probe" class="btn btn-ghost">Quick Math Probe</a>
+                <a href="#patch-compare" class="bl-btn-dark">Compare Patch Fixes</a>
               </div>
             </div>
 
-            <div class="detail-hero-media">
+            <div class="bl-monitor">
+              <div class="bl-monitor-bar">
+                <span class="bl-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span>hiten013.github.io/balance-lab/</span>
+                <span>60 FPS · Deterministic</span>
+              </div>
               <img
                 src="../../assets/images/projects/balance-lab/dashboard.png"
-                alt="BalanceLab dashboard comparing v1.0 broken inflation curve against v1.1 balanced 20,000 Coin equilibrium cap"
+                alt="Updated BalanceLab UI displaying scenario pills, cyan-filled sliders, KPI cards, and Economy Curve comparison"
+                class="bl-monitor-media"
               />
             </div>
           </div>
 
-          <div class="detail-metrics-grid" style="margin-top: 32px;">
-            <div class="detail-metric-card">
-              <div class="detail-metric-val">10,000 Runs</div>
-              <div class="detail-metric-lbl">Seeded Mulberry32 Web Worker sim</div>
+          <div class="bl-stat-strip">
+            <div class="bl-stat-card">
+              <div class="bl-stat-val">141k -&gt; 20k Cap</div>
+              <div class="bl-stat-lbl">5% wealth tax stops unbounded inflation</div>
             </div>
-            <div class="detail-metric-card">
-              <div class="detail-metric-val">4 Genre Presets</div>
-              <div class="detail-metric-lbl">v1.0 Broken vs. v1.1 Balanced + Custom</div>
+            <div class="bl-stat-card">
+              <div class="bl-stat-val">10,000 Runs</div>
+              <div class="bl-stat-lbl">Seeded Monte Carlo TTK in Web Worker</div>
             </div>
-            <div class="detail-metric-card">
-              <div class="detail-metric-val">141k -> 20k Cap</div>
-              <div class="detail-metric-lbl">5% wealth tax stops linear inflation</div>
+            <div class="bl-stat-card">
+              <div class="bl-stat-val">42.4M -&gt; 0</div>
+              <div class="bl-stat-lbl">Matched builder slots &amp; repeatable sinks</div>
             </div>
-            <div class="detail-metric-card">
-              <div class="detail-metric-val">31 Unit Tests</div>
-              <div class="detail-metric-lbl">Verified math vectors &amp; Zod security</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- QUICK IN-PAGE MATH PROBE -->
-      <section class="studio-section" id="quick-probe">
-        <div class="wrap">
-          <div class="section-head">
-            <div>
-              <h2>Quick Probe: Armor Mitigation &amp; Wealth-Tax Cap</h2>
-              <p>Preview two core BalanceLab invariants right here, or launch the full workbench for Monte Carlo histograms, builder personas, and JSON export.</p>
-            </div>
-          </div>
-
-          <div class="detail-gallery-shell">
-            <div class="detail-flat-grid" style="padding-top: 0; border-top: none; margin-bottom: 18px;">
-              <div class="detail-flat-cell">
-                <div class="detail-metric-val" id="probeEffDps">245.0 DPS</div>
-                <div class="detail-metric-lbl">Effective DPS (K = 100 armor)</div>
-              </div>
-              <div class="detail-flat-cell">
-                <div class="detail-metric-val" id="probeTtk">40.82s</div>
-                <div class="detail-metric-lbl">Expected TTK (10,000 HP)</div>
-              </div>
-              <div class="detail-flat-cell">
-                <div class="detail-metric-val" id="probeEqCap">20,000 Coins</div>
-                <div class="detail-metric-lbl">Closed-form wealth cap</div>
-              </div>
-            </div>
-
-            <div class="detail-four-grid" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
-              <div class="field-group">
-                <label class="field-label" for="probeArmor">Target Armor (K=100)</label>
-                <input id="probeArmor" class="studio-input" type="number" min="0" max="1000" step="10" value="150" />
-              </div>
-              <div class="field-group">
-                <label class="field-label" for="probeCrit">Crit Chance (0 - 1)</label>
-                <input id="probeCrit" class="studio-input" type="number" min="0" max="1" step="0.05" value="0.30" />
-              </div>
-              <div class="field-group">
-                <label class="field-label" for="probeNetInflow">Net Pre-Tax Inflow / Day</label>
-                <input id="probeNetInflow" class="studio-input" type="number" min="0" max="20000" step="100" value="1000" />
-              </div>
-              <div class="field-group">
-                <label class="field-label" for="probeTaxRate">Daily Wealth Tax (0 - 0.5)</label>
-                <input id="probeTaxRate" class="studio-input" type="number" min="0" max="0.5" step="0.01" value="0.05" />
-              </div>
+            <div class="bl-stat-card">
+              <div class="bl-stat-val">R4 -&gt; R3 Buy</div>
+              <div class="bl-stat-lbl">Escalating loss bonus cures match snowball</div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- SYSTEMS ARCHITECTURE BREAKDOWN -->
-      <section class="studio-section" id="architecture">
+      <!-- SECTION 1: INTERACTIVE PATCH BEFORE/AFTER EXPLORER -->
+      <section class="bl-section" id="patch-compare">
         <div class="wrap">
-          <div class="section-head">
+          <div class="bl-sec-head">
             <div>
-              <h2>Systems Architecture &amp; Design Decisions</h2>
-              <p>Genre-agnostic simulation core separated cleanly from presets, schema validation, and chart rendering.</p>
+              <div class="bl-sec-kicker">01 · Interactive Patch Explorer</div>
+              <h2 class="bl-sec-title">Broken v1.0 vs. Balanced v1.1 Across 4 Genres</h2>
+              <p class="bl-sec-sub">
+                Switch between the four built-in game scenarios to inspect exact failure numbers alongside the mathematical fix shipped in v1.1.
+              </p>
             </div>
           </div>
 
-          <div class="detail-four-grid">
-            <article class="detail-block-card">
-              <div class="drawer-block-label">01 · Genre-Agnostic Core</div>
+          <div class="bl-patch-shell">
+            <div class="bl-tab-bar" role="tablist" aria-label="Built-in game scenarios">
+              <button type="button" class="bl-tab-btn active" data-preset="dungeon">01 · Dungeon SMP</button>
+              <button type="button" class="bl-tab-btn" data-preset="builder">02 · Base Builder</button>
+              <button type="button" class="bl-tab-btn" data-preset="arpg">03 · ARPG Boss</button>
+              <button type="button" class="bl-tab-btn" data-preset="tactical">04 · Tactical Rounds</button>
+            </div>
+
+            <div class="bl-compare-grid">
+              <article class="bl-patch-card broken">
+                <span class="bl-patch-pill" id="cmpBrokenTag">v1.0 Broken · Hyperinflation + Crit Melt</span>
+                <div class="bl-patch-metric" id="cmpBrokenMetric">141,000 Coins @ Day 30</div>
+                <div class="bl-meter-track">
+                  <div class="bl-meter-fill" id="cmpBrokenBar" style="width: 94%;"></div>
+                </div>
+                <p class="bl-patch-copy" id="cmpBrokenCopy">
+                  0 target armor and 60% crit at 3.0x multiplier melt a 10,000 HP boss in 9.09s (1,100 DPS), while 10 daily clears with 0% percentage sink inflate currency linearly without bound.
+                </p>
+              </article>
+
+              <article class="bl-patch-card balanced">
+                <span class="bl-patch-pill" id="cmpBalancedTag">v1.1 Balanced · Convergent Cap</span>
+                <div class="bl-patch-metric" id="cmpBalancedMetric">20,000 Coin Cap (15,707 @ D30)</div>
+                <div class="bl-meter-track">
+                  <div class="bl-meter-fill" id="cmpBalancedBar" style="width: 24%;"></div>
+                </div>
+                <p class="bl-patch-copy" id="cmpBalancedCopy">
+                  Adding 150 armor (40% damage taken), tuning crit to 30% @ 1.75x (245 DPS / 40.82s TTK), adding a 25-run pity guarantee, and enforcing a 5% daily tax stabilizes wealth.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: CLEAN 2-COLUMN LIVE ARMOR & ECONOMY PROBE -->
+      <section class="bl-section" id="quick-probe">
+        <div class="wrap">
+          <div class="bl-sec-head">
+            <div>
+              <div class="bl-sec-kicker">02 · Live Sandbox Probe</div>
+              <h2 class="bl-sec-title">Interactive Armor Mitigation &amp; Wealth-Tax Curve</h2>
+              <p class="bl-sec-sub">
+                Drag any parameter below to watch Effective DPS, TTK, and the 30-day currency curve bend toward (or diverge from) an equilibrium cap in real time.
+              </p>
+            </div>
+          </div>
+
+          <div class="bl-lab-grid">
+            <div class="bl-controls-col">
+              <div class="bl-control-box">
+                <div class="bl-control-top">
+                  <label class="bl-control-label" for="probeArmor">Target Armor (K = 100)</label>
+                  <span class="bl-control-val" id="probeArmorVal">150</span>
+                </div>
+                <input id="probeArmor" class="bl-range" type="range" min="0" max="500" step="10" value="150" />
+              </div>
+
+              <div class="bl-control-box">
+                <div class="bl-control-top">
+                  <label class="bl-control-label" for="probeCrit">Crit Chance (at 1.75x)</label>
+                  <span class="bl-control-val" id="probeCritVal">30%</span>
+                </div>
+                <input id="probeCrit" class="bl-range" type="range" min="0" max="100" step="5" value="30" />
+              </div>
+
+              <div class="bl-control-box">
+                <div class="bl-control-top">
+                  <label class="bl-control-label" for="probeNetInflow">Net Daily Pre-Tax Inflow</label>
+                  <span class="bl-control-val" id="probeInflowVal">1,000 Coins/d</span>
+                </div>
+                <input id="probeNetInflow" class="bl-range" type="range" min="0" max="5000" step="100" value="1000" />
+              </div>
+
+              <div class="bl-control-box">
+                <div class="bl-control-top">
+                  <label class="bl-control-label" for="probeTaxRate">Daily Wealth Tax Rate</label>
+                  <span class="bl-control-val" id="probeTaxVal">5%</span>
+                </div>
+                <input id="probeTaxRate" class="bl-range" min="0" max="20" step="1" value="5" type="range" />
+              </div>
+            </div>
+
+            <div class="bl-results-col">
+              <div class="bl-verdict-row">
+                <span style="font-family: var(--font-mono); font-size: 0.78rem; color: #94a3b8;">
+                  LIVE DIAGNOSTIC VERDICT
+                </span>
+                <span class="bl-verdict-pill ok" id="probeVerdict">Balanced / Convergent</span>
+              </div>
+
+              <div class="bl-kpi-trio">
+                <div class="bl-kpi-mini">
+                  <div class="bl-kpi-mini-val" id="probeEffDps">245.0 DPS</div>
+                  <div class="bl-kpi-mini-lbl">Effective DPS (500 base)</div>
+                </div>
+                <div class="bl-kpi-mini">
+                  <div class="bl-kpi-mini-val" id="probeTtk">40.82s</div>
+                  <div class="bl-kpi-mini-lbl">Expected TTK (10k HP)</div>
+                </div>
+                <div class="bl-kpi-mini">
+                  <div class="bl-kpi-mini-val" id="probeEqCap">20,000</div>
+                  <div class="bl-kpi-mini-lbl">Equilibrium Cap (Coins)</div>
+                </div>
+              </div>
+
+              <div class="bl-svg-wrap">
+                <div class="bl-svg-caption">
+                  <span>30-DAY SUPPLY CURVE (LIVE vs. 0% TAX)</span>
+                  <span id="probeD30Label">Day 30: 15,707 Coins</span>
+                </div>
+                <svg id="probeCurveSvg" viewBox="0 0 460 155" width="100%" height="155" role="img" aria-label="Live 30-day currency trajectory curve">
+                  <line x1="12" y1="138" x2="448" y2="138" stroke="#1e293b" stroke-width="1" />
+                  <line x1="12" y1="78" x2="448" y2="78" stroke="#1e293b" stroke-dasharray="3 3" stroke-width="1" />
+                  <line x1="12" y1="18" x2="448" y2="18" stroke="#1e293b" stroke-dasharray="3 3" stroke-width="1" />
+                  <path id="probeUntaxedPath" d="" fill="none" stroke="#fb7185" stroke-width="2" stroke-dasharray="5 4" />
+                  <path id="probeCapLine" d="" fill="none" stroke="#34d399" stroke-width="1.5" stroke-dasharray="4 4" />
+                  <path id="probeTaxedPath" d="" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: 4-MODULE ARCHITECTURE -->
+      <section class="bl-section" id="architecture">
+        <div class="wrap">
+          <div class="bl-sec-head">
+            <div>
+              <div class="bl-sec-kicker">03 · Engineering Design</div>
+              <h2 class="bl-sec-title">Built Like a Studio Tool, Not a Single-Game Script</h2>
+              <p class="bl-sec-sub">
+                Strict separation between pure mathematical simulation, validated presets, background threading, and accessible charts.
+              </p>
+            </div>
+          </div>
+
+          <div class="bl-arch-grid">
+            <article class="bl-arch-card">
+              <div class="bl-arch-num">01 · GENRE-AGNOSTIC MATH ENGINE</div>
+              <h3>Pure TypeScript Domain Core</h3>
               <p>
-                All formulas run in pure TypeScript with zero React or browser API dependencies, modeling abstract targets, daily faucets, hard sinks, parallel upgrade slots, and round loss-bonus ladders.
+                Every equation runs with zero browser or UI dependencies, tracking abstract targets, mitigation curves, daily sources vs. hard sinks, builder slot burn rates, and tactical loss-bonus tiers.
               </p>
             </article>
-            <article class="detail-block-card">
-              <div class="drawer-block-label">02 · Seeded Determinism</div>
+            <article class="bl-arch-card">
+              <div class="bl-arch-num">02 · SEEDED MONTE CARLO WORKER</div>
+              <h3>10,000 Reproducible Fights</h3>
               <p>
-                Uses a Mulberry32 PRNG instead of unseeded randomness and offloads runs of 5,000+ iterations into a Web Worker so tuning economy sliders never reshuffles combat TTK bars.
+                Uses a deterministic Mulberry32 PRNG instead of unseeded randomness and shifts runs of 5,000+ iterations onto a Web Worker so dragging economy sliders never lags or reshuffles combat histograms.
               </p>
             </article>
-            <article class="detail-block-card">
-              <div class="drawer-block-label">03 · Four Patch Case Studies</div>
+            <article class="bl-arch-card">
+              <div class="bl-arch-num">03 · FULL CLIENT-SIDE SHARING</div>
+              <h3>Engine-Ready JSON &amp; URL Hashes</h3>
               <p>
-                Ships side-by-side broken vs. balanced presets for Dungeon SMP, Base-Builder Timers (42.4k overflow reduced to 0k), ARPG Boss Loot, and Tactical Shooter Comeback Rounds.
+                Designers can export clean JSON snapshots ready for Godot, Unity, or custom servers, or share entire tuned configurations via compact base64url URL fragments without any backend database.
               </p>
             </article>
-            <article class="detail-block-card">
-              <div class="drawer-block-label">04 · Safe Sharing &amp; Export</div>
+            <article class="bl-arch-card">
+              <div class="bl-arch-num">04 · RUNTIME SAFETY &amp; CI GATE</div>
+              <h3>Strict Zod Guards &amp; Automated Deploy</h3>
               <p>
-                Strict Zod runtime schemas reject NaN, Infinity, oversized uploads, and prototype-pollution keys across JSON file imports, local storage recovery, and shareable base64url URL hashes.
+                Validates every uploaded config, local storage entry, and URL hash against finite numeric bounds, 256 KB limits, and prototype-pollution keys, backed by 31 unit tests in GitHub Actions.
               </p>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- APPLICATION SCREENSHOTS -->
-      <section class="studio-section" id="screenshots">
+      <!-- SECTION 4: 4-SCREENSHOT GALLERY -->
+      <section class="bl-section" id="screenshots">
         <div class="wrap">
-          <div class="section-head">
+          <div class="bl-sec-head">
             <div>
-              <h2>Workbench Captures</h2>
-              <p>Live views from the deployed static application showing broken-vs-balanced economy curves and 10,000-run Monte Carlo distributions.</p>
+              <div class="bl-sec-kicker">04 · Updated UI Captures</div>
+              <h2 class="bl-sec-title">Inside the Redesigned Workbench</h2>
+              <p class="bl-sec-sub">
+                Updated captures across all four views: Economy Curve, TTK &amp; Drop Pity, Base-Builder Personas, and Tactical Round Comeback.
+              </p>
             </div>
           </div>
 
@@ -203,26 +906,44 @@
               />
             </div>
             <div class="detail-gallery-caption" id="balShotCaption">
-              01 · Sources vs. Sinks Economy Curve · 141,000 Unbounded Baseline vs. 20,000 Coin Cap
+              01 · Dungeon SMP Economy Curve · Gradient Supply Area vs. 141,000 Unbounded Baseline
             </div>
-            <div class="detail-thumb-strip" style="grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 480px;">
+            <div class="bl-thumb-strip">
               <button
                 type="button"
                 class="detail-thumb-btn active"
                 data-bal-src="../../assets/images/projects/balance-lab/dashboard.png"
-                data-bal-cap="01 · Sources vs. Sinks Economy Curve · 141,000 Unbounded Baseline vs. 20,000 Coin Cap"
+                data-bal-cap="01 · Dungeon SMP Economy Curve · Gradient Supply Area vs. 141,000 Unbounded Baseline"
               >
                 <img src="../../assets/images/projects/balance-lab/dashboard.png" alt="Economy Curve view" />
-                <span>Economy Curve</span>
+                <span>01 · Economy</span>
               </button>
               <button
                 type="button"
                 class="detail-thumb-btn"
                 data-bal-src="../../assets/images/projects/balance-lab/combat-ttk.png"
-                data-bal-cap="02 · Action-RPG Boss Loop · 10,000-Run TTK Histogram, 25-Run Pity Curve & Live Replay"
+                data-bal-cap="02 · ARPG Boss Loop · 10,000-Run TTK Histogram, 25-Run Pity Curve &amp; Encounter Replay"
               >
-                <img src="../../assets/images/projects/balance-lab/combat-ttk.png" alt="TTK Histogram and Pity Curve view" />
-                <span>TTK &amp; Drop Pity</span>
+                <img src="../../assets/images/projects/balance-lab/combat-ttk.png" alt="TTK Histogram and Pity view" />
+                <span>02 · Combat &amp; Pity</span>
+              </button>
+              <button
+                type="button"
+                class="detail-thumb-btn"
+                data-bal-src="../../assets/images/projects/balance-lab/personas.png"
+                data-bal-cap="03 · Base-Builder Timers · Casual / Core / Grinder Pacing &amp; Repeatable Wall Sink"
+              >
+                <img src="../../assets/images/projects/balance-lab/personas.png" alt="Personas and pacing chart view" />
+                <span>03 · Personas</span>
+              </button>
+              <button
+                type="button"
+                class="detail-thumb-btn"
+                data-bal-src="../../assets/images/projects/balance-lab/rounds.png"
+                data-bal-cap="04 · Tactical Shooter Rounds · Escalating Loss Bonus Eliminates Round-4 Snowball"
+              >
+                <img src="../../assets/images/projects/balance-lab/rounds.png" alt="Tactical round comeback chart view" />
+                <span>04 · Rounds</span>
               </button>
             </div>
           </div>
@@ -232,47 +953,194 @@
 
     <div id="sharedProjectFooter"></div>
 
-    <script src="../../assets/project-shell.js?v=12.0"></script>
+    <script src="../../assets/project-shell.js?v=18.0"></script>
     <script>
       window.ProjectShell.mountHeaderFooter(
         "balance-lab",
         [
           { href: "#overview", label: "Overview" },
+          { href: "#patch-compare", label: "Patch Diff" },
           { href: "#quick-probe", label: "Math Probe" },
-          { href: "#architecture", label: "Architecture" },
           { href: "#screenshots", label: "Screens" }
         ],
         "https://github.com/Hiten013/balance-lab"
       );
 
       (() => {
+        const PRESET_DIFFS = {
+          dungeon: {
+            brokenTag: "v1.0 Broken · Crit Melt + Unbounded Inflation",
+            brokenMetric: "141,000 Coins @ Day 30 (9.09s TTK)",
+            brokenPct: 94,
+            brokenCopy:
+              "0 target armor and 60% crit at 3.0x multiplier melt a 10,000 HP boss in 9.09s (1,100 DPS), while 10 daily clears with 0% percentage sink inflate currency linearly without bound.",
+            balancedTag: "v1.1 Balanced · 40.82s Fight + 20k Cap",
+            balancedMetric: "20,000 Coin Cap (15,707 @ Day 30)",
+            balancedPct: 22,
+            balancedCopy:
+              "Adding 150 armor (40% damage taken), tuning crit to 30% @ 1.75x (245 DPS / 40.82s TTK), adding a 25-run pity guarantee, and enforcing a 5% daily tax stabilizes wealth."
+          },
+          builder: {
+            brokenTag: "v1.0 Broken · Builder Bottleneck Overflow",
+            brokenMetric: "42,400k Unspent Surplus (0% Idle)",
+            brokenPct: 90,
+            brokenCopy:
+              "With 3 parallel builders (26.67d total build time at 750k/day burn), players earning 2,340k/day cap tier storage in 8.55 days and overflow 42,400k Gold with nowhere to spend it.",
+            balancedTag: "v1.1 Balanced · Matched Burn + Repeatable Sink",
+            balancedMetric: "0k Surplus (20.0d Build / 20.20d Loot)",
+            balancedPct: 14,
+            balancedCopy:
+              "A 4th builder slot (20.0d build at 1,000k/day burn) paired with 990k/day core income aligns build and loot pacing at 1% idle time, while a repeatable wall sink absorbs grinder overflow."
+          },
+          arpg: {
+            brokenTag: "v1.0 Broken · 10.16s Melt + Gold Glut",
+            brokenMetric: "114,000 Gold @ Day 30 (2,460 DPS)",
+            brokenPct: 88,
+            brokenCopy:
+              "0 boss armor and 70% crit at 2.5x trivialize a 25,000 HP pinnacle encounter in 10.16s, while minimal crafting sinks push player gold past 114,000 with zero percentage drain.",
+            balancedTag: "v1.1 Balanced · 50.0s Fight + 35k Cap",
+            balancedMetric: "35,000 Gold Cap (500 Effective DPS)",
+            balancedPct: 30,
+            balancedCopy:
+              "200 boss armor (33.33% damage taken), 25% @ 2.0x crits, 25-run pity protection, 1,200/day crafting sink, and an 8% wealth tax lock fights at 50.0s and cap gold at 35,000."
+          },
+          tactical: {
+            brokenTag: "v1.0 Broken · Forced Double-Eco Snowball",
+            brokenMetric: "Full Buy Delayed to Round 4",
+            brokenPct: 82,
+            brokenCopy:
+              "A flat [1400, 1400, 1400] loss bonus leaves a team losing Round 1 pistol with 1,400 Credits in R2 and only 2,800 in R3 (< 3,900 Full Buy), forcing consecutive eco rounds.",
+            balancedTag: "v1.1 Balanced · Healthy Comeback Window",
+            balancedMetric: "Full Buy Ready by Round 3 (4,300 Credits)",
+            balancedPct: 35,
+            balancedCopy:
+              "Escalating [1900, 2400, 2900] loss-streak bonuses raise Round 3 starting funds to 4,300 Credits after one eco round, restoring competitive buy parity."
+          }
+        };
+
+        const tabBtns = document.querySelectorAll("[data-preset]");
+        const elBrokenTag = document.getElementById("cmpBrokenTag");
+        const elBrokenMetric = document.getElementById("cmpBrokenMetric");
+        const elBrokenBar = document.getElementById("cmpBrokenBar");
+        const elBrokenCopy = document.getElementById("cmpBrokenCopy");
+        const elBalTag = document.getElementById("cmpBalancedTag");
+        const elBalMetric = document.getElementById("cmpBalancedMetric");
+        const elBalBar = document.getElementById("cmpBalancedBar");
+        const elBalCopy = document.getElementById("cmpBalancedCopy");
+
+        tabBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const key = btn.getAttribute("data-preset");
+            const data = key ? PRESET_DIFFS[key] : null;
+            if (!data) return;
+            tabBtns.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            if (elBrokenTag) elBrokenTag.textContent = data.brokenTag;
+            if (elBrokenMetric) elBrokenMetric.textContent = data.brokenMetric;
+            if (elBrokenBar) elBrokenBar.style.width = `${data.brokenPct}%`;
+            if (elBrokenCopy) elBrokenCopy.textContent = data.brokenCopy;
+            if (elBalTag) elBalTag.textContent = data.balancedTag;
+            if (elBalMetric) elBalMetric.textContent = data.balancedMetric;
+            if (elBalBar) elBalBar.style.width = `${data.balancedPct}%`;
+            if (elBalCopy) elBalCopy.textContent = data.balancedCopy;
+          });
+        });
+
         const armorEl = document.getElementById("probeArmor");
         const critEl = document.getElementById("probeCrit");
         const inflowEl = document.getElementById("probeNetInflow");
         const taxEl = document.getElementById("probeTaxRate");
+        const armorVal = document.getElementById("probeArmorVal");
+        const critVal = document.getElementById("probeCritVal");
+        const inflowVal = document.getElementById("probeInflowVal");
+        const taxVal = document.getElementById("probeTaxVal");
         const dpsOut = document.getElementById("probeEffDps");
         const ttkOut = document.getElementById("probeTtk");
         const capOut = document.getElementById("probeEqCap");
+        const verdictEl = document.getElementById("probeVerdict");
+        const d30Label = document.getElementById("probeD30Label");
+        const taxedPath = document.getElementById("probeTaxedPath");
+        const untaxedPath = document.getElementById("probeUntaxedPath");
+        const capLine = document.getElementById("probeCapLine");
 
         const updateProbe = () => {
           const armor = Math.max(0, Number(armorEl.value) || 0);
-          const crit = Math.min(1, Math.max(0, Number(critEl.value) || 0));
+          const critPct = Math.min(100, Math.max(0, Number(critEl.value) || 0));
+          const crit = critPct / 100;
           const inflow = Math.max(0, Number(inflowEl.value) || 0);
-          const tax = Math.min(0.99, Math.max(0, Number(taxEl.value) || 0));
+          const taxPct = Math.min(50, Math.max(0, Number(taxEl.value) || 0));
+          const tax = taxPct / 100;
+
+          if (armorVal) armorVal.textContent = `${armor}`;
+          if (critVal) critVal.textContent = `${critPct}%`;
+          if (inflowVal) inflowVal.textContent = `${inflow.toLocaleString("en-US")} Coins/d`;
+          if (taxVal) taxVal.textContent = `${taxPct}%`;
 
           const mult = 100 / (100 + armor);
           const critFactor = (1 - crit) + crit * 1.75;
           const effDps = 500 * critFactor * mult;
           const ttk = effDps > 0 ? 10000 / effDps : Infinity;
+          const cap = tax > 0 ? inflow / tax : null;
 
-          dpsOut.textContent = `${effDps.toFixed(1)} DPS`;
-          ttkOut.textContent = Number.isFinite(ttk) ? `${ttk.toFixed(2)}s` : "Infinite";
-          capOut.textContent =
-            tax > 0
-              ? `${Math.round(inflow / tax).toLocaleString("en-US")} Coins`
-              : inflow > 0
-                ? "Unbounded (Linear Growth)"
-                : "0 Coins";
+          if (dpsOut) dpsOut.textContent = `${effDps.toFixed(1)} DPS`;
+          if (ttkOut) ttkOut.textContent = Number.isFinite(ttk) ? `${ttk.toFixed(2)}s` : "Infinite";
+          if (capOut) {
+            capOut.textContent =
+              cap !== null
+                ? `${Math.round(cap).toLocaleString("en-US")}`
+                : inflow > 0
+                  ? "Unbounded"
+                  : "0";
+          }
+
+          const taxedSeries = [0];
+          const untaxedSeries = [0];
+          let wTaxed = 0;
+          let wUntaxed = 0;
+          for (let d = 1; d <= 30; d += 1) {
+            wTaxed = Math.max(0, wTaxed + inflow - wTaxed * tax);
+            wUntaxed = Math.max(0, wUntaxed + inflow);
+            taxedSeries.push(wTaxed);
+            untaxedSeries.push(wUntaxed);
+          }
+
+          const d30 = taxedSeries[30] || 0;
+          if (d30Label) d30Label.textContent = `Day 30: ${Math.round(d30).toLocaleString("en-US")} Coins`;
+
+          const burstBad = ttk < 25;
+          const inflBad = tax === 0 && inflow > 0;
+          if (verdictEl) {
+            if (burstBad || inflBad) {
+              verdictEl.className = "bl-verdict-pill warn";
+              verdictEl.textContent =
+                burstBad && inflBad
+                  ? "Burst Exploit + Unbounded Inflation"
+                  : burstBad
+                    ? "Too Easy / Burst TTK (<25s)"
+                    : "Unbounded (Linear Growth)";
+            } else {
+              verdictEl.className = "bl-verdict-pill ok";
+              verdictEl.textContent = "Balanced / Convergent";
+            }
+          }
+
+          const maxVal = Math.max(1000, untaxedSeries[30] || 1, cap || 0);
+          const toX = (day) => 12 + (day / 30) * 436;
+          const toY = (val) => 138 - Math.min(1, Math.max(0, val / maxVal)) * 118;
+
+          const buildPath = (arr) =>
+            arr.map((v, idx) => `${idx === 0 ? "M" : "L"} ${toX(idx).toFixed(1)} ${toY(v).toFixed(1)}`).join(" ");
+
+          if (taxedPath) taxedPath.setAttribute("d", buildPath(taxedSeries));
+          if (untaxedPath) untaxedPath.setAttribute("d", buildPath(untaxedSeries));
+          if (capLine) {
+            if (cap !== null && cap > 0 && cap <= maxVal) {
+              const yCap = toY(cap).toFixed(1);
+              capLine.setAttribute("d", `M 12 ${yCap} L 448 ${yCap}`);
+            } else {
+              capLine.setAttribute("d", "");
+            }
+          }
         };
 
         [armorEl, critEl, inflowEl, taxEl].forEach((el) => {

@@ -2869,6 +2869,88 @@ body.video-home {
   background-color: rgba(255, 255, 255, 0.14);
 }
 
+/* Golden Barrel Strip: activates ONLY when BalanceLab arrives in center focus */
+.vh-cyl-golden-ribbon {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  width: min(1040px, 94%);
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease-expo), transform 0.35s var(--ease-expo);
+}
+
+.vh-cyl-runway.is-balancelab-active .vh-cyl-golden-ribbon {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.vh-cyl-golden-ribbon-line {
+  flex: 1 1 auto;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(228, 168, 83, 0), #f6d365 45%, #ffe6a7 50%, #e4a853 55%, rgba(228, 168, 83, 0));
+}
+
+.vh-cyl-golden-ribbon-tag {
+  flex: 0 0 auto;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  border: 1px solid rgba(246, 211, 101, 0.72);
+  background: linear-gradient(135deg, rgba(46, 34, 12, 0.92), rgba(20, 16, 8, 0.95));
+  color: #ffe29f;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 18px rgba(228, 168, 83, 0.22);
+}
+
+.vh-cyl-gold-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4px;
+  z-index: 7;
+  pointer-events: none;
+  background: linear-gradient(90deg, #8a6416 0%, #f6d365 24%, #fff3c4 50%, #e4a853 76%, #8a6416 100%);
+  transform: scaleX(0.15);
+  opacity: 0;
+  transition: transform 0.45s var(--ease-expo), opacity 0.3s ease;
+}
+
+.vh-cyl-gold-strip-top {
+  top: 0;
+}
+
+.vh-cyl-gold-strip-bottom {
+  bottom: 0;
+}
+
+.vh-cyl-slide[data-id="balance-lab"].is-center {
+  border-color: rgba(246, 211, 101, 0.72);
+  box-shadow: 0 26px 72px rgba(228, 168, 83, 0.22), 0 0 0 1px rgba(246, 211, 101, 0.26);
+}
+
+.vh-cyl-slide[data-id="balance-lab"].is-center .vh-cyl-gold-strip {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.vh-cyl-slide[data-id="balance-lab"].is-center .vh-cyl-kicker {
+  color: #ffe29f;
+}
+
+.vh-cyl-slide[data-id="balance-lab"].is-center .vh-pill-cta-white {
+  background: linear-gradient(135deg, #ffe29f 0%, #e4a853 100%);
+  color: #111111;
+}
+
 .vh-cyl-hud-bottom {
   position: relative;
   z-index: 8;

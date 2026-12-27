@@ -13,13 +13,6 @@ window.ProjectShell = (() => {
       repo: "https://github.com/Hiten013/knight-platformer-godot"
     },
     {
-      id: "balance-lab",
-      title: "BalanceLab — Game Balance Workbench",
-      route: "../balance-lab/",
-      tag: "Systems Design · Economy & Combat Sim",
-      repo: "https://github.com/Hiten013/balance-lab"
-    },
-    {
       id: "keystroke-auth",
       title: "Keystroke Biometric Authentication",
       route: "../keystroke-auth/",
@@ -60,6 +53,13 @@ window.ProjectShell = (() => {
       route: "../ananta/",
       tag: "Sci-Fi Universe · 4 Seasons",
       repo: "https://github.com/Hiten013/Hiten013.github.io"
+    },
+    {
+      id: "balance-lab",
+      title: "BalanceLab — Game Balance Workbench",
+      route: "../balance-lab/",
+      tag: "Systems Design · Economy & Combat Sim",
+      repo: "https://github.com/Hiten013/balance-lab"
     }
   ];
 
