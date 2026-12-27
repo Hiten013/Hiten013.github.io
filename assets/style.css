@@ -2837,7 +2837,8 @@ body.video-home {
   transition: transform 0.2s var(--ease-expo), background-color 0.2s ease;
 }
 
-.vh-cyl-slide .js-open-godot-btn {
+.vh-cyl-slide .js-open-godot-btn,
+.vh-cyl-slide .js-open-balancelab-btn {
   position: relative;
   z-index: 6;
   pointer-events: auto;

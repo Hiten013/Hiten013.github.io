@@ -61,7 +61,7 @@ function getInitialPortfolioData() {
 async function fetchRemotePortfolioData() {
   let data = null;
   try {
-    const res = await fetch("./data/projects.json?v=18.0", { cache: "no-store" });
+    const res = await fetch("./data/projects.json?v=19.0", { cache: "no-store" });
     if (res.ok) data = await res.json();
   } catch {
     /* keep synchronous fallback */
@@ -708,6 +708,10 @@ function initCylinderDrumShowcase() {
           ? `<button type="button" class="vh-pill-cta-outline js-open-godot-btn">${iconSvg("play", 13)} <span>Play 2D Demo</span></button>`
           : "";
 
+        const liveAppBtn = p.id === "balance-lab" && p.playUrl
+          ? `<a href="${esc(p.playUrl)}" target="_blank" rel="noopener noreferrer" class="vh-pill-cta-outline js-open-balancelab-btn">${iconSvg("play", 13)} <span>Open Live App ↗</span></a>`
+          : "";
+
         const goldStrips = p.id === "balance-lab"
           ? `<span class="vh-cyl-gold-strip vh-cyl-gold-strip-top" aria-hidden="true"></span><span class="vh-cyl-gold-strip vh-cyl-gold-strip-bottom" aria-hidden="true"></span>`
           : "";
@@ -723,7 +727,7 @@ function initCylinderDrumShowcase() {
               <p class="vh-cyl-hook">${esc(p.hook)}</p>
               <div class="vh-cyl-actions">
                 <span class="vh-pill-cta-white" aria-hidden="true">VIEW PROJECT ↗</span>
-                ${godotBtn}
+                ${godotBtn}${liveAppBtn}
               </div>
             </div>
           </article>`;

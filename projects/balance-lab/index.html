@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0d0e12" />
+    <meta name="theme-color" content="#111111" />
     <title>BalanceLab — Game Balance Workbench | HITEN // HITU</title>
     <meta
       name="description"
@@ -12,15 +12,15 @@
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23111111' stroke='%23E4A853' stroke-width='2'/><rect x='9' y='9' width='14' height='14' rx='3' fill='%2338BDF8'/></svg>"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23111111' stroke='%232A2A2A' stroke-width='2'/><rect x='9' y='9' width='14' height='14' rx='3' fill='%23FF5500'/></svg>"
     />
     <link rel="preload" href="../../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="../../assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="../../assets/style.css?v=18.0" />
+    <link rel="stylesheet" href="../../assets/style.css?v=19.0" />
     <style>
       .bl-page {
-        background-color: #0b0d12;
-        color: #f1f5f9;
+        background-color: var(--bg-studio);
+        color: var(--ink-primary);
       }
 
       .bl-gold-rule {
@@ -32,11 +32,11 @@
       .bl-hero {
         position: relative;
         padding: 104px 0 56px;
-        border-bottom: 1px solid #232734;
+        border-bottom: 1px solid var(--border-crisp);
         background:
-          radial-gradient(ellipse 75% 55% at 70% 10%, rgba(56, 189, 248, 0.11), transparent 65%),
-          radial-gradient(ellipse 60% 45% at 15% 0%, rgba(228, 168, 83, 0.1), transparent 60%),
-          linear-gradient(180deg, #0e1118 0%, #0b0d12 100%);
+          radial-gradient(ellipse 70% 50% at 72% 8%, rgba(255, 85, 0, 0.09), transparent 65%),
+          radial-gradient(ellipse 55% 40% at 14% 0%, rgba(228, 168, 83, 0.08), transparent 60%),
+          var(--bg-studio);
       }
 
       .bl-hero-grid {
@@ -60,8 +60,8 @@
         gap: 8px;
         padding: 5px 12px;
         border-radius: 9999px;
-        border: 1px solid rgba(246, 211, 101, 0.5);
-        background: linear-gradient(135deg, rgba(228, 168, 83, 0.16), rgba(228, 168, 83, 0.05));
+        border: 1px solid rgba(228, 168, 83, 0.52);
+        background: rgba(228, 168, 83, 0.1);
         color: #ffe29f;
         font-family: var(--font-mono);
         font-size: 0.72rem;
@@ -70,17 +70,17 @@
         text-transform: uppercase;
       }
 
-      .bl-cyan-badge {
+      .bl-orange-badge {
         display: inline-flex;
         align-items: center;
         padding: 5px 12px;
         border-radius: 9999px;
-        border: 1px solid rgba(56, 189, 248, 0.35);
-        background: rgba(56, 189, 248, 0.1);
-        color: #7dd3fc;
+        border: 1px solid rgba(255, 85, 0, 0.45);
+        background: rgba(255, 85, 0, 0.1);
+        color: var(--accent-orange-ink);
         font-family: var(--font-mono);
         font-size: 0.72rem;
-        font-weight: 500;
+        font-weight: 600;
       }
 
       .bl-title {
@@ -89,14 +89,14 @@
         font-weight: 700;
         line-height: 1.02;
         letter-spacing: -0.03em;
-        color: #ffffff;
+        color: var(--ink-primary);
         margin-bottom: 16px;
       }
 
       .bl-lead {
         font-size: 1.0625rem;
         line-height: 1.62;
-        color: #cbd5e1;
+        color: var(--ink-soft);
         max-width: 54ch;
         margin-bottom: 22px;
       }
@@ -111,9 +111,9 @@
       .bl-chip {
         padding: 5px 11px;
         border-radius: 8px;
-        border: 1px solid #262c3a;
-        background: #131722;
-        color: #cbd5e1;
+        border: 1px solid var(--border-crisp);
+        background: var(--surface-card);
+        color: var(--ink-soft);
         font-family: var(--font-mono);
         font-size: 0.76rem;
       }
@@ -124,25 +124,24 @@
         gap: 12px;
       }
 
-      .bl-btn-gold {
+      .bl-btn-orange {
         display: inline-flex;
         align-items: center;
         gap: 8px;
         padding: 12px 22px;
         border-radius: 10px;
-        background: linear-gradient(135deg, #ffe29f 0%, #e4a853 100%);
-        color: #111111;
+        background: var(--accent-orange);
+        color: var(--ink-dark);
         font-family: var(--font-body);
         font-size: 0.9375rem;
         font-weight: 700;
         text-decoration: none;
-        transition: transform 0.16s ease, box-shadow 0.16s ease;
-        box-shadow: 0 8px 26px rgba(228, 168, 83, 0.24);
+        transition: transform 0.16s ease, background-color 0.16s ease;
       }
 
-      .bl-btn-gold:hover {
+      .bl-btn-orange:hover {
         transform: translateY(-2px);
-        box-shadow: 0 12px 32px rgba(228, 168, 83, 0.35);
+        background: var(--accent-orange-hover);
       }
 
       .bl-btn-dark {
@@ -151,9 +150,9 @@
         gap: 8px;
         padding: 12px 18px;
         border-radius: 10px;
-        border: 1px solid #2e3446;
-        background: #141824;
-        color: #e2e8f0;
+        border: 1px solid var(--border-bright);
+        background: var(--surface-card);
+        color: var(--ink-primary);
         font-family: var(--font-body);
         font-size: 0.9375rem;
         font-weight: 600;
@@ -162,29 +161,30 @@
       }
 
       .bl-btn-dark:hover {
-        border-color: #38bdf8;
-        background: #192030;
+        border-color: var(--accent-orange);
+        background: var(--surface-raised);
       }
 
       .bl-monitor {
         border-radius: 14px;
-        border: 1px solid #2a3040;
-        background: #121622;
+        border: 1px solid var(--border-bright);
+        background: var(--surface-card);
         overflow: hidden;
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.03);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
       }
 
       .bl-monitor-bar {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
         gap: 12px;
         padding: 10px 14px;
-        border-bottom: 1px solid #232836;
-        background: #0d1018;
+        border-bottom: 1px solid var(--border-crisp);
+        background: #141416;
         font-family: var(--font-mono);
         font-size: 0.72rem;
-        color: #94a3b8;
+        color: var(--ink-muted);
       }
 
       .bl-dots {
@@ -196,12 +196,11 @@
         width: 9px;
         height: 9px;
         border-radius: 9999px;
-        background: #334155;
       }
 
-      .bl-dots span:nth-child(1) { background: #fb7185; }
-      .bl-dots span:nth-child(2) { background: #fbbf24; }
-      .bl-dots span:nth-child(3) { background: #34d399; }
+      .bl-dots span:nth-child(1) { background: #f87171; }
+      .bl-dots span:nth-child(2) { background: #e4a853; }
+      .bl-dots span:nth-child(3) { background: #00e676; }
 
       .bl-monitor-media {
         display: block;
@@ -220,32 +219,32 @@
 
       .bl-stat-card {
         border-radius: 12px;
-        border: 1px solid #232836;
-        border-top: 2px solid #e4a853;
-        background: #121622;
+        border: 1px solid var(--border-crisp);
+        border-top: 2px solid var(--accent-orange);
+        background: var(--surface-card);
         padding: 16px 18px;
       }
 
-      .bl-stat-card:nth-child(2) { border-top-color: #38bdf8; }
-      .bl-stat-card:nth-child(3) { border-top-color: #34d399; }
-      .bl-stat-card:nth-child(4) { border-top-color: #fb7185; }
+      .bl-stat-card:nth-child(2) { border-top-color: var(--an-gold); }
+      .bl-stat-card:nth-child(3) { border-top-color: var(--accent-live); }
+      .bl-stat-card:nth-child(4) { border-top-color: #f87171; }
 
       .bl-stat-val {
         font-family: var(--font-mono);
         font-size: 1.25rem;
         font-weight: 700;
-        color: #f8fafc;
+        color: var(--ink-primary);
         margin-bottom: 4px;
       }
 
       .bl-stat-lbl {
         font-size: 0.85rem;
-        color: #94a3b8;
+        color: var(--ink-muted);
       }
 
       .bl-section {
         padding: 56px 0;
-        border-bottom: 1px solid #202431;
+        border-bottom: 1px solid var(--border-crisp);
       }
 
       .bl-sec-head {
@@ -254,7 +253,7 @@
         align-items: flex-end;
         justify-content: space-between;
         gap: 16px;
-        margin-bottom: 26px;
+        margin-bottom: 24px;
       }
 
       .bl-sec-kicker {
@@ -263,7 +262,7 @@
         font-weight: 600;
         letter-spacing: 0.14em;
         text-transform: uppercase;
-        color: #e4a853;
+        color: var(--accent-orange-ink);
         margin-bottom: 6px;
       }
 
@@ -271,21 +270,100 @@
         font-family: var(--font-display);
         font-size: clamp(1.6rem, 2.7vw, 2.2rem);
         font-weight: 700;
-        color: #ffffff;
+        color: var(--ink-primary);
         margin-bottom: 6px;
       }
 
       .bl-sec-sub {
         font-size: 0.95rem;
-        color: #94a3b8;
+        color: var(--ink-muted);
         max-width: 64ch;
       }
 
-      /* Section 1: Patch Comparison Switcher */
+      /* Live Embedded App Frame */
+      .bl-embed-shell {
+        border-radius: 14px;
+        border: 1px solid var(--border-bright);
+        background: var(--surface-card);
+        overflow: hidden;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+      }
+
+      .bl-embed-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--border-crisp);
+        background: #141416;
+      }
+
+      .bl-embed-url {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        color: var(--ink-soft);
+      }
+
+      .bl-embed-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .bl-mini-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--border-crisp);
+        background: var(--bg-studio);
+        color: var(--ink-soft);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: border-color 0.16s ease, color 0.16s ease;
+      }
+
+      .bl-mini-btn:hover {
+        border-color: var(--accent-orange);
+        color: var(--ink-primary);
+      }
+
+      .bl-mini-btn.primary {
+        border-color: var(--accent-orange);
+        background: var(--accent-orange);
+        color: var(--ink-dark);
+      }
+
+      .bl-iframe-wrap {
+        position: relative;
+        width: 100%;
+        height: 760px;
+        background: #111111;
+      }
+
+      .bl-iframe {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: #111111;
+      }
+
+      /* Patch Explorer */
       .bl-patch-shell {
         border-radius: 14px;
-        border: 1px solid #242a38;
-        background: #121621;
+        border: 1px solid var(--border-crisp);
+        background: var(--surface-card);
         padding: 24px;
       }
 
@@ -299,9 +377,9 @@
       .bl-tab-btn {
         padding: 8px 15px;
         border-radius: 9999px;
-        border: 1px solid #2c3344;
-        background: #0d1018;
-        color: #94a3b8;
+        border: 1px solid var(--border-crisp);
+        background: var(--bg-studio);
+        color: var(--ink-muted);
         font-family: var(--font-mono);
         font-size: 0.76rem;
         font-weight: 600;
@@ -310,14 +388,14 @@
       }
 
       .bl-tab-btn:hover {
-        border-color: #38bdf8;
-        color: #e2e8f0;
+        border-color: var(--border-bright);
+        color: var(--ink-primary);
       }
 
       .bl-tab-btn.active {
-        border-color: #e4a853;
-        background: rgba(228, 168, 83, 0.16);
-        color: #ffe29f;
+        border-color: var(--accent-orange);
+        background: var(--accent-orange);
+        color: var(--ink-dark);
       }
 
       .bl-compare-grid {
@@ -328,16 +406,16 @@
 
       .bl-patch-card {
         border-radius: 12px;
-        border: 1px solid #262c3c;
-        background: #0d1018;
+        border: 1px solid var(--border-crisp);
+        background: var(--bg-studio);
         padding: 22px;
         display: flex;
         flex-direction: column;
         gap: 14px;
       }
 
-      .bl-patch-card.broken { border-top: 3px solid #fb7185; }
-      .bl-patch-card.balanced { border-top: 3px solid #34d399; }
+      .bl-patch-card.broken { border-top: 3px solid #f87171; }
+      .bl-patch-card.balanced { border-top: 3px solid #00e676; }
 
       .bl-patch-pill {
         align-self: flex-start;
@@ -349,29 +427,29 @@
       }
 
       .bl-patch-card.broken .bl-patch-pill {
-        background: rgba(251, 113, 133, 0.14);
-        color: #fda4af;
-        border: 1px solid rgba(251, 113, 133, 0.4);
+        background: rgba(248, 113, 113, 0.14);
+        color: #fca5a5;
+        border: 1px solid rgba(248, 113, 113, 0.45);
       }
 
       .bl-patch-card.balanced .bl-patch-pill {
-        background: rgba(52, 211, 153, 0.14);
-        color: #6ee7b7;
-        border: 1px solid rgba(52, 211, 153, 0.4);
+        background: rgba(0, 230, 118, 0.12);
+        color: #00e676;
+        border: 1px solid rgba(0, 230, 118, 0.45);
       }
 
       .bl-patch-metric {
         font-family: var(--font-mono);
         font-size: 1.55rem;
         font-weight: 700;
-        color: #ffffff;
+        color: var(--ink-primary);
       }
 
       .bl-meter-track {
         height: 10px;
         width: 100%;
         border-radius: 9999px;
-        background: #1b2130;
+        background: var(--surface-raised);
         overflow: hidden;
       }
 
@@ -382,27 +460,27 @@
       }
 
       .bl-patch-card.broken .bl-meter-fill {
-        background: linear-gradient(90deg, #e11d48, #fb7185);
+        background: linear-gradient(90deg, #dc2626, #f87171);
       }
 
       .bl-patch-card.balanced .bl-meter-fill {
-        background: linear-gradient(90deg, #059669, #34d399);
+        background: linear-gradient(90deg, #059669, #00e676);
       }
 
       .bl-patch-copy {
         font-size: 0.9375rem;
         line-height: 1.6;
-        color: #cbd5e1;
+        color: var(--ink-soft);
       }
 
-      /* Section 2: Clean 2-Column Interactive Math Bench */
+      /* 2-Column Interactive Math Probe */
       .bl-lab-grid {
         display: grid;
         grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
         gap: 24px;
         border-radius: 14px;
-        border: 1px solid #242a38;
-        background: #121621;
+        border: 1px solid var(--border-crisp);
+        background: var(--surface-card);
         padding: 24px;
       }
 
@@ -414,8 +492,8 @@
 
       .bl-control-box {
         border-radius: 10px;
-        border: 1px solid #222736;
-        background: #0d1018;
+        border: 1px solid var(--border-crisp);
+        background: var(--bg-studio);
         padding: 14px 16px;
       }
 
@@ -430,21 +508,21 @@
       .bl-control-label {
         font-size: 0.875rem;
         font-weight: 600;
-        color: #e2e8f0;
+        color: var(--ink-primary);
       }
 
       .bl-control-val {
         font-family: var(--font-mono);
         font-size: 0.85rem;
         font-weight: 600;
-        color: #38bdf8;
+        color: var(--accent-orange-ink);
       }
 
       .bl-range {
         width: 100%;
         height: 6px;
         border-radius: 9999px;
-        accent-color: #38bdf8;
+        accent-color: var(--accent-orange);
         cursor: pointer;
       }
 
@@ -453,8 +531,8 @@
         flex-direction: column;
         gap: 16px;
         border-radius: 12px;
-        border: 1px solid #232838;
-        background: #0d1018;
+        border: 1px solid var(--border-crisp);
+        background: var(--bg-studio);
         padding: 20px;
       }
 
@@ -465,7 +543,7 @@
         justify-content: space-between;
         gap: 10px;
         padding-bottom: 14px;
-        border-bottom: 1px solid #1e2433;
+        border-bottom: 1px solid var(--border-crisp);
       }
 
       .bl-verdict-pill {
@@ -477,15 +555,15 @@
       }
 
       .bl-verdict-pill.ok {
-        background: rgba(52, 211, 153, 0.15);
-        color: #6ee7b7;
-        border: 1px solid rgba(52, 211, 153, 0.45);
+        background: rgba(0, 230, 118, 0.14);
+        color: #00e676;
+        border: 1px solid rgba(0, 230, 118, 0.45);
       }
 
       .bl-verdict-pill.warn {
-        background: rgba(251, 113, 133, 0.15);
-        color: #fda4af;
-        border: 1px solid rgba(251, 113, 133, 0.45);
+        background: rgba(248, 113, 113, 0.14);
+        color: #fca5a5;
+        border: 1px solid rgba(248, 113, 113, 0.45);
       }
 
       .bl-kpi-trio {
@@ -496,8 +574,8 @@
 
       .bl-kpi-mini {
         border-radius: 10px;
-        border: 1px solid #1e2433;
-        background: #121622;
+        border: 1px solid var(--border-crisp);
+        background: var(--surface-card);
         padding: 12px;
       }
 
@@ -505,19 +583,19 @@
         font-family: var(--font-mono);
         font-size: 1.05rem;
         font-weight: 700;
-        color: #f8fafc;
+        color: var(--ink-primary);
       }
 
       .bl-kpi-mini-lbl {
         font-size: 0.75rem;
-        color: #94a3b8;
+        color: var(--ink-muted);
         margin-top: 3px;
       }
 
       .bl-svg-wrap {
         border-radius: 10px;
-        border: 1px solid #1e2433;
-        background: #0a0c12;
+        border: 1px solid var(--border-crisp);
+        background: #0d0d0f;
         padding: 12px;
       }
 
@@ -526,11 +604,11 @@
         justify-content: space-between;
         font-family: var(--font-mono);
         font-size: 0.7rem;
-        color: #94a3b8;
+        color: var(--ink-muted);
         margin-bottom: 8px;
       }
 
-      /* Section 3: Architecture Grid */
+      /* Architecture Grid */
       .bl-arch-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -539,40 +617,40 @@
 
       .bl-arch-card {
         border-radius: 12px;
-        border: 1px solid #242a38;
-        border-top: 3px solid #38bdf8;
-        background: #121621;
+        border: 1px solid var(--border-crisp);
+        border-top: 3px solid var(--accent-orange);
+        background: var(--surface-card);
         padding: 22px;
       }
 
-      .bl-arch-card:nth-child(1) { border-top-color: #e4a853; }
-      .bl-arch-card:nth-child(2) { border-top-color: #38bdf8; }
-      .bl-arch-card:nth-child(3) { border-top-color: #34d399; }
-      .bl-arch-card:nth-child(4) { border-top-color: #ff7c3a; }
+      .bl-arch-card:nth-child(1) { border-top-color: var(--an-gold); }
+      .bl-arch-card:nth-child(2) { border-top-color: var(--accent-orange); }
+      .bl-arch-card:nth-child(3) { border-top-color: var(--accent-live); }
+      .bl-arch-card:nth-child(4) { border-top-color: var(--accent-orange-ink); }
 
       .bl-arch-num {
         font-family: var(--font-mono);
         font-size: 0.75rem;
         font-weight: 700;
         letter-spacing: 0.12em;
-        color: #e4a853;
+        color: var(--accent-orange-ink);
         margin-bottom: 8px;
       }
 
       .bl-arch-card h3 {
         font-family: var(--font-display);
         font-size: 1.2rem;
-        color: #ffffff;
+        color: var(--ink-primary);
         margin-bottom: 8px;
       }
 
       .bl-arch-card p {
         font-size: 0.9375rem;
         line-height: 1.62;
-        color: #cbd5e1;
+        color: var(--ink-soft);
       }
 
-      /* Gallery overrides */
+      /* Gallery */
       .bl-thumb-strip {
         margin-top: 16px;
         display: grid;
@@ -587,14 +665,13 @@
         .bl-arch-grid {
           grid-template-columns: minmax(0, 1fr);
         }
-        .bl-stat-strip {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-        .bl-kpi-trio {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
+        .bl-stat-strip,
+        .bl-kpi-trio,
         .bl-thumb-strip {
           grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .bl-iframe-wrap {
+          height: 620px;
         }
       }
 
@@ -604,10 +681,13 @@
         .bl-thumb-strip {
           grid-template-columns: minmax(0, 1fr);
         }
+        .bl-iframe-wrap {
+          height: 540px;
+        }
       }
     </style>
   </head>
-  <body class="theme-attendance bl-page">
+  <body class="bl-page">
     <a class="skip-link" href="#balanceMain">Skip to BalanceLab details</a>
     <div id="sharedProjectHeader"></div>
 
@@ -618,14 +698,14 @@
         <div class="wrap">
           <div class="detail-crumb-row">
             <a href="../../#projects" class="detail-back-link">Back to Portfolio Grid</a>
-            <span class="bl-cyan-badge">Static Client-Side App · Zero Backend</span>
+            <span class="bl-orange-badge">Static Client-Side App · Zero Backend</span>
           </div>
 
           <div class="bl-hero-grid">
             <div>
               <div class="bl-badge-row">
                 <span class="bl-gold-badge">Final Build · Systems Showcase</span>
-                <span class="bl-cyan-badge">31 Automated Verification Tests</span>
+                <span class="bl-orange-badge">31 Automated Tests Passing</span>
               </div>
 
               <h1 class="bl-title">BalanceLab</h1>
@@ -645,13 +725,14 @@
               </div>
 
               <div class="bl-cta-row">
+                <a href="#live-workbench" class="bl-btn-orange">Use Live App Below ↓</a>
                 <a
                   href="https://hiten013.github.io/balance-lab/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="bl-btn-gold"
+                  class="bl-btn-dark"
                 >
-                  Launch Live Workbench ↗
+                  Open Fullscreen ↗
                 </a>
                 <a
                   href="https://github.com/Hiten013/balance-lab"
@@ -661,7 +742,6 @@
                 >
                   Source on GitHub
                 </a>
-                <a href="#patch-compare" class="bl-btn-dark">Compare Patch Fixes</a>
               </div>
             </div>
 
@@ -673,7 +753,7 @@
               </div>
               <img
                 src="../../assets/images/projects/balance-lab/dashboard.png"
-                alt="Updated BalanceLab UI displaying scenario pills, cyan-filled sliders, KPI cards, and Economy Curve comparison"
+                alt="BalanceLab UI styled in Dark Studio Charcoal and Industrial Orange showing Economy Curve comparison"
                 class="bl-monitor-media"
               />
             </div>
@@ -700,15 +780,60 @@
         </div>
       </section>
 
-      <!-- SECTION 1: INTERACTIVE PATCH BEFORE/AFTER EXPLORER -->
+      <!-- SECTION 1: LIVE EMBEDDED WORKING WEBSITE -->
+      <section class="bl-section" id="live-workbench">
+        <div class="wrap">
+          <div class="bl-sec-head">
+            <div>
+              <div class="bl-sec-kicker">01 · Interactive Deployment</div>
+              <h2 class="bl-sec-title">Working BalanceLab App (Live Inside Portfolio)</h2>
+              <p class="bl-sec-sub">
+                Switch between all 4 game scenarios, flip v1.0 Broken vs. v1.1 Balanced, adjust sliders, or export validated JSON right below without leaving the page.
+              </p>
+            </div>
+          </div>
+
+          <div class="bl-embed-shell">
+            <div class="bl-embed-bar">
+              <div class="bl-embed-url">
+                <span class="bl-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span>https://hiten013.github.io/balance-lab/</span>
+              </div>
+              <div class="bl-embed-actions">
+                <button type="button" class="bl-mini-btn" id="reloadEmbedBtn">Reload App</button>
+                <a
+                  href="https://hiten013.github.io/balance-lab/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="bl-mini-btn primary"
+                >
+                  Open Fullscreen ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="bl-iframe-wrap">
+              <iframe
+                id="balanceLabIframe"
+                class="bl-iframe"
+                src="https://hiten013.github.io/balance-lab/"
+                title="BalanceLab — Interactive Game Balance and Economy Stress-Test Workbench"
+                loading="lazy"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: INTERACTIVE PATCH BEFORE/AFTER EXPLORER -->
       <section class="bl-section" id="patch-compare">
         <div class="wrap">
           <div class="bl-sec-head">
             <div>
-              <div class="bl-sec-kicker">01 · Interactive Patch Explorer</div>
+              <div class="bl-sec-kicker">02 · Patch Breakdown</div>
               <h2 class="bl-sec-title">Broken v1.0 vs. Balanced v1.1 Across 4 Genres</h2>
               <p class="bl-sec-sub">
-                Switch between the four built-in game scenarios to inspect exact failure numbers alongside the mathematical fix shipped in v1.1.
+                Compare exact failure metrics from v1.0 against the mathematical fixes shipped in v1.1.
               </p>
             </div>
           </div>
@@ -723,8 +848,8 @@
 
             <div class="bl-compare-grid">
               <article class="bl-patch-card broken">
-                <span class="bl-patch-pill" id="cmpBrokenTag">v1.0 Broken · Hyperinflation + Crit Melt</span>
-                <div class="bl-patch-metric" id="cmpBrokenMetric">141,000 Coins @ Day 30</div>
+                <span class="bl-patch-pill" id="cmpBrokenTag">v1.0 Broken · Crit Melt + Unbounded Inflation</span>
+                <div class="bl-patch-metric" id="cmpBrokenMetric">141,000 Coins @ Day 30 (9.09s TTK)</div>
                 <div class="bl-meter-track">
                   <div class="bl-meter-fill" id="cmpBrokenBar" style="width: 94%;"></div>
                 </div>
@@ -734,10 +859,10 @@
               </article>
 
               <article class="bl-patch-card balanced">
-                <span class="bl-patch-pill" id="cmpBalancedTag">v1.1 Balanced · Convergent Cap</span>
-                <div class="bl-patch-metric" id="cmpBalancedMetric">20,000 Coin Cap (15,707 @ D30)</div>
+                <span class="bl-patch-pill" id="cmpBalancedTag">v1.1 Balanced · 40.82s Fight + 20k Cap</span>
+                <div class="bl-patch-metric" id="cmpBalancedMetric">20,000 Coin Cap (15,707 @ Day 30)</div>
                 <div class="bl-meter-track">
-                  <div class="bl-meter-fill" id="cmpBalancedBar" style="width: 24%;"></div>
+                  <div class="bl-meter-fill" id="cmpBalancedBar" style="width: 22%;"></div>
                 </div>
                 <p class="bl-patch-copy" id="cmpBalancedCopy">
                   Adding 150 armor (40% damage taken), tuning crit to 30% @ 1.75x (245 DPS / 40.82s TTK), adding a 25-run pity guarantee, and enforcing a 5% daily tax stabilizes wealth.
@@ -748,15 +873,15 @@
         </div>
       </section>
 
-      <!-- SECTION 2: CLEAN 2-COLUMN LIVE ARMOR & ECONOMY PROBE -->
+      <!-- SECTION 3: CLEAN 2-COLUMN LIVE ARMOR & ECONOMY PROBE -->
       <section class="bl-section" id="quick-probe">
         <div class="wrap">
           <div class="bl-sec-head">
             <div>
-              <div class="bl-sec-kicker">02 · Live Sandbox Probe</div>
-              <h2 class="bl-sec-title">Interactive Armor Mitigation &amp; Wealth-Tax Curve</h2>
+              <div class="bl-sec-kicker">03 · Quick Math Probe</div>
+              <h2 class="bl-sec-title">Armor Mitigation &amp; Wealth-Tax Curve</h2>
               <p class="bl-sec-sub">
-                Drag any parameter below to watch Effective DPS, TTK, and the 30-day currency curve bend toward (or diverge from) an equilibrium cap in real time.
+                Drag sliders below for an instant preview of asymptotic armor scaling and percentage-tax equilibrium caps.
               </p>
             </div>
           </div>
@@ -798,7 +923,7 @@
 
             <div class="bl-results-col">
               <div class="bl-verdict-row">
-                <span style="font-family: var(--font-mono); font-size: 0.78rem; color: #94a3b8;">
+                <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted);">
                   LIVE DIAGNOSTIC VERDICT
                 </span>
                 <span class="bl-verdict-pill ok" id="probeVerdict">Balanced / Convergent</span>
@@ -825,12 +950,12 @@
                   <span id="probeD30Label">Day 30: 15,707 Coins</span>
                 </div>
                 <svg id="probeCurveSvg" viewBox="0 0 460 155" width="100%" height="155" role="img" aria-label="Live 30-day currency trajectory curve">
-                  <line x1="12" y1="138" x2="448" y2="138" stroke="#1e293b" stroke-width="1" />
-                  <line x1="12" y1="78" x2="448" y2="78" stroke="#1e293b" stroke-dasharray="3 3" stroke-width="1" />
-                  <line x1="12" y1="18" x2="448" y2="18" stroke="#1e293b" stroke-dasharray="3 3" stroke-width="1" />
-                  <path id="probeUntaxedPath" d="" fill="none" stroke="#fb7185" stroke-width="2" stroke-dasharray="5 4" />
-                  <path id="probeCapLine" d="" fill="none" stroke="#34d399" stroke-width="1.5" stroke-dasharray="4 4" />
-                  <path id="probeTaxedPath" d="" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" />
+                  <line x1="12" y1="138" x2="448" y2="138" stroke="#262629" stroke-width="1" />
+                  <line x1="12" y1="78" x2="448" y2="78" stroke="#262629" stroke-dasharray="3 3" stroke-width="1" />
+                  <line x1="12" y1="18" x2="448" y2="18" stroke="#262629" stroke-dasharray="3 3" stroke-width="1" />
+                  <path id="probeUntaxedPath" d="" fill="none" stroke="#f87171" stroke-width="2" stroke-dasharray="5 4" />
+                  <path id="probeCapLine" d="" fill="none" stroke="#00e676" stroke-width="1.5" stroke-dasharray="4 4" />
+                  <path id="probeTaxedPath" d="" fill="none" stroke="#ff5500" stroke-width="3" stroke-linecap="round" />
                 </svg>
               </div>
             </div>
@@ -838,12 +963,12 @@
         </div>
       </section>
 
-      <!-- SECTION 3: 4-MODULE ARCHITECTURE -->
+      <!-- SECTION 4: 4-MODULE ARCHITECTURE -->
       <section class="bl-section" id="architecture">
         <div class="wrap">
           <div class="bl-sec-head">
             <div>
-              <div class="bl-sec-kicker">03 · Engineering Design</div>
+              <div class="bl-sec-kicker">04 · Engineering Design</div>
               <h2 class="bl-sec-title">Built Like a Studio Tool, Not a Single-Game Script</h2>
               <p class="bl-sec-sub">
                 Strict separation between pure mathematical simulation, validated presets, background threading, and accessible charts.
@@ -884,15 +1009,15 @@
         </div>
       </section>
 
-      <!-- SECTION 4: 4-SCREENSHOT GALLERY -->
+      <!-- SECTION 5: 4-SCREENSHOT GALLERY -->
       <section class="bl-section" id="screenshots">
         <div class="wrap">
           <div class="bl-sec-head">
             <div>
-              <div class="bl-sec-kicker">04 · Updated UI Captures</div>
-              <h2 class="bl-sec-title">Inside the Redesigned Workbench</h2>
+              <div class="bl-sec-kicker">05 · Updated UI Captures</div>
+              <h2 class="bl-sec-title">Inside the Portfolio-Themed Workbench</h2>
               <p class="bl-sec-sub">
-                Updated captures across all four views: Economy Curve, TTK &amp; Drop Pity, Base-Builder Personas, and Tactical Round Comeback.
+                Refreshed captures across all four views styled to match this studio showcase.
               </p>
             </div>
           </div>
@@ -906,14 +1031,14 @@
               />
             </div>
             <div class="detail-gallery-caption" id="balShotCaption">
-              01 · Dungeon SMP Economy Curve · Gradient Supply Area vs. 141,000 Unbounded Baseline
+              01 · Dungeon SMP Economy Curve · Industrial Orange Supply Curve vs. 141,000 Unbounded Baseline
             </div>
             <div class="bl-thumb-strip">
               <button
                 type="button"
                 class="detail-thumb-btn active"
                 data-bal-src="../../assets/images/projects/balance-lab/dashboard.png"
-                data-bal-cap="01 · Dungeon SMP Economy Curve · Gradient Supply Area vs. 141,000 Unbounded Baseline"
+                data-bal-cap="01 · Dungeon SMP Economy Curve · Industrial Orange Supply Curve vs. 141,000 Unbounded Baseline"
               >
                 <img src="../../assets/images/projects/balance-lab/dashboard.png" alt="Economy Curve view" />
                 <span>01 · Economy</span>
@@ -953,20 +1078,28 @@
 
     <div id="sharedProjectFooter"></div>
 
-    <script src="../../assets/project-shell.js?v=18.0"></script>
+    <script src="../../assets/project-shell.js?v=19.0"></script>
     <script>
       window.ProjectShell.mountHeaderFooter(
         "balance-lab",
         [
           { href: "#overview", label: "Overview" },
+          { href: "#live-workbench", label: "Live App" },
           { href: "#patch-compare", label: "Patch Diff" },
-          { href: "#quick-probe", label: "Math Probe" },
           { href: "#screenshots", label: "Screens" }
         ],
         "https://github.com/Hiten013/balance-lab"
       );
 
       (() => {
+        const iframeEl = document.getElementById("balanceLabIframe");
+        const reloadBtn = document.getElementById("reloadEmbedBtn");
+        if (reloadBtn && iframeEl) {
+          reloadBtn.addEventListener("click", () => {
+            iframeEl.src = "https://hiten013.github.io/balance-lab/";
+          });
+        }
+
         const PRESET_DIFFS = {
           dungeon: {
             brokenTag: "v1.0 Broken · Crit Melt + Unbounded Inflation",
