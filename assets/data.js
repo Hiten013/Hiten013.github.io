@@ -36,6 +36,25 @@ window.FALLBACK_PORTFOLIO_DATA = {
       ]
     },
     {
+      id: "balance-lab",
+      route: "projects/balance-lab/",
+      title: "BalanceLab — Game Balance Workbench",
+      category: "Games",
+      categoryTag: "Systems Design · Economy & Combat Sim",
+      previewGif: "assets/images/projects/balance-lab/dashboard.png",
+      stack: ["React 19", "TypeScript", "Vite 8", "Recharts", "Zod 4", "Mulberry32"],
+      playUrl: "https://hiten013.github.io/balance-lab/",
+      repoUrl: "https://github.com/Hiten013/balance-lab",
+      hook: "Browser stress-test workbench for catching burst TTK exploits, currency hyperinflation, slot bottlenecks, and round-economy snowballs before launch.",
+      devNote: "Built a pure TypeScript math engine with seeded 10,000-run Monte Carlo TTK histograms, daily wealth-tax equilibrium caps, and strict Zod JSON sharing.",
+      whatItIs: "A zero-backend systems-design sandbox letting developers tweak combat mitigation, drop-pity streaks, builder timers, and tactical comeback economies side by side.",
+      role: "Systems Designer & TypeScript Developer",
+      screenshots: [
+        "assets/images/projects/balance-lab/dashboard.png",
+        "assets/images/projects/balance-lab/combat-ttk.png"
+      ]
+    },
+    {
       id: "keystroke-auth",
       route: "projects/keystroke-auth/",
       title: "Keystroke Biometric Authentication",

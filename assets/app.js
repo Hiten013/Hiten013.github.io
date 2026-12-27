@@ -61,7 +61,7 @@ function getInitialPortfolioData() {
 async function fetchRemotePortfolioData() {
   let data = null;
   try {
-    const res = await fetch("./data/projects.json?v=15.0", { cache: "no-store" });
+    const res = await fetch("./data/projects.json?v=16.0", { cache: "no-store" });
     if (res.ok) data = await res.json();
   } catch {
     /* keep synchronous fallback */
@@ -413,6 +413,7 @@ function renderPortfolioShell() {
             <div class="vh-footer-col-label">Projects</div>
             <div class="vh-footer-col-links">
               <a href="projects/godot-games/">Godot Game Development</a>
+              <a href="projects/balance-lab/">BalanceLab Workbench</a>
               <a href="projects/keystroke-auth/">Keystroke Biometrics</a>
               <a href="projects/iot-automation/">Arduino IoT Security</a>
               <a href="projects/smart-attendance/">Smart Attendance Tracker</a>
